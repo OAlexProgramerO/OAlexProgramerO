@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" role="img" aria-label="PQRS Flow">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1722"/><stop offset="1" stop-color="#0f2530"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="228" rx="18" fill="url(#g)" stroke="#1f3b47" stroke-width="2"/>
+<rect x="1" y="1" width="10" height="228" rx="5" fill="#2dd4bf"/>
+<text x="56" y="78" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#f1f5f9">PQRS Flow</text>
+<text x="56" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#94a3b8">Submit, track and manage citizen requests end to end</text>
+<rect x="56" y="158" width="110" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="111.0" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">JavaScript</text>
+<rect x="178" y="158" width="85" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="220.5" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">Node.js</text>
+<rect x="275" y="158" width="85" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="317.5" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">Express</text>
+<rect x="372" y="158" width="77" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="410.5" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">SQLite</text>
+<rect x="461" y="158" width="77" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="499.5" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">Docker</text>
+<rect x="550" y="158" width="110" height="32" rx="16" fill="#12303a" stroke="#1d5360"/>
+<text x="605.0" y="179" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#7ee7da">Playwright</text>
+<rect x="962" y="36" width="182" height="34" rx="17" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+<circle cx="982" cy="53" r="5" fill="#2dd4bf"/>
+<text x="996" y="58" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#2dd4bf">v1.0.0 · Complete</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="OAlexProgramerO banner">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a111c"/><stop offset="1" stop-color="#0e2c35"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2dd4bf" fill-opacity="0.14"/></pattern>
+</defs>
+<rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+<rect width="1200" height="320" rx="20" fill="url(#dots)"/>
+<g stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+<path d="M820 70 L930 140 L1040 90 L1110 190 L990 240 L930 140"/>
+<path d="M1040 90 L1110 60"/>
+<path d="M990 240 L870 262"/>
+</g>
+<g fill="#0a111c" stroke="#2dd4bf" stroke-width="2">
+<circle cx="820" cy="70" r="7"/><circle cx="930" cy="140" r="10"/><circle cx="1040" cy="90" r="7"/>
+<circle cx="1110" cy="190" r="9"/><circle cx="990" cy="240" r="7"/><circle cx="1110" cy="60" r="5"/><circle cx="870" cy="262" r="5"/>
+</g>
+<rect x="64" y="72" width="64" height="6" rx="3" fill="url(#ac)"/>
+<text x="64" y="150" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" fill="#f1f5f9">OAlexProgramerO</text>
+<text x="64" y="196" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="600" fill="#2dd4bf">Data Analyst &amp; Software Developer</text>
+<text x="64" y="236" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#94a3b8">Cybersecurity &amp; ML  ·  Python  ·  Java  ·  SQL</text>
+<text x="64" y="270" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#64748b">Building end-to-end tech solutions</text>
+</svg>

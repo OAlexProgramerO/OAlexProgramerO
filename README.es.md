@@ -1,51 +1,95 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Banner de OAlexProgramerO" width="100%">
+  <img src="assets/es/banner.svg" alt="OAlexProgramerO - Data Analyst &amp; Software Developer" width="100%">
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · Español
 </p>
 
-## Proyectos destacados
+<p align="center">
+  <sub>Construyo sistemas completos: base de datos, API, interfaz, pruebas y despliegue. Este portafolio crece con un macroproyecto por cada tecnología de mi stack.</sub>
+</p>
+
+<p align="center"><img src="assets/es/header-featured.svg" alt="Proyectos destacados" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
-  <img src="assets/cards/pqrs-flow.svg" alt="PQRS Flow" width="100%">
+  <img src="assets/es/cards/pqrs-flow.svg" alt="PQRS Flow - Radica, rastrea y gestiona solicitudes ciudadanas de punta a punta" width="100%">
 </a>
 
-Sistema web para radicar, rastrear y gestionar peticiones, quejas, reclamos y sugerencias. La ciudadanía recibe un número de caso único y consulta el avance con su correo; el personal trabaja desde un panel protegido con roles, MFA, plazos, adjuntos seguros, reportes y un historial de auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API en Express y SQLite.
+<img src="assets/es/stats/pqrs-flow.svg" alt="PQRS Flow key facts" width="100%">
+
+Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un número de caso único y la sigue con su correo. El personal trabaja desde un panel protegido con roles, MFA TOTP, plazos en días hábiles, adjuntos seguros, reportes y auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API Express por capas, SQLite con migraciones versionadas, Docker y CI.
 
 [Caso de estudio](projects/pqrs-flow/README.es.md) · [Repositorio](https://github.com/OAlexProgramerO/pqrs-flow)
 
 <br>
 
 <a href="https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor">
-  <img src="assets/cards/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor" width="100%">
+  <img src="assets/es/cards/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor - Machine learning de extremo a extremo sobre demanda simulada de WiFi público" width="100%">
 </a>
 
-Sistema de machine learning de extremo a extremo que predice la demanda horaria de WiFi público a partir de datos simulados: validación, particiones cronológicas, comparación de modelos, servicio de inferencia en FastAPI, dashboard en Streamlit y un asistente determinista. Incluye orquestación de experimentos, compuertas de evaluación y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos.
+<img src="assets/es/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
+
+Un sistema de machine learning de extremo a extremo para la demanda horaria de WiFi público. Genera y valida datos sintéticos, entrena y compara modelos candidatos con una partición cronológica y sirve el pipeline seleccionado con FastAPI y un dashboard en Streamlit, con un asistente determinista en español e inglés. Hoy incluye orquestación de experimentos, compuertas de evaluación, políticas reutilizables y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos.
 
 [Caso de estudio](projects/wifi-tunja-smart-predictor/README.es.md) · [Repositorio](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
-## En desarrollo
+<br>
 
-| Proyecto | Stack |
-| --- | --- |
-| sentinel-soc | Java 21 · Spring Boot |
-| retail-pulse | PHP 8 · Laravel |
+<p align="center"><img src="assets/es/header-dev.svg" alt="En desarrollo" width="100%"></p>
 
-## Stack
+<table>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Plataforma de operaciones de seguridad en Java 21 y Spring Boot" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/retail-pulse/README.es.md"><img src="assets/es/cards/retail-pulse.svg" alt="retail-pulse - Operación de retail e indicadores de ventas en PHP 8 y Laravel" width="100%"></a>
+    </td>
+  </tr>
+</table>
 
-| Área | Herramientas |
-| --- | --- |
-| Lenguajes | Java · Python · JavaScript · PHP · SQL |
-| Frameworks | Spring Boot · Angular · Node.js · Express · FastAPI · Streamlit |
-| Datos | MySQL · PostgreSQL · SQL Server · MongoDB · SQLite · scikit-learn |
-| Seguridad y redes | Ethical hacking · seguridad defensiva · IPv6 · networking |
-| Herramientas | Git · GitHub Actions · Docker · Linux · AWS · Figma |
+<p align="center"><img src="assets/es/header-roadmap.svg" alt="Hoja de ruta" width="100%"></p>
 
-## Estructura del repositorio
+<table>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/sentinel-console/README.es.md"><img src="assets/es/cards/sentinel-console.svg" alt="sentinel-console - Consola de operaciones en Angular para sentinel-soc, diseñada en Figma" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/telemetry-vault/README.es.md"><img src="assets/es/cards/telemetry-vault.svg" alt="telemetry-vault - Almacén documental para telemetría de eventos con pipelines de agregación" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/data-warehouse-lab/README.es.md"><img src="assets/es/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Bodega de datos en estrella con ETL y analítica SQL" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/offsec-lab/README.es.md"><img src="assets/es/cards/offsec-lab.svg" alt="offsec-lab - Laboratorio aislado de ethical hacking con informes metódicos" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/ipv6-network-lab/README.es.md"><img src="assets/es/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - Laboratorio de direccionamiento y enrutamiento IPv6 con planificador" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/cloud-deploy-kit/README.es.md"><img src="assets/es/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Pipelines de despliegue repetibles en AWS para PQRS Flow" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/linux-hardening-kit/README.es.md"><img src="assets/es/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Chequeos de endurecimiento e informes para servidores Linux" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/trace-contracts/README.es.md"><img src="assets/es/cards/trace-contracts.svg" alt="trace-contracts - Contratos inteligentes para trazabilidad de registros a prueba de alteraciones" width="100%"></a>
+    </td>
+  </tr>
+</table>
 
-```text
-assets/      banner, tarjetas de proyecto y capturas
-projects/    un caso de estudio por proyecto, más una plantilla
-```
+[Hoja de ruta](roadmap/README.es.md)
+
+<p align="center"><img src="assets/es/header-stack.svg" alt="Mapa del stack" width="100%"></p>
+
+<p align="center"><img src="assets/es/stack-map.svg" alt="Mapa del stack" width="100%"></p>
+
+<p align="center"><img src="assets/es/wave.svg" alt="Construido de punta a punta  ·  un macroproyecto por tecnología" width="100%"></p>

@@ -10,16 +10,16 @@ Repository: [OAlexProgramerO/project-name](https://github.com/OAlexProgramerO/pr
 | Stack | |
 | Quality | |
 
-## Problem
+## The problem
 
-## Solution
-
-## Highlights
+## What it does
 
 ## Architecture
 
 ```text
 
 ```
+
+## Engineering highlights
 
 ## Known limits

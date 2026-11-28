@@ -1,0 +1,869 @@
+{
+  "handle": "OAlexProgramerO",
+  "repo_name": "OAlexProgramerO",
+  "headline": "Data Analyst & Software Developer",
+  "tagline": "Cybersecurity & ML  ·  Python  ·  Java  ·  SQL",
+  "motto": "Building end-to-end tech solutions",
+  "building": {
+    "en": "Currently building",
+    "es": "Construyendo ahora"
+  },
+  "rotating": {
+    "en": [
+      "full-stack web systems",
+      "machine learning pipelines",
+      "secure-by-design APIs",
+      "data analytics solutions"
+    ],
+    "es": [
+      "sistemas web full-stack",
+      "pipelines de machine learning",
+      "APIs seguras por diseño",
+      "soluciones de analítica de datos"
+    ]
+  },
+  "footer": {
+    "en": "Built end to end  ·  one macro project per technology",
+    "es": "Construido de punta a punta  ·  un macroproyecto por tecnología"
+  },
+  "pitch": {
+    "en": "I build complete systems: database, API, interface, tests and deployment. This portfolio grows one macro project per technology in my stack.",
+    "es": "Construyo sistemas completos: base de datos, API, interfaz, pruebas y despliegue. Este portafolio crece con un macroproyecto por cada tecnología de mi stack."
+  },
+  "projects": [
+    {
+      "id": "pqrs-flow",
+      "name": "PQRS Flow",
+      "section": "featured",
+      "status": "complete",
+      "version": "v1.0.0",
+      "scene": "tickets",
+      "chips": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "SQLite",
+        "Docker",
+        "Playwright"
+      ],
+      "repo": "https://github.com/OAlexProgramerO/pqrs-flow",
+      "case_study": true,
+      "tagline": {
+        "en": "Submit, track and manage citizen requests end to end",
+        "es": "Radica, rastrea y gestiona solicitudes ciudadanas de punta a punta"
+      },
+      "summary": {
+        "en": "A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.",
+        "es": "Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un número de caso único y la sigue con su correo. El personal trabaja desde un panel protegido con roles, MFA TOTP, plazos en días hábiles, adjuntos seguros, reportes y auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API Express por capas, SQLite con migraciones versionadas, Docker y CI."
+      },
+      "stats": [
+        {
+          "value": "v1.0.0",
+          "label": {
+            "en": "stable release",
+            "es": "versión estable"
+          }
+        },
+        {
+          "value": "0",
+          "label": {
+            "en": "frontend build steps",
+            "es": "pasos de compilación"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "workflow stages",
+            "es": "etapas del flujo"
+          }
+        },
+        {
+          "value": "TOTP",
+          "label": {
+            "en": "MFA and recovery codes",
+            "es": "MFA y códigos de recuperación"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wifi-tunja-smart-predictor",
+      "name": "WiFi Tunja Smart Predictor",
+      "section": "featured",
+      "status": "building",
+      "version": "V8.12.0",
+      "scene": "wifi",
+      "chips": [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Streamlit",
+        "Docker",
+        "pytest"
+      ],
+      "repo": "https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor",
+      "case_study": true,
+      "tagline": {
+        "en": "End-to-end machine learning on simulated public WiFi demand",
+        "es": "Machine learning de extremo a extremo sobre demanda simulada de WiFi público"
+      },
+      "summary": {
+        "en": "An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.",
+        "es": "Un sistema de machine learning de extremo a extremo para la demanda horaria de WiFi público. Genera y valida datos sintéticos, entrena y compara modelos candidatos con una partición cronológica y sirve el pipeline seleccionado con FastAPI y un dashboard en Streamlit, con un asistente determinista en español e inglés. Hoy incluye orquestación de experimentos, compuertas de evaluación, políticas reutilizables y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos."
+      },
+      "stats": [
+        {
+          "value": "~60k",
+          "label": {
+            "en": "synthetic rows",
+            "es": "filas sintéticas"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "access points",
+            "es": "puntos de acceso"
+          }
+        },
+        {
+          "value": "12",
+          "label": {
+            "en": "zones",
+            "es": "zonas"
+          }
+        },
+        {
+          "value": "5+2",
+          "label": {
+            "en": "classifiers and regressors",
+            "es": "clasificadores y regresores"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sentinel-soc",
+      "name": "sentinel-soc",
+      "section": "development",
+      "status": "building",
+      "version": "",
+      "scene": "radar",
+      "chips": [
+        "Java 21",
+        "Spring Boot"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Security operations platform on Java 21 and Spring Boot",
+        "es": "Plataforma de operaciones de seguridad en Java 21 y Spring Boot"
+      },
+      "summary": {
+        "en": "Security operations backend built with Java 21 and Spring Boot.",
+        "es": "Backend de operaciones de seguridad construido con Java 21 y Spring Boot."
+      },
+      "proves": [
+        "Java",
+        "Spring Boot",
+        "Defensive security"
+      ],
+      "scope": {
+        "en": [
+          "Event ingestion API with validation",
+          "Detection rules that raise alerts with severity",
+          "Alert triage workflow with an audit trail",
+          "Layered architecture, automated tests and CI"
+        ],
+        "es": [
+          "API de ingesta de eventos con validación",
+          "Reglas de detección que generan alertas con severidad",
+          "Flujo de triaje de alertas con auditoría",
+          "Arquitectura por capas, pruebas automáticas y CI"
+        ]
+      },
+      "done": {
+        "en": [
+          "Public repository with a bilingual README",
+          "Tests and CI passing on every push",
+          "Docker Compose to run it in one command"
+        ],
+        "es": [
+          "Repositorio público con README bilingüe",
+          "Pruebas y CI en verde en cada push",
+          "Docker Compose para ejecutarlo en un comando"
+        ]
+      }
+    },
+    {
+      "id": "retail-pulse",
+      "name": "retail-pulse",
+      "section": "development",
+      "status": "building",
+      "version": "",
+      "scene": "retail",
+      "chips": [
+        "PHP 8",
+        "Laravel"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Retail operations and sales insights on PHP 8 and Laravel",
+        "es": "Operación de retail e indicadores de ventas en PHP 8 y Laravel"
+      },
+      "summary": {
+        "en": "Retail operations application built with PHP 8 and Laravel.",
+        "es": "Aplicación de operación de retail construida con PHP 8 y Laravel."
+      },
+      "proves": [
+        "PHP",
+        "Laravel",
+        "MySQL"
+      ],
+      "scope": {
+        "en": [
+          "Products, inventory and sales modules",
+          "Dashboard with daily and weekly trends",
+          "Roles and permissions",
+          "Relational schema with migrations and seeders",
+          "Automated tests and CI"
+        ],
+        "es": [
+          "Módulos de productos, inventario y ventas",
+          "Dashboard con tendencias diarias y semanales",
+          "Roles y permisos",
+          "Esquema relacional con migraciones y seeders",
+          "Pruebas automáticas y CI"
+        ]
+      },
+      "done": {
+        "en": [
+          "Public repository with a bilingual README",
+          "Feature tests covering the sales flow",
+          "Seed data to explore the dashboard immediately"
+        ],
+        "es": [
+          "Repositorio público con README bilingüe",
+          "Pruebas de funcionalidad del flujo de ventas",
+          "Datos de ejemplo para explorar el dashboard de inmediato"
+        ]
+      }
+    },
+    {
+      "id": "sentinel-console",
+      "name": "sentinel-console",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "console",
+      "chips": [
+        "Angular",
+        "TypeScript",
+        "Figma"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Angular operations console for sentinel-soc, designed in Figma",
+        "es": "Consola de operaciones en Angular para sentinel-soc, diseñada en Figma"
+      },
+      "summary": {
+        "en": "The frontend counterpart of sentinel-soc: designed first in Figma, then built as an Angular application.",
+        "es": "La contraparte de frontend de sentinel-soc: se diseña primero en Figma y luego se construye como aplicación Angular."
+      },
+      "proves": [
+        "Angular",
+        "Figma"
+      ],
+      "scope": {
+        "en": [
+          "Figma design system and screen flows",
+          "Angular application with authenticated routes",
+          "Alert views consuming the sentinel-soc API",
+          "Component tests and accessibility checks"
+        ],
+        "es": [
+          "Sistema de diseño y flujos de pantallas en Figma",
+          "Aplicación Angular con rutas autenticadas",
+          "Vistas de alertas que consumen la API de sentinel-soc",
+          "Pruebas de componentes y revisión de accesibilidad"
+        ]
+      },
+      "done": {
+        "en": [
+          "Design file linked from the case study",
+          "End-to-end flow working against a real API",
+          "CI running lint, tests and build"
+        ],
+        "es": [
+          "Archivo de diseño enlazado en el caso de estudio",
+          "Flujo de punta a punta contra una API real",
+          "CI ejecutando lint, pruebas y compilación"
+        ]
+      }
+    },
+    {
+      "id": "telemetry-vault",
+      "name": "telemetry-vault",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "vault",
+      "chips": [
+        "MongoDB",
+        "Python",
+        "Docker"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Document store for event telemetry with aggregation pipelines",
+        "es": "Almacén documental para telemetría de eventos con pipelines de agregación"
+      },
+      "summary": {
+        "en": "A NoSQL project that models event telemetry as documents and answers analytical questions with aggregation pipelines.",
+        "es": "Un proyecto NoSQL que modela telemetría de eventos como documentos y responde preguntas analíticas con pipelines de agregación."
+      },
+      "proves": [
+        "NoSQL",
+        "MongoDB"
+      ],
+      "scope": {
+        "en": [
+          "Document schema design and validation rules",
+          "Time-series collections and index strategy",
+          "Aggregation pipelines for metrics and rankings",
+          "Python analysis with reproducible notebooks"
+        ],
+        "es": [
+          "Diseño de esquema documental y reglas de validación",
+          "Colecciones de series de tiempo y estrategia de índices",
+          "Pipelines de agregación para métricas y rankings",
+          "Análisis en Python con notebooks reproducibles"
+        ]
+      },
+      "done": {
+        "en": [
+          "Schema decisions documented against a relational alternative",
+          "Indexes justified with measured query plans",
+          "Docker Compose with seed data"
+        ],
+        "es": [
+          "Decisiones de esquema documentadas frente a una alternativa relacional",
+          "Índices justificados con planes de consulta medidos",
+          "Docker Compose con datos de ejemplo"
+        ]
+      }
+    },
+    {
+      "id": "data-warehouse-lab",
+      "name": "data-warehouse-lab",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "warehouse",
+      "chips": [
+        "PostgreSQL",
+        "SQL Server",
+        "MySQL",
+        "Python"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Star-schema warehouse with ETL and SQL analytics",
+        "es": "Bodega de datos en estrella con ETL y analítica SQL"
+      },
+      "summary": {
+        "en": "A data analytics project: a dimensional model, a Python ETL and SQL analytics, ported across three relational engines.",
+        "es": "Un proyecto de analítica de datos: modelo dimensional, ETL en Python y analítica SQL, portado a tres motores relacionales."
+      },
+      "proves": [
+        "PostgreSQL",
+        "SQL Server",
+        "MySQL",
+        "Data analytics"
+      ],
+      "scope": {
+        "en": [
+          "Dimensional model with fact and dimension tables",
+          "Python ETL with data quality checks",
+          "SQL views, window functions and rankings",
+          "The same model ported to SQL Server and MySQL",
+          "Dashboards over the warehouse"
+        ],
+        "es": [
+          "Modelo dimensional con tablas de hechos y dimensiones",
+          "ETL en Python con controles de calidad de datos",
+          "Vistas SQL, funciones de ventana y rankings",
+          "El mismo modelo portado a SQL Server y MySQL",
+          "Dashboards sobre la bodega"
+        ]
+      },
+      "done": {
+        "en": [
+          "Model diagram and data dictionary",
+          "Reproducible load from raw files",
+          "Differences between engines documented"
+        ],
+        "es": [
+          "Diagrama del modelo y diccionario de datos",
+          "Carga reproducible desde archivos crudos",
+          "Diferencias entre motores documentadas"
+        ]
+      }
+    },
+    {
+      "id": "offsec-lab",
+      "name": "offsec-lab",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "terminal",
+      "chips": [
+        "Linux",
+        "Python",
+        "Ethical hacking"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Isolated ethical-hacking lab with methodical write-ups",
+        "es": "Laboratorio aislado de ethical hacking con informes metódicos"
+      },
+      "summary": {
+        "en": "An offensive-security portfolio piece: a private lab and written methodology. Everything runs only on systems that belong to the lab.",
+        "es": "Una pieza de seguridad ofensiva: laboratorio privado y metodología escrita. Todo corre solo sobre sistemas propios del laboratorio."
+      },
+      "proves": [
+        "Ethical hacking",
+        "Linux"
+      ],
+      "scope": {
+        "en": [
+          "Isolated lab network on virtual machines",
+          "Deliberately vulnerable applications hosted in the lab",
+          "Repeatable method: reconnaissance, enumeration, exploitation, reporting",
+          "Remediation guidance for every finding",
+          "Small Python helpers for the lab"
+        ],
+        "es": [
+          "Red de laboratorio aislada en máquinas virtuales",
+          "Aplicaciones vulnerables a propósito alojadas en el laboratorio",
+          "Método repetible: reconocimiento, enumeración, explotación, informe",
+          "Guía de remediación para cada hallazgo",
+          "Pequeñas utilidades en Python para el laboratorio"
+        ]
+      },
+      "done": {
+        "en": [
+          "Lab setup reproducible from the documentation",
+          "At least five full write-ups with fixes",
+          "Explicit scope and authorization statement"
+        ],
+        "es": [
+          "Laboratorio reproducible desde la documentación",
+          "Al menos cinco informes completos con correcciones",
+          "Declaración explícita de alcance y autorización"
+        ]
+      }
+    },
+    {
+      "id": "ipv6-network-lab",
+      "name": "ipv6-network-lab",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "network",
+      "chips": [
+        "IPv6",
+        "Networking",
+        "Python"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "IPv6 addressing and routing lab with an address planner",
+        "es": "Laboratorio de direccionamiento y enrutamiento IPv6 con planificador"
+      },
+      "summary": {
+        "en": "A networking project built on IPv6: simulated topologies, an addressing plan and a Python tool that validates subnetting.",
+        "es": "Un proyecto de redes sobre IPv6: topologías simuladas, plan de direccionamiento y una herramienta en Python que valida la segmentación."
+      },
+      "proves": [
+        "IPv6",
+        "Networking"
+      ],
+      "scope": {
+        "en": [
+          "Simulated topologies with documented configurations",
+          "Hierarchical addressing plan",
+          "SLAAC, DHCPv6 and access control lists",
+          "Python planner that validates and exports subnets"
+        ],
+        "es": [
+          "Topologías simuladas con configuraciones documentadas",
+          "Plan de direccionamiento jerárquico",
+          "SLAAC, DHCPv6 y listas de control de acceso",
+          "Planificador en Python que valida y exporta subredes"
+        ]
+      },
+      "done": {
+        "en": [
+          "Topology diagrams and full configurations in the repository",
+          "Planner covered by unit tests",
+          "Troubleshooting notes for common failures"
+        ],
+        "es": [
+          "Diagramas de topología y configuraciones completas en el repositorio",
+          "Planificador cubierto por pruebas unitarias",
+          "Notas de diagnóstico para fallas comunes"
+        ]
+      }
+    },
+    {
+      "id": "cloud-deploy-kit",
+      "name": "cloud-deploy-kit",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "cloud",
+      "chips": [
+        "AWS",
+        "Docker",
+        "GitHub Actions",
+        "Linux"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Repeatable AWS deployment pipelines for PQRS Flow",
+        "es": "Pipelines de despliegue repetibles en AWS para PQRS Flow"
+      },
+      "summary": {
+        "en": "A cloud project that takes a finished application to AWS with automated pipelines, keeping the single-instance SQLite design in mind.",
+        "es": "Un proyecto de nube que lleva una aplicación terminada a AWS con pipelines automatizados, respetando el diseño de una sola instancia con SQLite."
+      },
+      "proves": [
+        "AWS",
+        "Linux",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "scope": {
+        "en": [
+          "Container deployment of PQRS Flow on AWS",
+          "Infrastructure described as code",
+          "CI/CD pipeline with build, test and deploy gates",
+          "Backups copied to object storage",
+          "Health checks and basic monitoring"
+        ],
+        "es": [
+          "Despliegue en contenedor de PQRS Flow en AWS",
+          "Infraestructura descrita como código",
+          "Pipeline de CI/CD con compuertas de compilación, pruebas y despliegue",
+          "Respaldos copiados a almacenamiento de objetos",
+          "Chequeos de salud y monitoreo básico"
+        ]
+      },
+      "done": {
+        "en": [
+          "One command or one merge deploys the stack",
+          "Rollback procedure tested and documented",
+          "Cost estimate documented"
+        ],
+        "es": [
+          "Un comando o un merge despliega todo el stack",
+          "Procedimiento de reversión probado y documentado",
+          "Estimación de costos documentada"
+        ]
+      }
+    },
+    {
+      "id": "linux-hardening-kit",
+      "name": "linux-hardening-kit",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "shield",
+      "chips": [
+        "Linux",
+        "Bash",
+        "Python"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Hardening checks and reports for Linux servers",
+        "es": "Chequeos de endurecimiento e informes para servidores Linux"
+      },
+      "summary": {
+        "en": "A defensive-security tool that audits a Linux host and produces a readable report with remediation steps.",
+        "es": "Una herramienta de seguridad defensiva que audita un servidor Linux y produce un informe legible con pasos de remediación."
+      },
+      "proves": [
+        "Linux",
+        "Defensive security"
+      ],
+      "scope": {
+        "en": [
+          "Checks for SSH, users, permissions, services and firewall",
+          "Report generation in Markdown and JSON",
+          "Remediation suggestions for each failed check",
+          "Tests that run inside containers"
+        ],
+        "es": [
+          "Chequeos de SSH, usuarios, permisos, servicios y firewall",
+          "Generación de informes en Markdown y JSON",
+          "Sugerencias de remediación por cada chequeo fallido",
+          "Pruebas que corren dentro de contenedores"
+        ]
+      },
+      "done": {
+        "en": [
+          "Read-only by default, changes only with an explicit flag",
+          "Checks documented with their rationale",
+          "Sample report included"
+        ],
+        "es": [
+          "Solo lectura por defecto, cambios solo con una bandera explícita",
+          "Chequeos documentados con su justificación",
+          "Informe de ejemplo incluido"
+        ]
+      }
+    },
+    {
+      "id": "trace-contracts",
+      "name": "trace-contracts",
+      "section": "roadmap",
+      "status": "planned",
+      "version": "",
+      "scene": "chain",
+      "chips": [
+        "Solidity",
+        "Hardhat",
+        "Smart contracts"
+      ],
+      "repo": null,
+      "case_study": false,
+      "tagline": {
+        "en": "Smart contracts for tamper-evident record traceability",
+        "es": "Contratos inteligentes para trazabilidad de registros a prueba de alteraciones"
+      },
+      "summary": {
+        "en": "A blockchain project: smart contracts that anchor record hashes so changes become detectable.",
+        "es": "Un proyecto de blockchain: contratos inteligentes que anclan hashes de registros para que los cambios sean detectables."
+      },
+      "proves": [
+        "Smart contracts"
+      ],
+      "scope": {
+        "en": [
+          "Solidity contracts that anchor and verify hashes",
+          "Unit tests for the contract behaviour",
+          "Local chain deployment scripts",
+          "Gas and security review notes",
+          "Minimal interface to read anchored records"
+        ],
+        "es": [
+          "Contratos en Solidity que anclan y verifican hashes",
+          "Pruebas unitarias del comportamiento del contrato",
+          "Scripts de despliegue en cadena local",
+          "Notas de revisión de gas y seguridad",
+          "Interfaz mínima para leer registros anclados"
+        ]
+      },
+      "done": {
+        "en": [
+          "All contract paths covered by tests",
+          "Deployment reproducible on a local chain",
+          "Threat model documented"
+        ],
+        "es": [
+          "Todas las rutas del contrato cubiertas por pruebas",
+          "Despliegue reproducible en una cadena local",
+          "Modelo de amenazas documentado"
+        ]
+      }
+    }
+  ],
+  "stack": [
+    {
+      "name": {
+        "en": "Languages",
+        "es": "Lenguajes"
+      },
+      "items": [
+        {
+          "name": "Python",
+          "status": "proven"
+        },
+        {
+          "name": "JavaScript",
+          "status": "proven"
+        },
+        {
+          "name": "SQL",
+          "status": "proven"
+        },
+        {
+          "name": "Java",
+          "status": "building"
+        },
+        {
+          "name": "PHP",
+          "status": "building"
+        },
+        {
+          "name": "NoSQL",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Frameworks",
+        "es": "Frameworks"
+      },
+      "items": [
+        {
+          "name": "Node.js",
+          "status": "proven"
+        },
+        {
+          "name": "Express",
+          "status": "proven"
+        },
+        {
+          "name": "FastAPI",
+          "status": "proven"
+        },
+        {
+          "name": "Streamlit",
+          "status": "proven"
+        },
+        {
+          "name": "Spring Boot",
+          "status": "building"
+        },
+        {
+          "name": "Laravel",
+          "status": "building"
+        },
+        {
+          "name": "Angular",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Data",
+        "es": "Datos"
+      },
+      "items": [
+        {
+          "name": "SQLite",
+          "status": "proven"
+        },
+        {
+          "name": "scikit-learn",
+          "status": "proven"
+        },
+        {
+          "name": "Data analytics",
+          "status": "building"
+        },
+        {
+          "name": "PostgreSQL",
+          "status": "planned"
+        },
+        {
+          "name": "MySQL",
+          "status": "planned"
+        },
+        {
+          "name": "SQL Server",
+          "status": "planned"
+        },
+        {
+          "name": "MongoDB",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Security and networks",
+        "es": "Seguridad y redes"
+      },
+      "items": [
+        {
+          "name": "Application security",
+          "status": "proven"
+        },
+        {
+          "name": "Defensive security",
+          "status": "building"
+        },
+        {
+          "name": "Ethical hacking",
+          "status": "planned"
+        },
+        {
+          "name": "IPv6",
+          "status": "planned"
+        },
+        {
+          "name": "Networking",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tooling",
+        "es": "Herramientas"
+      },
+      "items": [
+        {
+          "name": "Git",
+          "status": "proven"
+        },
+        {
+          "name": "GitHub Actions",
+          "status": "proven"
+        },
+        {
+          "name": "Docker",
+          "status": "proven"
+        },
+        {
+          "name": "Linux",
+          "status": "planned"
+        },
+        {
+          "name": "AWS",
+          "status": "planned"
+        },
+        {
+          "name": "Figma",
+          "status": "planned"
+        },
+        {
+          "name": "Smart contracts",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "terms": {
+    "Application security": "Seguridad de aplicaciones",
+    "Defensive security": "Seguridad defensiva",
+    "Data analytics": "Analítica de datos",
+    "Smart contracts": "Contratos inteligentes",
+    "Networking": "Redes"
+  }
+}

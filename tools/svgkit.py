@@ -1,0 +1,152 @@
+import textwrap
+from xml.sax.saxutils import escape
+
+SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
+MONO = "SFMono-Regular,Consolas,'Liberation Mono',monospace"
+
+C = {
+    "bg0": "#0a111c",
+    "bg1": "#0e2c35",
+    "card0": "#0c1722",
+    "card1": "#0f2530",
+    "line": "#1f3b47",
+    "teal": "#2dd4bf",
+    "sky": "#38bdf8",
+    "amber": "#f59e0b",
+    "violet": "#a78bfa",
+    "rose": "#fb7185",
+    "green": "#4ade80",
+    "text": "#f1f5f9",
+    "muted": "#94a3b8",
+    "dim": "#64748b",
+    "panel": "#0f2a36",
+    "panel2": "#12404a",
+    "step": "#2a5563",
+}
+
+STATUS_COLOR = {"complete": C["teal"], "building": C["amber"], "planned": C["violet"]}
+
+BASE_CSS = """
+text{font-family:SANS_}
+.m{font-family:MONO_}
+.f{animation:f1 5s ease-in-out infinite alternate}
+.f2{animation-duration:6.5s;animation-delay:-2s}
+.f3{animation-duration:7.5s;animation-delay:-4s}
+.p{transform-box:fill-box;transform-origin:center;animation:pl 2.6s ease-in-out infinite}
+.fl{stroke-dasharray:7 9;animation:fw 1.4s linear infinite}
+.bl{animation:bk 1.1s steps(1,end) infinite}
+.sw{transform-box:fill-box;transform-origin:center;animation:sp 5s linear infinite}
+.gr{transform-box:fill-box;transform-origin:50% 100%;animation:gw 3.4s ease-in-out infinite alternate}
+.dr{animation:dw 6s ease-in-out infinite}
+.sx{transform-box:fill-box;transform-origin:0 50%;animation:sx 4s ease-in-out infinite alternate}
+.tr{animation:tr 3.2s ease-out both}
+@keyframes f1{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@keyframes pl{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes fw{to{stroke-dashoffset:-16}}
+@keyframes bk{0%{opacity:1}50%{opacity:0}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes gw{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes dw{0%{stroke-dasharray:1;stroke-dashoffset:1}55%,100%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes sx{from{transform:scaleX(.3)}to{transform:scaleX(1)}}
+@keyframes tr{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+""".replace("SANS_", SANS).replace("MONO_", MONO)
+
+STD_DEFS = (
+    '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%(bg0)s"/><stop offset="1" stop-color="%(bg1)s"/></linearGradient>'
+    '<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%(card0)s"/><stop offset="1" stop-color="%(card1)s"/></linearGradient>'
+    '<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%(teal)s"/><stop offset="1" stop-color="%(sky)s"/></linearGradient>'
+    '<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%(teal)s" stop-opacity=".35"/><stop offset="1" stop-color="%(teal)s" stop-opacity="0"/></linearGradient>'
+    '<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%(teal)s" stop-opacity=".0"/><stop offset="1" stop-color="%(teal)s" stop-opacity=".55"/></linearGradient>'
+    '<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="%(teal)s" fill-opacity=".13"/></pattern>'
+    '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="%(teal)s"/></marker>'
+) % C
+
+
+def glow(id_, color, opacity=0.35):
+    return (
+        '<radialGradient id="%s"><stop offset="0" stop-color="%s" stop-opacity="%s"/>'
+        '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
+    ) % (id_, color, opacity, color)
+
+
+def svg(w, h, body, title, defs="", css=""):
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">'
+        "<title>%s</title><defs>%s%s<style>%s%s</style></defs>%s</svg>\n"
+        % (w, h, escape(title, {'"': "&quot;"}), escape(title), STD_DEFS, defs, BASE_CSS, css, body)
+    )
+
+
+def t(x, y, s, size=16, fill=None, weight=400, anchor="start", mono=False, extra=""):
+    fill = fill or C["text"]
+    cls = ' class="m"' if mono else ""
+    return '<text x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s"%s %s>%s</text>' % (
+        x, y, size, weight, fill, anchor, cls, extra, escape(s)
+    )
+
+
+def wrap_text(x, y, s, width, size=20, fill=None, line=None, **kw):
+    line = line or int(size * 1.4)
+    lines = textwrap.wrap(s, width)
+    out = [t(x, y + i * line, ln, size, fill, **kw) for i, ln in enumerate(lines)]
+    return "".join(out), len(lines)
+
+
+def chip_w(label, size=14, pad=28):
+    return int(len(label) * size * 0.6 + pad)
+
+
+def chips(items, x, y, max_x, size=14, row_h=40, fill=None, stroke=None, color=None):
+    fill = fill or "#12303a"
+    stroke = stroke or "#1d5360"
+    color = color or "#7ee7da"
+    out = []
+    cx = x
+    cy = y
+    rows = 1
+    for label in items:
+        w = chip_w(label, size)
+        if cx + w > max_x and cx > x:
+            cx = x
+            cy += row_h
+            rows += 1
+        out.append('<rect x="%d" y="%d" width="%d" height="32" rx="16" fill="%s" stroke="%s"/>' % (cx, cy, w, fill, stroke))
+        out.append(t(cx + w / 2, cy + 21, label, size, color, anchor="middle", mono=True))
+        cx += w + 10
+    return "".join(out), rows
+
+
+def pill(x, y, label, color, size=14):
+    w = int(len(label) * size * 0.62 + 44)
+    out = (
+        '<rect x="%d" y="%d" width="%d" height="32" rx="16" fill="%s" fill-opacity=".1" stroke="%s" stroke-width="1.5"/>'
+        '<circle class="p" cx="%d" cy="%d" r="5" fill="%s"/>' % (x, y, w, color, color, x + 18, y + 16, color)
+    )
+    out += t(x + 32, y + 21, label, size, color, 700)
+    return out, w
+
+
+def seq_keyframes(name, start, end=92, hold_from=None):
+    a = start
+    b = min(start + 4, end)
+    return "@keyframes %s{0%%,%d%%{opacity:0}%d%%,%d%%{opacity:1}%d%%,100%%{opacity:0}}" % (name, a, b, end, min(end + 5, 99))
+
+
+def dot_bg(w, h, rx=18, stroke="line"):
+    return (
+        '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#cg)" stroke="%s" stroke-width="2"/>'
+        '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#dots)"/>' % (w - 2, h - 2, rx, C[stroke], w - 2, h - 2, rx)
+    )
+
+
+def box(x, y, w, h, fill=None, stroke=None, rx=12, sw=1.5, extra=""):
+    return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s" stroke="%s" stroke-width="%s" %s/>' % (
+        x, y, w, h, rx, fill or C["panel"], stroke or C["step"], sw, extra
+    )
+
+
+def arrow(x1, y1, x2, y2, color=None, flow=True):
+    color = color or C["teal"]
+    cls = ' class="fl"' if flow else ""
+    return '<path d="M%s %s L%s %s" stroke="%s" stroke-width="2.2" fill="none" marker-end="url(#arr)"%s/>' % (x1, y1, x2, y2, color, cls)

@@ -1,51 +1,95 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="OAlexProgramerO banner" width="100%">
+  <img src="assets/en/banner.svg" alt="OAlexProgramerO - Data Analyst &amp; Software Developer" width="100%">
 </p>
 
 <p align="center">
   English · <a href="README.es.md">Español</a>
 </p>
 
-## Featured projects
+<p align="center">
+  <sub>I build complete systems: database, API, interface, tests and deployment. This portfolio grows one macro project per technology in my stack.</sub>
+</p>
+
+<p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
-  <img src="assets/cards/pqrs-flow.svg" alt="PQRS Flow" width="100%">
+  <img src="assets/en/cards/pqrs-flow.svg" alt="PQRS Flow - Submit, track and manage citizen requests end to end" width="100%">
 </a>
 
-A web system to submit, track and manage petitions, complaints, claims and suggestions. Citizens get a unique case number and can check progress with their email; staff work from a protected panel with roles, MFA, deadlines, secure attachments, reports and an append-only audit history. Vanilla JavaScript frontend with no build step, Express API and SQLite.
+<img src="assets/en/stats/pqrs-flow.svg" alt="PQRS Flow key facts" width="100%">
+
+A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.
 
 [Case study](projects/pqrs-flow/README.md) · [Repository](https://github.com/OAlexProgramerO/pqrs-flow)
 
 <br>
 
 <a href="https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor">
-  <img src="assets/cards/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor" width="100%">
+  <img src="assets/en/cards/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor - End-to-end machine learning on simulated public WiFi demand" width="100%">
 </a>
 
-An end-to-end machine learning system that predicts hourly public WiFi demand from simulated data: validation, chronological splits, model comparison, a FastAPI inference service, a Streamlit dashboard and a deterministic assistant. It also includes experiment orchestration, evaluation gates and an offline-verifiable audit trail. All demand data is synthetic.
+<img src="assets/en/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
+
+An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.
 
 [Case study](projects/wifi-tunja-smart-predictor/README.md) · [Repository](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
-## In development
+<br>
 
-| Project | Stack |
-| --- | --- |
-| sentinel-soc | Java 21 · Spring Boot |
-| retail-pulse | PHP 8 · Laravel |
+<p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
 
-## Stack
+<table>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Security operations platform on Java 21 and Spring Boot" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="100%"></a>
+    </td>
+  </tr>
+</table>
 
-| Area | Tools |
-| --- | --- |
-| Languages | Java · Python · JavaScript · PHP · SQL |
-| Frameworks | Spring Boot · Angular · Node.js · Express · FastAPI · Streamlit |
-| Data | MySQL · PostgreSQL · SQL Server · MongoDB · SQLite · scikit-learn |
-| Security and networks | Ethical hacking · defensive security · IPv6 · networking |
-| Tooling | Git · GitHub Actions · Docker · Linux · AWS · Figma |
+<p align="center"><img src="assets/en/header-roadmap.svg" alt="Roadmap" width="100%"></p>
 
-## Repository layout
+<table>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/sentinel-console/README.md"><img src="assets/en/cards/sentinel-console.svg" alt="sentinel-console - Angular operations console for sentinel-soc, designed in Figma" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/telemetry-vault/README.md"><img src="assets/en/cards/telemetry-vault.svg" alt="telemetry-vault - Document store for event telemetry with aggregation pipelines" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/data-warehouse-lab/README.md"><img src="assets/en/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Star-schema warehouse with ETL and SQL analytics" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/offsec-lab/README.md"><img src="assets/en/cards/offsec-lab.svg" alt="offsec-lab - Isolated ethical-hacking lab with methodical write-ups" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/ipv6-network-lab/README.md"><img src="assets/en/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - IPv6 addressing and routing lab with an address planner" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/cloud-deploy-kit/README.md"><img src="assets/en/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Repeatable AWS deployment pipelines for PQRS Flow" width="100%"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="roadmap/linux-hardening-kit/README.md"><img src="assets/en/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Hardening checks and reports for Linux servers" width="100%"></a>
+    </td>
+    <td width="50%">
+      <a href="roadmap/trace-contracts/README.md"><img src="assets/en/cards/trace-contracts.svg" alt="trace-contracts - Smart contracts for tamper-evident record traceability" width="100%"></a>
+    </td>
+  </tr>
+</table>
 
-```text
-assets/      banner, project cards and screenshots
-projects/    one case study per project, plus a template
-```
+[Roadmap](roadmap/README.md)
+
+<p align="center"><img src="assets/en/header-stack.svg" alt="Stack map" width="100%"></p>
+
+<p align="center"><img src="assets/en/stack-map.svg" alt="Stack map" width="100%"></p>
+
+<p align="center"><img src="assets/en/wave.svg" alt="Built end to end  ·  one macro project per technology" width="100%"></p>

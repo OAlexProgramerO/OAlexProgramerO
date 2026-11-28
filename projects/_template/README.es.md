@@ -10,16 +10,16 @@ Repositorio: [OAlexProgramerO/nombre-del-proyecto](https://github.com/OAlexProgr
 | Stack | |
 | Calidad | |
 
-## Problema
+## El problema
 
-## Solución
-
-## Aspectos destacados
+## Qué hace
 
 ## Arquitectura
 
 ```text
 
 ```
+
+## Aspectos de ingeniería
 
 ## Límites conocidos

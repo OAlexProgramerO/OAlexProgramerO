@@ -10,6 +10,8 @@
   <sub>I build complete systems: database, API, interface, tests and deployment. This portfolio grows one macro project per technology in my stack.</sub>
 </p>
 
+<p align="center"><img src="assets/en/terminal.svg" alt="terminal" width="100%"></p>
+
 <p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
@@ -35,6 +37,31 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 [Case study](projects/wifi-tunja-smart-predictor/README.md) · [Repository](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
 <br>
+
+<p align="center"><img src="assets/en/divider.svg" alt="$ git log --graph --oneline" width="100%"></p>
+
+<p align="center"><img src="assets/en/header-playbook.svg" alt="How I build" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/en/cards/play-plan.svg" alt="Plan and design" width="100%"></td>
+    <td width="50%"><img src="assets/en/cards/play-architecture.svg" alt="Architecture" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/en/cards/play-security.svg" alt="Security by design" width="100%"></td>
+    <td width="50%"><img src="assets/en/cards/play-testing.svg" alt="Testing" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/en/cards/play-delivery.svg" alt="Delivery" width="100%"></td>
+    <td width="50%"><img src="assets/en/cards/play-data.svg" alt="Data and ML" width="100%"></td>
+  </tr>
+</table>
+
+<p align="center"><img src="assets/en/header-live.svg" alt="Live stats" width="100%"></p>
+
+<p align="center"><img src="assets/en/../generated/en/stats.svg" alt="Live stats" width="100%"></p>
+
+<p align="center"><img src="assets/en/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
 <p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
 
@@ -88,8 +115,12 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 [Roadmap](roadmap/README.md)
 
+<p align="center"><img src="assets/en/header-universe.svg" alt="Tech universe" width="100%"></p>
+
+<p align="center"><img src="assets/en/orbit.svg" alt="Tech universe" width="100%"></p>
+
 <p align="center"><img src="assets/en/header-stack.svg" alt="Stack map" width="100%"></p>
 
 <p align="center"><img src="assets/en/stack-map.svg" alt="Stack map" width="100%"></p>
 
-<p align="center"><img src="assets/en/wave.svg" alt="Built end to end  ·  one macro project per technology" width="100%"></p>
+<p align="center"><img src="assets/en/footer.svg" alt="Built end to end  ·  one macro project per technology" width="100%"></p>

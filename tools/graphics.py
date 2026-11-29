@@ -37,7 +37,7 @@ def banner(lang, d):
     b += "</g>"
     for (x, y, r, dl) in ((760, 70, 7, 0), (860, 150, 10, 0.6), (980, 96, 7, 1.2), (1070, 190, 9, 1.8), (1010, 300, 7, 0.9), (1110, 52, 5, 2.2), (880, 320, 5, 1.5), (1150, 230, 5, 2.6)):
         b += '<circle class="p" cx="%d" cy="%d" r="%d" fill="%s" stroke="%s" stroke-width="2" style="animation-delay:%.1fs"/>' % (x, y, r, C["bg0"], C["teal"], dl)
-    b += '<rect x="806" y="78" width="300" height="196" rx="14" fill="#08121b" stroke="%s" stroke-width="2"/>' % C["step"]
+    b += '<rect x="806" y="78" width="300" height="196" rx="14" fill="#060314" stroke="%s" stroke-width="2"/>' % C["step"]
     b += '<path d="M806 94 a14 14 0 0 1 14 -14 h272 a14 14 0 0 1 14 14 v14 h-300 z" fill="%s"/>' % C["panel2"]
     for i, col in enumerate((C["rose"], C["amber"], C["green"])):
         b += '<circle cx="%d" cy="94" r="5" fill="%s"/>' % (826 + i * 16, col)
@@ -76,7 +76,7 @@ def header(title, sub, color, d=None):
 def card_big(p, lang, L):
     color = STATUS_COLOR[p["status"]]
     w, h = 1200, 300
-    b = dot_bg(w, h)
+    b = dot_bg(w, h, color=color)
     b += '<circle cx="960" cy="160" r="230" fill="url(#cglow)"/>'
     b += '<rect x="1" y="1" width="10" height="%d" rx="5" fill="%s"/>' % (h - 2, color)
     label = (p["version"] + " · " if p.get("version") else "") + L[p["status"]]
@@ -96,7 +96,7 @@ def card_big(p, lang, L):
 def card_small(p, lang, L):
     color = STATUS_COLOR[p["status"]]
     w, h = 600, 300
-    b = dot_bg(w, h)
+    b = dot_bg(w, h, color=color)
     b += '<circle cx="480" cy="110" r="150" fill="url(#cglow)"/>'
     b += '<rect x="1" y="1" width="8" height="%d" rx="4" fill="%s"/>' % (h - 2, color)
     label = (p["version"] + " · " if p.get("version") else "") + L[p["status"]]
@@ -147,7 +147,7 @@ def stack_map(d, lang, L):
     b = ""
     y = 20
     lx = 40
-    for s, color in (("proven", C["teal"]), ("building", C["amber"]), ("planned", C["violet"])):
+    for s, color in (("proven", C["sky"]), ("building", C["amber"]), ("planned", C["violet"])):
         label = "%s · %d" % (L["legend_" + s], counts[s])
         b += '<circle cx="%d" cy="%d" r="7" fill="%s"%s/>' % (lx + 7, y + 8, color, ' class="p"' if s == "building" else "")
         b += t(lx + 24, y + 14, label, 17, C["muted"], 600)
@@ -164,9 +164,9 @@ def stack_map(d, lang, L):
             if cx + w > 1164 and cx > 290:
                 cx = 290
                 cy += 48
-            col = {"proven": C["teal"], "building": C["amber"], "planned": C["violet"]}[it["status"]]
+            col = {"proven": C["sky"], "building": C["amber"], "planned": C["violet"]}[it["status"]]
             if it["status"] == "proven":
-                parts.append('<rect x="%d" y="%d" width="%d" height="38" rx="19" fill="#0f3a3b" stroke="%s" stroke-width="1.8"/>' % (cx, cy, w, col))
+                parts.append('<rect x="%d" y="%d" width="%d" height="38" rx="19" fill="#0c2f45" stroke="%s" stroke-width="1.8"/>' % (cx, cy, w, col))
                 parts.append('<path d="M%d %d l5 5 l9 -10" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' % (cx + 14, cy + 20, col))
             elif it["status"] == "building":
                 parts.append('<rect x="%d" y="%d" width="%d" height="38" rx="19" fill="%s" fill-opacity=".1" stroke="%s" stroke-width="1.8"/>' % (cx, cy, w, col, col))

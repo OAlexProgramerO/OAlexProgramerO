@@ -5,26 +5,26 @@ SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 MONO = "SFMono-Regular,Consolas,'Liberation Mono',monospace"
 
 C = {
-    "bg0": "#0a111c",
-    "bg1": "#0e2c35",
-    "card0": "#0c1722",
-    "card1": "#0f2530",
-    "line": "#1f3b47",
-    "teal": "#2dd4bf",
-    "sky": "#38bdf8",
-    "amber": "#f59e0b",
-    "violet": "#a78bfa",
+    "bg0": "#07030f",
+    "bg1": "#1c0b3d",
+    "card0": "#0e0824",
+    "card1": "#1a0c3b",
+    "line": "#3b1f78",
+    "teal": "#a855f7",
+    "sky": "#22d3ee",
+    "amber": "#fbbf24",
+    "violet": "#e879f9",
     "rose": "#fb7185",
-    "green": "#4ade80",
-    "text": "#f1f5f9",
-    "muted": "#94a3b8",
-    "dim": "#64748b",
-    "panel": "#0f2a36",
-    "panel2": "#12404a",
-    "step": "#2a5563",
+    "green": "#34d399",
+    "text": "#f5f3ff",
+    "muted": "#a5a0c8",
+    "dim": "#6d6891",
+    "panel": "#150a33",
+    "panel2": "#2a1260",
+    "step": "#5b34a8",
 }
 
-STATUS_COLOR = {"complete": C["teal"], "building": C["amber"], "planned": C["violet"]}
+STATUS_COLOR = {"complete": C["sky"], "building": C["amber"], "planned": C["violet"]}
 
 BASE_CSS = """
 text{font-family:SANS_}
@@ -59,6 +59,9 @@ STD_DEFS = (
     '<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%(teal)s" stop-opacity=".35"/><stop offset="1" stop-color="%(teal)s" stop-opacity="0"/></linearGradient>'
     '<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%(teal)s" stop-opacity=".0"/><stop offset="1" stop-color="%(teal)s" stop-opacity=".55"/></linearGradient>'
     '<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="%(teal)s" fill-opacity=".13"/></pattern>'
+    '<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".04"/></pattern>'
+    '<filter id="blur8" x="-20%%" y="-40%%" width="140%%" height="180%%"><feGaussianBlur stdDeviation="9"/></filter>'
+    '<filter id="blur3" x="-20%%" y="-40%%" width="140%%" height="180%%"><feGaussianBlur stdDeviation="3"/></filter>'
     '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="%(teal)s"/></marker>'
 ) % C
 
@@ -71,6 +74,7 @@ def glow(id_, color, opacity=0.35):
 
 
 def svg(w, h, body, title, defs="", css=""):
+    body = '<rect width="%d" height="%d" rx="20" fill="url(#bg)"/>' % (w, h) + body
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">'
         "<title>%s</title><defs>%s%s<style>%s%s</style></defs>%s</svg>\n"
@@ -98,9 +102,9 @@ def chip_w(label, size=14, pad=28):
 
 
 def chips(items, x, y, max_x, size=14, row_h=40, fill=None, stroke=None, color=None):
-    fill = fill or "#12303a"
-    stroke = stroke or "#1d5360"
-    color = color or "#7ee7da"
+    fill = fill or "#1d1042"
+    stroke = stroke or "#5b34a8"
+    color = color or "#e9d5ff"
     out = []
     cx = x
     cy = y
@@ -133,11 +137,24 @@ def seq_keyframes(name, start, end=92, hold_from=None):
     return "@keyframes %s{0%%,%d%%{opacity:0}%d%%,%d%%{opacity:1}%d%%,100%%{opacity:0}}" % (name, a, b, end, min(end + 5, 99))
 
 
-def dot_bg(w, h, rx=18, stroke="line"):
-    return (
+def dot_bg(w, h, rx=18, stroke="line", color=None):
+    color = color or C["teal"]
+    b = (
         '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#cg)" stroke="%s" stroke-width="2"/>'
-        '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#dots)"/>' % (w - 2, h - 2, rx, C[stroke], w - 2, h - 2, rx)
+        '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#dots)"/>'
+        '<rect x="1" y="1" width="%d" height="%d" rx="%d" fill="url(#scan)"/>' % (w - 2, h - 2, rx, C[stroke], w - 2, h - 2, rx, w - 2, h - 2, rx)
     )
+    b += corners(w, h, color, 14, 26)
+    return b
+
+
+def corners(w, h, color, inset=14, ln=28):
+    i, l = inset, ln
+    d = (
+        "M%d %d V%d H%d M%d %d V%d H%d M%d %d V%d H%d M%d %d V%d H%d"
+        % (i, i + l, i, i + l, w - i, i + l, i, w - i - l, i, h - i - l, h - i, i + l, w - i, h - i - l, h - i, w - i - l)
+    )
+    return '<path d="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".9"/>' % (d, color)
 
 
 def box(x, y, w, h, fill=None, stroke=None, rx=12, sw=1.5, extra=""):

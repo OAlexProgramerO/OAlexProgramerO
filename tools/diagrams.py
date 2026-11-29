@@ -58,7 +58,7 @@ def pqrs_architecture(lang):
     b += elbow([(640, 96), (640, 236)], C["violet"])
     b += elbow([(185, 96), (185, 132)])
     b += elbow([(455, 96), (455, 132)])
-    b += '<rect x="60" y="132" width="1080" height="58" rx="14" fill="#0c1d27" stroke="%s" stroke-width="2"/>' % C["step"]
+    b += '<rect x="60" y="132" width="1080" height="58" rx="14" fill="#0b0620" stroke="%s" stroke-width="2"/>' % C["step"]
     b += t(84, 166, s["mwl"], 17, C["teal"], 700)
     b += t(640, 166, s["mw"], 15, C["muted"], 600, "middle", True)
     b += elbow([(150, 190), (150, 238)])
@@ -103,8 +103,8 @@ LANES = {
 
 def pqrs_lanes(lang):
     s = LANES[lang]
-    b = '<rect x="14" y="14" width="1172" height="180" rx="18" fill="#0c1d27" stroke="%s"/>' % C["line"]
-    b += '<rect x="14" y="234" width="1172" height="180" rx="18" fill="#0c1d27" stroke="%s"/>' % C["line"]
+    b = '<rect x="14" y="14" width="1172" height="180" rx="18" fill="#0b0620" stroke="%s"/>' % C["line"]
+    b += '<rect x="14" y="234" width="1172" height="180" rx="18" fill="#0b0620" stroke="%s"/>' % C["line"]
     b += t(36, 44, s["citizen"], 14, C["sky"], 700, extra='letter-spacing="3"')
     b += t(36, 264, s["staff"], 14, C["teal"], 700, extra='letter-spacing="3"')
     xs = [70 + i * 276 for i in range(4)]

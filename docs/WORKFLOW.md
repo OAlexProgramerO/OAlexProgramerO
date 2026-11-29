@@ -23,7 +23,7 @@ git push
 4. For `featured` entries add `stats` (four values with labels) and set `case_study` to `true`.
 5. Run `python tools/build.py` and review the generated files.
 
-Available scenes: `tickets`, `wifi`, `radar`, `retail`, `console`, `vault`, `warehouse`, `terminal`, `network`, `cloud`, `chain`, `shield`. New ones go in `tools/scenes.py`.
+Available scenes: `tickets`, `wifi`, `radar`, `retail`, `console`, `vault`, `warehouse`, `terminal`, `network`, `cloud`, `chain`, `shield`. New ones go in `tools/scenes.py`. The six cards in `How I build` come from `playbook` in `portfolio.json` and the rings of the tech universe from `orbit`.
 
 ## Promote a project
 
@@ -54,6 +54,18 @@ Conventional Commits, one change per commit:
 | `fix` | a wrong fact, link or broken image |
 | `docs` | text only |
 | `chore` | tooling and configuration |
+
+## Live data
+
+`assets/generated/` holds files refreshed by the `profile-data` workflow: the stats cards and the contribution snake. Placeholders ship in the repository so no image is ever broken before the first run.
+
+1. Push the repository to GitHub.
+2. Open Actions, choose `profile-data` and press Run workflow once.
+3. If it cannot push, enable Read and write permissions under Settings, Actions, General, Workflow permissions.
+
+After that it refreshes every day on its own. `python tools/github_stats.py <user>` renders the stats locally. The build never overwrites files in `assets/generated/` once they exist.
+
+See [TOOLS.md](TOOLS.md) for the tools that were evaluated.
 
 ## Checks
 

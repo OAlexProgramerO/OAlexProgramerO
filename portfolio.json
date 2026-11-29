@@ -865,5 +865,170 @@
     "Data analytics": "Analítica de datos",
     "Smart contracts": "Contratos inteligentes",
     "Networking": "Redes"
-  }
+  },
+  "focus": {
+    "en": "full-stack  ·  machine learning  ·  cybersecurity  ·  data",
+    "es": "full-stack  ·  machine learning  ·  ciberseguridad  ·  datos"
+  },
+  "orbit": [
+    [
+      "Python",
+      "JavaScript",
+      "Java",
+      "PHP",
+      "SQL",
+      "NoSQL"
+    ],
+    [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Streamlit",
+      "Spring Boot",
+      "Laravel",
+      "Angular"
+    ],
+    [
+      "SQLite",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "GitHub Actions",
+      "Linux",
+      "AWS",
+      "Git"
+    ]
+  ],
+  "playbook": [
+    {
+      "id": "plan",
+      "scene": "kanban",
+      "tag": {
+        "en": "PLAN",
+        "es": "PLAN"
+      },
+      "title": {
+        "en": "Plan and design",
+        "es": "Planear y diseñar"
+      },
+      "text": {
+        "en": "Requirements first. Small versioned increments, each with a clear definition of done.",
+        "es": "Primero los requisitos. Incrementos pequeños y versionados, cada uno con un criterio claro de terminado."
+      },
+      "chips": [
+        "SemVer",
+        "Conventional Commits",
+        "Roadmaps"
+      ]
+    },
+    {
+      "id": "architecture",
+      "scene": "layers",
+      "tag": {
+        "en": "ARCH",
+        "es": "ARQ"
+      },
+      "title": {
+        "en": "Architecture",
+        "es": "Arquitectura"
+      },
+      "text": {
+        "en": "Layers with one job each: routes, controllers, services and repositories. Boundaries that tests and teammates can trust.",
+        "es": "Capas con una sola responsabilidad: rutas, controladores, servicios y repositorios. Límites en los que las pruebas y el equipo pueden confiar."
+      },
+      "chips": [
+        "Layered",
+        "Shared validation",
+        "SQL migrations"
+      ]
+    },
+    {
+      "id": "security",
+      "scene": "lockbeam",
+      "tag": {
+        "en": "SECURE",
+        "es": "SEGURIDAD"
+      },
+      "title": {
+        "en": "Security by design",
+        "es": "Seguridad por diseño"
+      },
+      "text": {
+        "en": "Least privilege, hashed secrets, CSRF protection, MFA, audit trails and privacy-safe responses from day one.",
+        "es": "Mínimo privilegio, secretos con hash, protección CSRF, MFA, auditoría y respuestas seguras para la privacidad desde el primer día."
+      },
+      "chips": [
+        "scrypt",
+        "MFA",
+        "CSRF",
+        "Audit"
+      ]
+    },
+    {
+      "id": "testing",
+      "scene": "pyramid",
+      "tag": {
+        "en": "TEST",
+        "es": "PRUEBAS"
+      },
+      "title": {
+        "en": "Testing",
+        "es": "Pruebas"
+      },
+      "text": {
+        "en": "Tests at every level: unit, integration, browser and accessibility checks, enforced in CI before anything merges.",
+        "es": "Pruebas en todos los niveles: unitarias, de integración, de navegador y de accesibilidad, exigidas en CI antes de integrar."
+      },
+      "chips": [
+        "node:test",
+        "pytest",
+        "Playwright",
+        "axe-core"
+      ]
+    },
+    {
+      "id": "delivery",
+      "scene": "pipeline",
+      "tag": {
+        "en": "SHIP",
+        "es": "ENTREGA"
+      },
+      "title": {
+        "en": "Delivery",
+        "es": "Entrega"
+      },
+      "text": {
+        "en": "Reproducible by default: Docker images, health checks, linting, formatting and CI on every push.",
+        "es": "Reproducible por defecto: imágenes Docker, chequeos de salud, lint, formato y CI en cada push."
+      },
+      "chips": [
+        "Docker",
+        "GitHub Actions",
+        "ESLint",
+        "Ruff"
+      ]
+    },
+    {
+      "id": "data",
+      "scene": "mlloop",
+      "tag": {
+        "en": "DATA",
+        "es": "DATOS"
+      },
+      "title": {
+        "en": "Data and ML",
+        "es": "Datos y ML"
+      },
+      "text": {
+        "en": "Chronological splits, no leakage, honest metrics and governed experiments with auditable evidence.",
+        "es": "Particiones cronológicas, sin fuga de datos, métricas honestas y experimentos gobernados con evidencia auditable."
+      },
+      "chips": [
+        "scikit-learn",
+        "Conformal",
+        "Drift",
+        "Audit"
+      ]
+    }
+  ]
 }

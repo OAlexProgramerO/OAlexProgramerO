@@ -10,6 +10,8 @@
   <sub>Construyo sistemas completos: base de datos, API, interfaz, pruebas y despliegue. Este portafolio crece con un macroproyecto por cada tecnología de mi stack.</sub>
 </p>
 
+<p align="center"><img src="assets/es/terminal.svg" alt="terminal" width="100%"></p>
+
 <p align="center"><img src="assets/es/header-featured.svg" alt="Proyectos destacados" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
@@ -35,6 +37,31 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 [Caso de estudio](projects/wifi-tunja-smart-predictor/README.es.md) · [Repositorio](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
 <br>
+
+<p align="center"><img src="assets/es/divider.svg" alt="$ git log --graph --oneline" width="100%"></p>
+
+<p align="center"><img src="assets/es/header-playbook.svg" alt="Cómo construyo" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/es/cards/play-plan.svg" alt="Planear y diseñar" width="100%"></td>
+    <td width="50%"><img src="assets/es/cards/play-architecture.svg" alt="Arquitectura" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/es/cards/play-security.svg" alt="Seguridad por diseño" width="100%"></td>
+    <td width="50%"><img src="assets/es/cards/play-testing.svg" alt="Pruebas" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/es/cards/play-delivery.svg" alt="Entrega" width="100%"></td>
+    <td width="50%"><img src="assets/es/cards/play-data.svg" alt="Datos y ML" width="100%"></td>
+  </tr>
+</table>
+
+<p align="center"><img src="assets/es/header-live.svg" alt="Estadísticas en vivo" width="100%"></p>
+
+<p align="center"><img src="assets/es/../generated/es/stats.svg" alt="Estadísticas en vivo" width="100%"></p>
+
+<p align="center"><img src="assets/es/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
 <p align="center"><img src="assets/es/header-dev.svg" alt="En desarrollo" width="100%"></p>
 
@@ -88,8 +115,12 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 
 [Hoja de ruta](roadmap/README.es.md)
 
+<p align="center"><img src="assets/es/header-universe.svg" alt="Universo tecnológico" width="100%"></p>
+
+<p align="center"><img src="assets/es/orbit.svg" alt="Universo tecnológico" width="100%"></p>
+
 <p align="center"><img src="assets/es/header-stack.svg" alt="Mapa del stack" width="100%"></p>
 
 <p align="center"><img src="assets/es/stack-map.svg" alt="Mapa del stack" width="100%"></p>
 
-<p align="center"><img src="assets/es/wave.svg" alt="Construido de punta a punta  ·  un macroproyecto por tecnología" width="100%"></p>
+<p align="center"><img src="assets/es/footer.svg" alt="Construido de punta a punta  ·  un macroproyecto por tecnología" width="100%"></p>

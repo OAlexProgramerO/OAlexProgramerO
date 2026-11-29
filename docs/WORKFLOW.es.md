@@ -23,7 +23,7 @@ git push
 4. Para entradas `featured` agrega `stats` (cuatro valores con etiquetas) y pon `case_study` en `true`.
 5. Ejecuta `python tools/build.py` y revisa los archivos generados.
 
-Escenas disponibles: `tickets`, `wifi`, `radar`, `retail`, `console`, `vault`, `warehouse`, `terminal`, `network`, `cloud`, `chain`, `shield`. Las nuevas van en `tools/scenes.py`.
+Escenas disponibles: `tickets`, `wifi`, `radar`, `retail`, `console`, `vault`, `warehouse`, `terminal`, `network`, `cloud`, `chain`, `shield`. Las nuevas van en `tools/scenes.py`. Las seis tarjetas de `Cómo construyo` salen de `playbook` en `portfolio.json` y los anillos del universo tecnológico de `orbit`.
 
 ## Promover un proyecto
 
@@ -54,6 +54,18 @@ Conventional Commits, un cambio por commit:
 | `fix` | un dato, enlace o imagen rota incorrecta |
 | `docs` | solo texto |
 | `chore` | herramientas y configuración |
+
+## Datos en vivo
+
+`assets/generated/` contiene archivos que refresca el workflow `profile-data`: las tarjetas de estadísticas y la serpiente de contribuciones. El repositorio incluye marcadores de posición, así que ninguna imagen se ve rota antes de la primera ejecución.
+
+1. Sube el repositorio a GitHub.
+2. Abre Actions, elige `profile-data` y pulsa Run workflow una vez.
+3. Si no puede hacer push, activa los permisos de lectura y escritura en Settings, Actions, General, Workflow permissions.
+
+Después se refresca solo cada día. `python tools/github_stats.py <usuario>` dibuja las estadísticas en local. El build nunca sobrescribe los archivos de `assets/generated/` una vez que existen.
+
+Consulta [TOOLS.es.md](TOOLS.es.md) para ver las herramientas que se evaluaron.
 
 ## Verificaciones
 

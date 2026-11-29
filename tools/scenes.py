@@ -25,8 +25,8 @@ def tickets():
     b += '<rect x="30" y="30" width="270" height="160" rx="16" fill="%s" stroke="%s" stroke-opacity=".55" stroke-width="2"/>' % (C["panel"], C["teal"])
     b += '<path d="M30 46 a16 16 0 0 1 16 -16 h238 a16 16 0 0 1 16 16 v22 h-270 z" fill="%s"/>' % C["panel2"]
     b += t(48, 56, "PQRS-2026-000001", 17, C["teal"], 700, mono=True)
-    b += '<rect x="48" y="86" width="150" height="9" rx="4.5" fill="#1d4a57"/><rect x="48" y="104" width="210" height="9" rx="4.5" fill="#1d4a57"/>'
-    b += '<rect x="48" y="122" width="120" height="9" rx="4.5" fill="#1d4a57"/>'
+    b += '<rect x="48" y="86" width="150" height="9" rx="4.5" fill="#3b1f78"/><rect x="48" y="104" width="210" height="9" rx="4.5" fill="#3b1f78"/>'
+    b += '<rect x="48" y="122" width="120" height="9" rx="4.5" fill="#3b1f78"/>'
     b += '<line x1="62" y1="162" x2="268" y2="162" stroke="%s" stroke-width="4" stroke-linecap="round"/>' % C["step"]
     b += '<line class="pg" x1="62" y1="162" x2="268" y2="162" stroke="%s" stroke-width="4" stroke-linecap="round"/>' % C["teal"]
     for k in range(4):
@@ -104,12 +104,12 @@ def console():
     b += '<path d="M30 42 a14 14 0 0 1 14 -14 h272 a14 14 0 0 1 14 14 v16 h-300 z" fill="%s"/>' % C["panel2"]
     for i, col in enumerate((C["rose"], C["amber"], C["green"])):
         b += '<circle cx="%d" cy="42" r="5" fill="%s"/>' % (50 + i * 16, col)
-    b += '<rect x="42" y="72" width="62" height="130" rx="8" fill="#0c1d27"/>'
+    b += '<rect x="42" y="72" width="62" height="130" rx="8" fill="#0b0620"/>'
     for i in range(4):
         b += '<rect x="52" y="%d" width="42" height="8" rx="4" fill="%s"/>' % (88 + i * 22, C["step"])
     cards = ((116, 72), (212, 72), (116, 140), (212, 140))
     for i, (x, y) in enumerate(cards):
-        b += '<rect x="%d" y="%d" width="90" height="58" rx="8" fill="#0c1d27" stroke="%s"/>' % (x, y, C["step"])
+        b += '<rect x="%d" y="%d" width="90" height="58" rx="8" fill="#0b0620" stroke="%s"/>' % (x, y, C["step"])
         b += '<rect class="gr" x="%d" y="%d" width="10" height="26" rx="3" fill="%s" style="animation-delay:%.1fs"/>' % (x + 12, y + 20, C["sky"], i * 0.3)
         b += '<rect class="gr" x="%d" y="%d" width="10" height="34" rx="3" fill="%s" style="animation-delay:%.1fs"/>' % (x + 30, y + 12, C["teal"], i * 0.3 + 0.2)
         b += '<rect class="gr" x="%d" y="%d" width="10" height="20" rx="3" fill="%s" style="animation-delay:%.1fs"/>' % (x + 48, y + 26, C["violet"], i * 0.3 + 0.4)
@@ -128,7 +128,7 @@ def vault():
             y, -i * 1.3, C["panel"], C["green"], t(43, 32, "{ }", 22, C["green"], 700, "middle", True)
         )
         b += '<path class="fl" d="M124 %d C170 %d 200 %d 232 %d" stroke="%s" stroke-width="2.2" fill="none"/>' % (y + 24, y + 24, 118, 118, C["green"])
-    b += '<g class="f f2"><path d="M236 70 v100 a52 18 0 0 0 104 0 v-100" fill="%s" stroke="%s" stroke-width="2.5"/><ellipse cx="288" cy="70" rx="52" ry="18" fill="%s" stroke="%s" stroke-width="2.5"/>' % (C["panel2"], C["green"], "#1b5b52", C["green"])
+    b += '<g class="f f2"><path d="M236 70 v100 a52 18 0 0 0 104 0 v-100" fill="%s" stroke="%s" stroke-width="2.5"/><ellipse cx="288" cy="70" rx="52" ry="18" fill="%s" stroke="%s" stroke-width="2.5"/>' % (C["panel2"], C["green"], "#3a1a7a", C["green"])
     b += '<path d="M236 104 a52 18 0 0 0 104 0 M236 138 a52 18 0 0 0 104 0" fill="none" stroke="%s" stroke-width="2" stroke-opacity=".7"/>' % C["green"]
     b += '<path class="dr" pathLength="1" d="M252 124 l14 -10 l12 6 l14 -16 l14 8" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>' % C["teal"]
     return b, "", ""
@@ -150,7 +150,7 @@ def warehouse():
 def terminal():
     css = ""
     lines = ("$ nmap -sV lab-net", "22/tcp  open  ssh", "80/tcp  open  http", "report.md written")
-    b = '<g class="f"><rect x="24" y="26" width="312" height="190" rx="14" fill="#08121b" stroke="%s" stroke-width="2"/>' % C["step"]
+    b = '<g class="f"><rect x="24" y="26" width="312" height="190" rx="14" fill="#060314" stroke="%s" stroke-width="2"/>' % C["step"]
     b += '<path d="M24 42 a14 14 0 0 1 14 -14 h284 a14 14 0 0 1 14 14 v14 h-312 z" fill="%s"/>' % C["panel2"]
     for i, col in enumerate((C["rose"], C["amber"], C["green"])):
         b += '<circle cx="%d" cy="42" r="5" fill="%s"/>' % (44 + i * 16, col)

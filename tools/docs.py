@@ -16,6 +16,10 @@ LBL = {
         "col_project": "Project", "col_stack": "Stack", "col_proves": "Proves", "col_status": "Status",
         "note": "This brief describes planned work. Scope can change as the project is built.",
         "readme_title": "Portfolio",
+        "playbook": "How I build", "playbook_sub": "the engineering habits behind every project",
+        "live": "Live stats", "live_sub": "generated daily from my public repositories",
+        "universe": "Tech universe", "universe_sub": "every technology, orbiting by status",
+        "t_motion": "projects in motion", "t_planned": "planned", "divider": "$ git log --graph --oneline",
     },
     "es": {
         "complete": "Completo", "building": "En desarrollo", "planned": "Planeado",
@@ -32,6 +36,10 @@ LBL = {
         "col_project": "Proyecto", "col_stack": "Stack", "col_proves": "Demuestra", "col_status": "Estado",
         "note": "Esta ficha describe trabajo planeado. El alcance puede cambiar mientras se construye el proyecto.",
         "readme_title": "Portafolio",
+        "playbook": "Cómo construyo", "playbook_sub": "los hábitos de ingeniería detrás de cada proyecto",
+        "live": "Estadísticas en vivo", "live_sub": "generadas a diario desde mis repositorios públicos",
+        "universe": "Universo tecnológico", "universe_sub": "cada tecnología, en órbita según su estado",
+        "t_motion": "proyectos en marcha", "t_planned": "planeados", "divider": "$ git log --graph --oneline",
     },
 }
 
@@ -48,10 +56,12 @@ def readme(d, lang):
     L = LBL[lang]
     a = "assets/%s/" % lang
     out = []
+    center = lambda name, alt: '<p align="center">%s</p>\n' % img(a + name, alt)
     out.append('<p align="center">\n  %s\n</p>\n' % img(a + "banner.svg", "%s - %s" % (d["handle"], d["headline"])))
     out.append('<p align="center">\n  %s\n</p>\n' % L["lang_line"])
     out.append('<p align="center">\n  <sub>%s</sub>\n</p>\n' % d["pitch"][lang])
-    out.append('<p align="center">%s</p>\n' % img(a + "header-featured.svg", L["featured"]))
+    out.append(center("terminal.svg", "terminal"))
+    out.append(center("header-featured.svg", L["featured"]))
     for p in [p for p in d["projects"] if p["section"] == "featured"]:
         link = p["repo"] or ""
         out.append('<a href="%s">\n  %s\n</a>\n' % (link, img(a + "cards/%s.svg" % p["id"], "%s - %s" % (p["name"], p["tagline"][lang]))))
@@ -65,17 +75,36 @@ def readme(d, lang):
             links.append("[%s](%s)" % (L["repo"], p["repo"]))
         out.append(" · ".join(links) + "\n")
         out.append("<br>\n")
-    out.append('<p align="center">%s</p>\n' % img(a + "header-dev.svg", L["dev"]))
+    out.append(center("divider.svg", L["divider"]))
+    out.append(center("header-playbook.svg", L["playbook"]))
+    out.append(grid_files(["cards/play-%s.svg" % t_["id"] for t_ in d["playbook"]], [t_["title"][lang] for t_ in d["playbook"]], a))
+    out.append(center("header-live.svg", L["live"]))
+    out.append(center("../generated/%s/stats.svg" % lang, L["live"]))
+    out.append(center("../generated/snake.svg", "contribution snake"))
+    out.append(center("header-dev.svg", L["dev"]))
     dev = [p for p in d["projects"] if p["section"] == "development"]
     out.append(grid(dev, lang, a))
-    out.append('<p align="center">%s</p>\n' % img(a + "header-roadmap.svg", L["road"]))
+    out.append(center("header-roadmap.svg", L["road"]))
     road = [p for p in d["projects"] if p["section"] == "roadmap"]
     out.append(grid(road, lang, a))
     out.append("[%s](roadmap/README%s.md)\n" % (L["index"], sfx(lang)))
-    out.append('<p align="center">%s</p>\n' % img(a + "header-stack.svg", L["stack"]))
-    out.append('<p align="center">%s</p>\n' % img(a + "stack-map.svg", L["stack"]))
-    out.append('<p align="center">%s</p>\n' % img(a + "wave.svg", d["footer"][lang]))
+    out.append(center("header-universe.svg", L["universe"]))
+    out.append(center("orbit.svg", L["universe"]))
+    out.append(center("header-stack.svg", L["stack"]))
+    out.append(center("stack-map.svg", L["stack"]))
+    out.append(center("footer.svg", d["footer"][lang]))
     return "\n".join(out)
+
+
+def grid_files(files, alts, a):
+    rows = ["<table>"]
+    for i in range(0, len(files), 2):
+        rows.append("  <tr>")
+        for f, alt in zip(files[i:i + 2], alts[i:i + 2]):
+            rows.append('    <td width="50%%">%s</td>' % img(a + f, alt))
+        rows.append("  </tr>")
+    rows.append("</table>\n")
+    return "\n".join(rows)
 
 
 def grid(projects, lang, a):

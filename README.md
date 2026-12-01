@@ -12,6 +12,8 @@
 
 <p align="center"><img src="assets/en/terminal.svg" alt="terminal" width="100%"></p>
 
+<p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
+
 <p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
@@ -21,6 +23,18 @@
 <img src="assets/en/stats/pqrs-flow.svg" alt="PQRS Flow key facts" width="100%">
 
 A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.
+
+<details>
+<summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
+<br>
+
+<img src="assets/en/anatomy/pqrs-flow.svg" alt="PQRS Flow anatomy" width="100%">
+<br>
+<img src="assets/en/diagrams/pqrs-lifecycle.svg" alt="pqrs-lifecycle" width="100%">
+<br>
+<img src="assets/en/diagrams/pqrs-architecture.svg" alt="pqrs-architecture" width="100%">
+
+</details>
 
 [Case study](projects/pqrs-flow/README.md) · [Repository](https://github.com/OAlexProgramerO/pqrs-flow)
 
@@ -33,6 +47,18 @@ A complete PQRS platform. Citizens file a request, receive a unique case number 
 <img src="assets/en/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
 
 An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.
+
+<details>
+<summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
+<br>
+
+<img src="assets/en/anatomy/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor anatomy" width="100%">
+<br>
+<img src="assets/en/diagrams/wifi-pipeline.svg" alt="wifi-pipeline" width="100%">
+<br>
+<img src="assets/en/diagrams/wifi-governance.svg" alt="wifi-governance" width="100%">
+
+</details>
 
 [Case study](projects/wifi-tunja-smart-predictor/README.md) · [Repository](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
@@ -57,6 +83,17 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
   </tr>
 </table>
 
+<p align="center"><img src="assets/en/header-evidence.svg" alt="Evidence map" width="100%"></p>
+
+<p align="center"><img src="assets/en/evidence.svg" alt="Evidence map" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/en/radar.svg" alt="COVERAGE RADAR" width="100%"></td>
+    <td width="50%"><img src="assets/en/coverage.svg" alt="COVERAGE" width="100%"></td>
+  </tr>
+</table>
+
 <p align="center"><img src="assets/en/header-live.svg" alt="Live stats" width="100%"></p>
 
 <p align="center"><img src="assets/en/../generated/en/stats.svg" alt="Live stats" width="100%"></p>
@@ -77,6 +114,8 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 </table>
 
 <p align="center"><img src="assets/en/header-roadmap.svg" alt="Roadmap" width="100%"></p>
+
+<p align="center"><img src="assets/en/board.svg" alt="Roadmap" width="100%"></p>
 
 <table>
   <tr>
@@ -124,3 +163,5 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 <p align="center"><img src="assets/en/stack-map.svg" alt="Stack map" width="100%"></p>
 
 <p align="center"><img src="assets/en/footer.svg" alt="Built end to end  ·  one macro project per technology" width="100%"></p>
+
+<sub>Under the hood: [ARCHITECTURE](docs/ARCHITECTURE.md) · [WORKFLOW](docs/WORKFLOW.md) · [PUBLISH](docs/PUBLISH.md) · [TOOLS](docs/TOOLS.md)</sub>

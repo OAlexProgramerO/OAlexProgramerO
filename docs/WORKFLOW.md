@@ -70,3 +70,5 @@ See [TOOLS.md](TOOLS.md) for the tools that were evaluated.
 ## Checks
 
 The `assets` workflow runs the build on every push and fails if the committed files differ from the generated ones. Run the build locally before pushing and the check passes.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the generator is organized and [PUBLISH.md](PUBLISH.md) for the commands to put it online.

@@ -7,10 +7,15 @@ English · [Español](README.es.md)
 | | |
 | --- | --- |
 | Status | Planned |
+| Phase | Later |
+| Effort | M |
 | Stack | IPv6 · Networking · Python |
 | What it proves | IPv6 · Networking |
+| Depends on | none |
 
 A networking project built on IPv6: simulated topologies, an addressing plan and a Python tool that validates subnetting.
+
+<img src="../../assets/en/arch/ipv6-network-lab.svg" alt="PLANNED ARCHITECTURE SKETCH" width="100%">
 
 ## Planned scope
 
@@ -18,6 +23,24 @@ A networking project built on IPv6: simulated topologies, an addressing plan and
 - Hierarchical addressing plan
 - SLAAC, DHCPv6 and access control lists
 - Python planner that validates and exports subnets
+
+## Milestones
+
+- [ ] Hierarchical addressing plan
+- [ ] Topology with documented configurations
+- [ ] SLAAC, DHCPv6 and ACL scenarios
+- [ ] Python subnet planner with tests
+- [ ] Troubleshooting notes
+
+## Risks
+
+- Simulator limits: note where behavior differs from real devices
+- Over-documenting: keep configurations copy-pasteable
+
+## Open decisions
+
+- Simulation platform
+- Planner output formats
 
 ## Definition of done
 

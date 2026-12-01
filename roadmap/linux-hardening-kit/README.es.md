@@ -7,10 +7,15 @@
 | | |
 | --- | --- |
 | Estado | Planeado |
+| Fase | Después |
+| Esfuerzo | M |
 | Stack | Linux · Bash · Python |
 | Qué demuestra | Linux · Seguridad defensiva |
+| Depende de | ninguno |
 
 Una herramienta de seguridad defensiva que audita un servidor Linux y produce un informe legible con pasos de remediación.
+
+<img src="../../assets/es/arch/linux-hardening-kit.svg" alt="BOCETO DE ARQUITECTURA PLANEADA" width="100%">
 
 ## Alcance planeado
 
@@ -18,6 +23,24 @@ Una herramienta de seguridad defensiva que audita un servidor Linux y produce un
 - Generación de informes en Markdown y JSON
 - Sugerencias de remediación por cada chequeo fallido
 - Pruebas que corren dentro de contenedores
+
+## Hitos
+
+- [ ] Framework de chequeos de solo lectura por defecto
+- [ ] Chequeos de SSH, usuarios, permisos, servicios y firewall
+- [ ] Informes en Markdown y JSON
+- [ ] Pruebas que corren en contenedores
+- [ ] Informe de ejemplo y documentación de justificaciones
+
+## Riesgos
+
+- Romper servidores: no cambiar nada sin una bandera explícita
+- Diferencias entre distribuciones: probar en dos
+
+## Decisiones abiertas
+
+- Lenguaje de implementación
+- Línea base a seguir
 
 ## Criterios de terminado
 

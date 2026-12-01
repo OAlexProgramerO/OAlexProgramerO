@@ -12,6 +12,8 @@
 
 <p align="center"><img src="assets/es/terminal.svg" alt="terminal" width="100%"></p>
 
+<p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
+
 <p align="center"><img src="assets/es/header-featured.svg" alt="Proyectos destacados" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
@@ -21,6 +23,18 @@
 <img src="assets/es/stats/pqrs-flow.svg" alt="PQRS Flow key facts" width="100%">
 
 Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un número de caso único y la sigue con su correo. El personal trabaja desde un panel protegido con roles, MFA TOTP, plazos en días hábiles, adjuntos seguros, reportes y auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API Express por capas, SQLite con migraciones versionadas, Docker y CI.
+
+<details>
+<summary><b>Por dentro del sistema</b> · anatomía, arquitectura y flujos</summary>
+<br>
+
+<img src="assets/es/anatomy/pqrs-flow.svg" alt="PQRS Flow anatomy" width="100%">
+<br>
+<img src="assets/es/diagrams/pqrs-lifecycle.svg" alt="pqrs-lifecycle" width="100%">
+<br>
+<img src="assets/es/diagrams/pqrs-architecture.svg" alt="pqrs-architecture" width="100%">
+
+</details>
 
 [Caso de estudio](projects/pqrs-flow/README.es.md) · [Repositorio](https://github.com/OAlexProgramerO/pqrs-flow)
 
@@ -33,6 +47,18 @@ Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un nú
 <img src="assets/es/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
 
 Un sistema de machine learning de extremo a extremo para la demanda horaria de WiFi público. Genera y valida datos sintéticos, entrena y compara modelos candidatos con una partición cronológica y sirve el pipeline seleccionado con FastAPI y un dashboard en Streamlit, con un asistente determinista en español e inglés. Hoy incluye orquestación de experimentos, compuertas de evaluación, políticas reutilizables y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos.
+
+<details>
+<summary><b>Por dentro del sistema</b> · anatomía, arquitectura y flujos</summary>
+<br>
+
+<img src="assets/es/anatomy/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor anatomy" width="100%">
+<br>
+<img src="assets/es/diagrams/wifi-pipeline.svg" alt="wifi-pipeline" width="100%">
+<br>
+<img src="assets/es/diagrams/wifi-governance.svg" alt="wifi-governance" width="100%">
+
+</details>
 
 [Caso de estudio](projects/wifi-tunja-smart-predictor/README.es.md) · [Repositorio](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
 
@@ -57,6 +83,17 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
   </tr>
 </table>
 
+<p align="center"><img src="assets/es/header-evidence.svg" alt="Mapa de evidencia" width="100%"></p>
+
+<p align="center"><img src="assets/es/evidence.svg" alt="Mapa de evidencia" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/es/radar.svg" alt="RADAR DE COBERTURA" width="100%"></td>
+    <td width="50%"><img src="assets/es/coverage.svg" alt="COBERTURA" width="100%"></td>
+  </tr>
+</table>
+
 <p align="center"><img src="assets/es/header-live.svg" alt="Estadísticas en vivo" width="100%"></p>
 
 <p align="center"><img src="assets/es/../generated/es/stats.svg" alt="Estadísticas en vivo" width="100%"></p>
@@ -77,6 +114,8 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 </table>
 
 <p align="center"><img src="assets/es/header-roadmap.svg" alt="Hoja de ruta" width="100%"></p>
+
+<p align="center"><img src="assets/es/board.svg" alt="Hoja de ruta" width="100%"></p>
 
 <table>
   <tr>
@@ -124,3 +163,5 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 <p align="center"><img src="assets/es/stack-map.svg" alt="Mapa del stack" width="100%"></p>
 
 <p align="center"><img src="assets/es/footer.svg" alt="Construido de punta a punta  ·  un macroproyecto por tecnología" width="100%"></p>
+
+<sub>Bajo el capó: [ARCHITECTURE](docs/ARCHITECTURE.es.md) · [WORKFLOW](docs/WORKFLOW.es.md) · [PUBLISH](docs/PUBLISH.es.md) · [TOOLS](docs/TOOLS.es.md)</sub>

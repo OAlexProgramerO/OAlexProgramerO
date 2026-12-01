@@ -7,10 +7,15 @@ English · [Español](README.es.md)
 | | |
 | --- | --- |
 | Status | Planned |
+| Phase | Later |
+| Effort | M |
 | Stack | MongoDB · Python · Docker |
 | What it proves | NoSQL · MongoDB |
+| Depends on | sentinel-soc |
 
 A NoSQL project that models event telemetry as documents and answers analytical questions with aggregation pipelines.
+
+<img src="../../assets/en/arch/telemetry-vault.svg" alt="PLANNED ARCHITECTURE SKETCH" width="100%">
 
 ## Planned scope
 
@@ -18,6 +23,24 @@ A NoSQL project that models event telemetry as documents and answers analytical 
 - Time-series collections and index strategy
 - Aggregation pipelines for metrics and rankings
 - Python analysis with reproducible notebooks
+
+## Milestones
+
+- [ ] Document schema and validation rules
+- [ ] Loader with realistic synthetic events
+- [ ] Aggregation pipelines for metrics and rankings
+- [ ] Index strategy backed by explain plans
+- [ ] Write-up comparing it with a relational design
+
+## Risks
+
+- Unbounded documents: model growth up front
+- Cargo-cult NoSQL: justify each choice against SQL
+
+## Open decisions
+
+- Time-series or plain collections
+- Embedding versus referencing
 
 ## Definition of done
 

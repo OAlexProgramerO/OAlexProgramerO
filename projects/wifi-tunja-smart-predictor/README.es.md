@@ -27,9 +27,11 @@ Repositorio: [OAlexProgramerO/wifi-tunja-smart-predictor](https://github.com/OAl
 - Suma analítica descriptiva de un dataset oficial de internet fijo de MinTIC, estrictamente separada de los modelos sintéticos.
 - Trata el trabajo con modelos como experimentos gobernados: orquestación, comparación por pares, compuertas de aceptación, políticas reutilizables y auditoría.
 
-## Cómo funciona
+<img src="../../assets/es/diagrams/wifi-pipeline.svg" alt="WiFi Tunja Smart Predictor pipeline" width="100%">
 
-<img src="../../assets/es/diagrams/wifi-pipeline.svg" alt="Pipeline de WiFi Tunja Smart Predictor" width="100%">
+## Anatomía
+
+<img src="../../assets/es/anatomy/wifi-tunja-smart-predictor.svg" alt="Anatomía de WiFi Tunja Smart Predictor" width="100%">
 
 ```text
 api/                             rutas y esquemas de FastAPI
@@ -40,25 +42,53 @@ scripts/                         generar, preparar, entrenar, evaluar, verificar
 docs/                            arquitectura, metodología, guías de la API
 ```
 
-## Aspectos de ingeniería
+## Análisis a fondo
 
-**Sin fuga de datos.** La marca de tiempo de la fila es el momento de la predicción. Las features históricas se refieren a horas anteriores y los objetivos nunca son entradas del modelo. La evaluación es cronológica, imputadores, codificadores y escaladores aprenden solo del periodo de entrenamiento y las métricas de prueba nunca seleccionan un modelo.
+### Datos y prevención de fuga
 
-**Un código, varias puertas de entrada.** La API y el dashboard llaman las mismas funciones de inferencia de un paquete reutilizable, y los scripts solo orquestan.
+La marca de tiempo de la fila es el momento de la predicción. Las features históricas de conexión se refieren a horas anteriores y los snapshots de red resumen el periodo previo. `demand_level` y `connections_next_hour` nunca son entradas del modelo ni se usan en el preprocesamiento de inferencia. La evaluación es cronológica, imputadores, codificadores y escaladores aprenden solo del periodo de entrenamiento y las métricas de prueba nunca seleccionan un modelo.
 
-**Honesto con la incertidumbre.** Las probabilidades son puntajes del modelo, no confianza calibrada. El monitoreo de deriva reporta cambio estadístico sin afirmar que sea degradación del modelo. Los campos faltantes se muestran como no disponibles en lugar de inferirse.
+<img src="../../assets/es/diagrams/wifi-leakage.svg" alt="Leakage guard" width="100%">
 
-**Experimentos gobernados.** Los experimentos completados se pueden comparar cuando son compatibles, evaluar contra versiones de políticas con nombre y registrar como ejecuciones inmutables. Cada evaluación nueva escribe un evento de auditoría seguro para la privacidad con un resumen SHA-256.
+### Selección de modelos
 
-**Evidencia verificable sin conexión.** Los exportes de auditoría traen un manifiesto y un verificador por línea de comandos revisa estructura, filtros, conteo de registros y resumen sin iniciar la app ni usar la red. Un resumen válido detecta cambios accidentales; no prueba autenticidad, y la documentación lo dice.
+Cinco candidatos de clasificación y dos de regresión se comparan en la misma partición cronológica. El clasificador se elige por F1 de validación para la clase HIGH y el regresor por MAE de validación. El intervalo de regresión se calibra con los residuos de validación mediante predicción conforme dividida. Las probabilidades son puntajes del modelo, no confianza calibrada.
 
-**Despliegue reproducible.** Un solo `docker compose up` genera el dataset sintético, entrena y evalúa ambos modelos en volúmenes gestionados e inicia la API, el asistente y el dashboard con chequeos de salud.
+<img src="../../assets/es/diagrams/wifi-models.svg" alt="Model selection" width="100%">
 
-**Operación segura para la privacidad.** Los registros del ciclo de solicitudes se correlacionan con `X-Request-ID` sin guardar mensajes del chat ni cuerpos de solicitud.
+### Predicción de escenarios
+
+Una persona elige una zona y una hora sintéticas. El constructor de escenarios resuelve puntos de acceso sintéticos, añade contexto de análogos históricos, construye features con semántica de tiempo de predicción y devuelve la clase, el puntaje, una estimación de conexiones y un intervalo. Un escenario se puede guardar como experimento con procedencia y huellas.
+
+<img src="../../assets/es/diagrams/wifi-scenario.svg" alt="Scenario prediction" width="100%">
+
+### El asistente
+
+Un asistente determinista responde en español e inglés, sin distinguir mayúsculas ni puntuación. El ruteo de intención envía la pregunta al servicio de escenarios, al análisis histórico o al contexto del dashboard, y la respuesta se construye con el resultado de la herramienta, así que no interviene ningún modelo de lenguaje ni credencial. Los registros del ciclo de solicitudes se correlacionan con `X-Request-ID` sin guardar los mensajes del chat.
+
+<img src="../../assets/es/diagrams/wifi-assistant.svg" alt="Assistant" width="100%">
+
+### Datos oficiales de conectividad
+
+Un dataset opcional de internet fijo de MinTIC se actualiza a demanda, se valida y se guarda como snapshot local con procedencia en su propio volumen, así que sigue disponible cuando la fuente cae. La página Real Connectivity ofrece cuotas de proveedores y HHI, comparación de periodos, calidad y cobertura de datos, exportes e historial de actualizaciones. Son registros descriptivos de suscripciones, no tráfico WiFi, congestión ni saturación.
+
+<img src="../../assets/es/diagrams/wifi-official.svg" alt="Official data flow" width="100%">
+
+### Gobernanza de experimentos
+
+Los experimentos completados se pueden comparar cuando son compatibles, revisar contra compuertas de aceptación, evaluar contra versiones de políticas con nombre y guardar como ejecuciones inmutables. Cada evaluación nueva escribe un evento de auditoría seguro para la privacidad con un resumen SHA-256, los exportes traen un manifiesto y un verificador por línea de comandos sin conexión revisa estructura, filtros, conteo de registros y resumen sin iniciar la app ni usar la red. Un resumen válido detecta cambios accidentales; no prueba autenticidad, y la documentación lo dice.
+
+<img src="../../assets/es/diagrams/wifi-governance.svg" alt="Governance chain" width="100%">
+
+### Despliegue reproducible
+
+Un solo `docker compose up` genera el dataset sintético, entrena y evalúa ambos modelos en volúmenes gestionados e inicia la API, el asistente y el dashboard con chequeos de salud. Se puede ejecutar una prueba de humo desde el contenedor del dashboard.
+
+<img src="../../assets/es/diagrams/wifi-compose.svg" alt="Compose services" width="100%">
 
 ## Cómo creció
 
-<img src="../../assets/es/diagrams/wifi-evolution.svg" alt="Evolución de WiFi Tunja Smart Predictor" width="100%">
+<img src="../../assets/es/diagrams/wifi-evolution.svg" alt="Evolution" width="100%">
 
 ## Alcance
 

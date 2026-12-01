@@ -85,6 +85,93 @@
             "es": "MFA y códigos de recuperación"
           }
         }
+      ],
+      "phase": "now",
+      "anatomy": [
+        {
+          "layer": {
+            "en": "Interface",
+            "es": "Interfaz"
+          },
+          "items": [
+            "HTML5",
+            "CSS3",
+            "Vanilla JavaScript",
+            "ES modules",
+            "Shared validation"
+          ]
+        },
+        {
+          "layer": {
+            "en": "API",
+            "es": "API"
+          },
+          "items": [
+            "Node.js 22",
+            "Express",
+            "REST",
+            "Layered architecture",
+            "Middlewares"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Data",
+            "es": "Datos"
+          },
+          "items": [
+            "SQLite",
+            "better-sqlite3",
+            "WAL",
+            "SQL migrations",
+            "Audit triggers"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Security",
+            "es": "Seguridad"
+          },
+          "items": [
+            "scrypt",
+            "Opaque sessions",
+            "CSRF",
+            "TOTP MFA",
+            "Rate limits",
+            "Roles"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Quality",
+            "es": "Calidad"
+          },
+          "items": [
+            "node:test",
+            "ESLint",
+            "Prettier",
+            "Playwright",
+            "axe-core",
+            "Coverage"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Operations",
+            "es": "Operación"
+          },
+          "items": [
+            "Docker",
+            "Health check",
+            "Backups",
+            "GitHub Actions",
+            "Email outbox"
+          ]
+        }
+      ],
+      "readme_diagrams": [
+        "pqrs-lifecycle",
+        "pqrs-architecture"
       ]
     },
     {
@@ -141,6 +228,86 @@
             "es": "clasificadores y regresores"
           }
         }
+      ],
+      "phase": "now",
+      "anatomy": [
+        {
+          "layer": {
+            "en": "Data",
+            "es": "Datos"
+          },
+          "items": [
+            "Synthetic generator",
+            "Validation",
+            "Deduplication",
+            "MinTIC snapshot"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Machine learning",
+            "es": "Machine learning"
+          },
+          "items": [
+            "scikit-learn Pipelines",
+            "Conformal intervals",
+            "Chronological split",
+            "Drift monitoring"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Serving",
+            "es": "Servicio"
+          },
+          "items": [
+            "FastAPI",
+            "Assistant API",
+            "Streamlit",
+            "Typed contracts"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Governance",
+            "es": "Gobernanza"
+          },
+          "items": [
+            "Experiments",
+            "Gates",
+            "Policies",
+            "Audit trail",
+            "Offline verifier"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Quality",
+            "es": "Calidad"
+          },
+          "items": [
+            "pytest",
+            "Ruff",
+            "Black",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "layer": {
+            "en": "Operations",
+            "es": "Operación"
+          },
+          "items": [
+            "Docker Compose",
+            "Volumes",
+            "Smoke tests",
+            "Request id logs"
+          ]
+        }
+      ],
+      "readme_diagrams": [
+        "wifi-pipeline",
+        "wifi-governance"
       ]
     },
     {
@@ -193,6 +360,63 @@
           "Repositorio público con README bilingüe",
           "Pruebas y CI en verde en cada push",
           "Docker Compose para ejecutarlo en un comando"
+        ]
+      },
+      "phase": "now",
+      "effort": "L",
+      "arch": [
+        [
+          "Event sources"
+        ],
+        [
+          "Ingestion API"
+        ],
+        [
+          "Detection rules"
+        ],
+        [
+          "Alerts",
+          "Triage workflow"
+        ],
+        [
+          "Relational store",
+          "Audit trail"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Ingestion API with validation and tests",
+          "Rule engine that raises alerts with severity",
+          "Triage workflow with an audit trail",
+          "Docker Compose and CI",
+          "Bilingual README and case study"
+        ],
+        "es": [
+          "API de ingesta con validación y pruebas",
+          "Motor de reglas que genera alertas con severidad",
+          "Flujo de triaje con auditoría",
+          "Docker Compose y CI",
+          "README bilingüe y caso de estudio"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Scope creep: keep the first release to one event type",
+          "Alert noise: tune rules with realistic sample data"
+        ],
+        "es": [
+          "Alcance creciente: limitar la primera versión a un tipo de evento",
+          "Ruido de alertas: ajustar reglas con datos de ejemplo realistas"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Persistence: relational database and migration tool",
+          "Authentication: how analysts sign in"
+        ],
+        "es": [
+          "Persistencia: base relacional y herramienta de migraciones",
+          "Autenticación: cómo inician sesión los analistas"
         ]
       }
     },
@@ -249,6 +473,61 @@
           "Pruebas de funcionalidad del flujo de ventas",
           "Datos de ejemplo para explorar el dashboard de inmediato"
         ]
+      },
+      "phase": "now",
+      "effort": "M",
+      "arch": [
+        [
+          "Web UI"
+        ],
+        [
+          "Laravel routes",
+          "Policies"
+        ],
+        [
+          "Sales module",
+          "Inventory module"
+        ],
+        [
+          "MySQL",
+          "Seeders"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Schema, migrations and seeders",
+          "Products, inventory and sales modules",
+          "Dashboard with daily and weekly trends",
+          "Roles and permissions",
+          "Feature tests and CI"
+        ],
+        "es": [
+          "Esquema, migraciones y seeders",
+          "Módulos de productos, inventario y ventas",
+          "Dashboard con tendencias diarias y semanales",
+          "Roles y permisos",
+          "Pruebas de funcionalidad y CI"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Data realism: generate believable seed data",
+          "Over-building: ship the sales flow before reports"
+        ],
+        "es": [
+          "Realismo de datos: generar datos de ejemplo creíbles",
+          "Exceso de construcción: entregar el flujo de ventas antes de los reportes"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Frontend: Blade views or an API with a separate client",
+          "Reporting: SQL views or application queries"
+        ],
+        "es": [
+          "Frontend: vistas Blade o una API con cliente aparte",
+          "Reportes: vistas SQL o consultas en la aplicación"
+        ]
       }
     },
     {
@@ -302,6 +581,60 @@
           "Flujo de punta a punta contra una API real",
           "CI ejecutando lint, pruebas y compilación"
         ]
+      },
+      "phase": "next",
+      "effort": "M",
+      "arch": [
+        [
+          "Figma design"
+        ],
+        [
+          "Angular app",
+          "Auth guard"
+        ],
+        [
+          "Alerts view",
+          "Case view"
+        ],
+        [
+          "sentinel-soc API"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Figma flows and component library",
+          "Angular shell, routing and auth guard",
+          "Alert list and detail views",
+          "Component tests and accessibility checks",
+          "CI with lint, tests and build"
+        ],
+        "es": [
+          "Flujos en Figma y librería de componentes",
+          "Shell de Angular, rutas y guard de autenticación",
+          "Vistas de lista y detalle de alertas",
+          "Pruebas de componentes y revisión de accesibilidad",
+          "CI con lint, pruebas y compilación"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Waiting on the API: mock it from an OpenAPI contract",
+          "Design drift: keep design tokens in code"
+        ],
+        "es": [
+          "Esperar a la API: simularla desde un contrato OpenAPI",
+          "Desvío del diseño: mantener los tokens de diseño en el código"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "State management approach",
+          "Charting library"
+        ],
+        "es": [
+          "Enfoque de manejo de estado",
+          "Librería de gráficos"
+        ]
       }
     },
     {
@@ -354,6 +687,61 @@
           "Decisiones de esquema documentadas frente a una alternativa relacional",
           "Índices justificados con planes de consulta medidos",
           "Docker Compose con datos de ejemplo"
+        ]
+      },
+      "phase": "later",
+      "effort": "M",
+      "arch": [
+        [
+          "Event generator",
+          "Python loader"
+        ],
+        [
+          "MongoDB",
+          "Time-series collection"
+        ],
+        [
+          "Aggregation pipelines"
+        ],
+        [
+          "Python analysis",
+          "Notebooks"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Document schema and validation rules",
+          "Loader with realistic synthetic events",
+          "Aggregation pipelines for metrics and rankings",
+          "Index strategy backed by explain plans",
+          "Write-up comparing it with a relational design"
+        ],
+        "es": [
+          "Esquema documental y reglas de validación",
+          "Cargador con eventos sintéticos realistas",
+          "Pipelines de agregación para métricas y rankings",
+          "Estrategia de índices respaldada por planes de ejecución",
+          "Informe comparándolo con un diseño relacional"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Unbounded documents: model growth up front",
+          "Cargo-cult NoSQL: justify each choice against SQL"
+        ],
+        "es": [
+          "Documentos sin límite: modelar el crecimiento desde el inicio",
+          "NoSQL por moda: justificar cada decisión frente a SQL"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Time-series or plain collections",
+          "Embedding versus referencing"
+        ],
+        "es": [
+          "Series de tiempo o colecciones normales",
+          "Incrustar frente a referenciar"
         ]
       }
     },
@@ -413,6 +801,64 @@
           "Carga reproducible desde archivos crudos",
           "Diferencias entre motores documentadas"
         ]
+      },
+      "phase": "next",
+      "effort": "L",
+      "arch": [
+        [
+          "Raw files"
+        ],
+        [
+          "Python ETL",
+          "Quality checks"
+        ],
+        [
+          "PostgreSQL star schema"
+        ],
+        [
+          "SQL views",
+          "Dashboards"
+        ],
+        [
+          "SQL Server port",
+          "MySQL port"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Dimensional model and data dictionary",
+          "Python ETL with data quality checks",
+          "Analytical SQL with window functions",
+          "Ports to SQL Server and MySQL",
+          "Dashboards and write-up"
+        ],
+        "es": [
+          "Modelo dimensional y diccionario de datos",
+          "ETL en Python con controles de calidad",
+          "SQL analítico con funciones de ventana",
+          "Portes a SQL Server y MySQL",
+          "Dashboards e informe"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Engine differences: keep a compatibility table",
+          "Data volume: document dataset size and limits"
+        ],
+        "es": [
+          "Diferencias entre motores: mantener una tabla de compatibilidad",
+          "Volumen de datos: documentar tamaño y límites del dataset"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Slowly changing dimension strategy",
+          "Tool for the dashboards"
+        ],
+        "es": [
+          "Estrategia para dimensiones de cambio lento",
+          "Herramienta para los dashboards"
+        ]
       }
     },
     {
@@ -468,6 +914,60 @@
           "Al menos cinco informes completos con correcciones",
           "Declaración explícita de alcance y autorización"
         ]
+      },
+      "phase": "later",
+      "effort": "L",
+      "arch": [
+        [
+          "Isolated network"
+        ],
+        [
+          "Vulnerable lab apps",
+          "Attacker VM"
+        ],
+        [
+          "Methodology"
+        ],
+        [
+          "Write-ups",
+          "Fix guidance"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Isolated lab network documented",
+          "Five vulnerable targets deployed in the lab",
+          "Repeatable methodology template",
+          "Five complete write-ups with remediation",
+          "Scope and authorization statement"
+        ],
+        "es": [
+          "Red de laboratorio aislada y documentada",
+          "Cinco objetivos vulnerables desplegados en el laboratorio",
+          "Plantilla de metodología repetible",
+          "Cinco informes completos con remediación",
+          "Declaración de alcance y autorización"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Scope: only systems that belong to the lab",
+          "Publishing: never include live credentials or third-party data"
+        ],
+        "es": [
+          "Alcance: solo sistemas que pertenecen al laboratorio",
+          "Publicación: nunca incluir credenciales reales ni datos de terceros"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Virtualization platform",
+          "Write-up format"
+        ],
+        "es": [
+          "Plataforma de virtualización",
+          "Formato de los informes"
+        ]
       }
     },
     {
@@ -520,6 +1020,62 @@
           "Diagramas de topología y configuraciones completas en el repositorio",
           "Planificador cubierto por pruebas unitarias",
           "Notas de diagnóstico para fallas comunes"
+        ]
+      },
+      "phase": "later",
+      "effort": "M",
+      "arch": [
+        [
+          "Addressing plan"
+        ],
+        [
+          "Simulated topology",
+          "Routers and switches"
+        ],
+        [
+          "SLAAC",
+          "DHCPv6",
+          "ACLs"
+        ],
+        [
+          "Python planner",
+          "Docs"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Hierarchical addressing plan",
+          "Topology with documented configurations",
+          "SLAAC, DHCPv6 and ACL scenarios",
+          "Python subnet planner with tests",
+          "Troubleshooting notes"
+        ],
+        "es": [
+          "Plan de direccionamiento jerárquico",
+          "Topología con configuraciones documentadas",
+          "Escenarios de SLAAC, DHCPv6 y ACL",
+          "Planificador de subredes en Python con pruebas",
+          "Notas de diagnóstico"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Simulator limits: note where behavior differs from real devices",
+          "Over-documenting: keep configurations copy-pasteable"
+        ],
+        "es": [
+          "Límites del simulador: anotar dónde difiere de equipos reales",
+          "Exceso de documentación: mantener las configuraciones copiables"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Simulation platform",
+          "Planner output formats"
+        ],
+        "es": [
+          "Plataforma de simulación",
+          "Formatos de salida del planificador"
         ]
       }
     },
@@ -579,6 +1135,60 @@
           "Procedimiento de reversión probado y documentado",
           "Estimación de costos documentada"
         ]
+      },
+      "phase": "next",
+      "effort": "L",
+      "arch": [
+        [
+          "GitHub Actions"
+        ],
+        [
+          "Container image"
+        ],
+        [
+          "AWS compute",
+          "Object storage"
+        ],
+        [
+          "Health checks",
+          "Backups"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Containerized PQRS Flow reachable on AWS",
+          "Infrastructure described as code",
+          "Pipeline with build, test and deploy gates",
+          "Backups copied to object storage",
+          "Rollback tested and costs documented"
+        ],
+        "es": [
+          "PQRS Flow en contenedor accesible en AWS",
+          "Infraestructura descrita como código",
+          "Pipeline con compuertas de compilación, pruebas y despliegue",
+          "Respaldos copiados a almacenamiento de objetos",
+          "Reversión probada y costos documentados"
+        ]
+      },
+      "risks": {
+        "en": [
+          "SQLite means a single instance: no horizontal scaling",
+          "Cost surprises: set budgets and alarms first"
+        ],
+        "es": [
+          "SQLite implica una sola instancia: sin escalado horizontal",
+          "Sorpresas de costo: definir presupuestos y alarmas primero"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Compute service",
+          "Secrets management"
+        ],
+        "es": [
+          "Servicio de cómputo",
+          "Manejo de secretos"
+        ]
       }
     },
     {
@@ -631,6 +1241,62 @@
           "Solo lectura por defecto, cambios solo con una bandera explícita",
           "Chequeos documentados con su justificación",
           "Informe de ejemplo incluido"
+        ]
+      },
+      "phase": "later",
+      "effort": "M",
+      "arch": [
+        [
+          "Target host"
+        ],
+        [
+          "Check runner"
+        ],
+        [
+          "SSH",
+          "Users",
+          "Firewall",
+          "Services"
+        ],
+        [
+          "Report",
+          "Remediation hints"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Check framework that is read-only by default",
+          "Checks for SSH, users, permissions, services and firewall",
+          "Markdown and JSON reports",
+          "Tests that run in containers",
+          "Sample report and rationale docs"
+        ],
+        "es": [
+          "Framework de chequeos de solo lectura por defecto",
+          "Chequeos de SSH, usuarios, permisos, servicios y firewall",
+          "Informes en Markdown y JSON",
+          "Pruebas que corren en contenedores",
+          "Informe de ejemplo y documentación de justificaciones"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Breaking hosts: change nothing without an explicit flag",
+          "Distribution differences: test on two distributions"
+        ],
+        "es": [
+          "Romper servidores: no cambiar nada sin una bandera explícita",
+          "Diferencias entre distribuciones: probar en dos"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Implementation language",
+          "Baseline to follow"
+        ],
+        "es": [
+          "Lenguaje de implementación",
+          "Línea base a seguir"
         ]
       }
     },
@@ -685,6 +1351,61 @@
           "Todas las rutas del contrato cubiertas por pruebas",
           "Despliegue reproducible en una cadena local",
           "Modelo de amenazas documentado"
+        ]
+      },
+      "phase": "later",
+      "effort": "M",
+      "arch": [
+        [
+          "Record"
+        ],
+        [
+          "Hash"
+        ],
+        [
+          "Smart contract"
+        ],
+        [
+          "Local chain"
+        ],
+        [
+          "Reader interface"
+        ]
+      ],
+      "milestones": {
+        "en": [
+          "Contract design and threat model",
+          "Solidity contracts with unit tests",
+          "Local chain deployment scripts",
+          "Gas and security review notes",
+          "Minimal reader interface"
+        ],
+        "es": [
+          "Diseño del contrato y modelo de amenazas",
+          "Contratos en Solidity con pruebas unitarias",
+          "Scripts de despliegue en cadena local",
+          "Notas de revisión de gas y seguridad",
+          "Interfaz mínima de lectura"
+        ]
+      },
+      "risks": {
+        "en": [
+          "Immutability: design for mistakes before deploying",
+          "Security: use an independent review checklist"
+        ],
+        "es": [
+          "Inmutabilidad: diseñar para los errores antes de desplegar",
+          "Seguridad: usar una lista de revisión independiente"
+        ]
+      },
+      "decisions": {
+        "en": [
+          "Anchor one hash or batches",
+          "Test framework details"
+        ],
+        "es": [
+          "Anclar un hash o lotes",
+          "Detalles del framework de pruebas"
         ]
       }
     }
@@ -864,7 +1585,8 @@
     "Defensive security": "Seguridad defensiva",
     "Data analytics": "Analítica de datos",
     "Smart contracts": "Contratos inteligentes",
-    "Networking": "Redes"
+    "Networking": "Redes",
+    "Cloud (AWS)": "Nube (AWS)"
   },
   "focus": {
     "en": "full-stack  ·  machine learning  ·  cybersecurity  ·  data",
@@ -1028,6 +1750,336 @@
         "Conformal",
         "Drift",
         "Audit"
+      ]
+    }
+  ],
+  "dependencies": [
+    [
+      "sentinel-soc",
+      "sentinel-console"
+    ],
+    [
+      "pqrs-flow",
+      "cloud-deploy-kit"
+    ],
+    [
+      "wifi-tunja-smart-predictor",
+      "data-warehouse-lab"
+    ],
+    [
+      "sentinel-soc",
+      "telemetry-vault"
+    ]
+  ],
+  "evidence": [
+    {
+      "label": {
+        "en": "REST API design",
+        "es": "Diseño de APIs REST"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": ""
+    },
+    {
+      "label": {
+        "en": "Authentication and authorization",
+        "es": "Autenticación y autorización"
+      },
+      "cells": {
+        "pqrs-flow": "proven"
+      },
+      "next": "sentinel-soc"
+    },
+    {
+      "label": {
+        "en": "Application security",
+        "es": "Seguridad de aplicaciones"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "partial"
+      },
+      "next": "offsec-lab"
+    },
+    {
+      "label": {
+        "en": "SQL and relational design",
+        "es": "SQL y diseño relacional"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "partial"
+      },
+      "next": "data-warehouse-lab"
+    },
+    {
+      "label": {
+        "en": "NoSQL",
+        "es": "NoSQL"
+      },
+      "cells": {},
+      "next": "telemetry-vault"
+    },
+    {
+      "label": {
+        "en": "Data pipelines and validation",
+        "es": "Pipelines y validación de datos"
+      },
+      "cells": {
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": "data-warehouse-lab"
+    },
+    {
+      "label": {
+        "en": "Machine learning",
+        "es": "Machine learning"
+      },
+      "cells": {
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": ""
+    },
+    {
+      "label": {
+        "en": "Data analytics and dashboards",
+        "es": "Analítica de datos y dashboards"
+      },
+      "cells": {
+        "pqrs-flow": "partial",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": "data-warehouse-lab"
+    },
+    {
+      "label": {
+        "en": "Frontend",
+        "es": "Frontend"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "partial"
+      },
+      "next": "sentinel-console"
+    },
+    {
+      "label": {
+        "en": "Accessibility",
+        "es": "Accesibilidad"
+      },
+      "cells": {
+        "pqrs-flow": "proven"
+      },
+      "next": "sentinel-console"
+    },
+    {
+      "label": {
+        "en": "Automated testing",
+        "es": "Pruebas automáticas"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": ""
+    },
+    {
+      "label": {
+        "en": "CI/CD",
+        "es": "CI/CD"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": "cloud-deploy-kit"
+    },
+    {
+      "label": {
+        "en": "Containers",
+        "es": "Contenedores"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": "cloud-deploy-kit"
+    },
+    {
+      "label": {
+        "en": "Cloud (AWS)",
+        "es": "Nube (AWS)"
+      },
+      "cells": {},
+      "next": "cloud-deploy-kit"
+    },
+    {
+      "label": {
+        "en": "Audit trails and observability",
+        "es": "Auditoría y observabilidad"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": "sentinel-soc"
+    },
+    {
+      "label": {
+        "en": "Backups and recovery",
+        "es": "Respaldos y recuperación"
+      },
+      "cells": {
+        "pqrs-flow": "proven"
+      },
+      "next": "cloud-deploy-kit"
+    },
+    {
+      "label": {
+        "en": "Java and Spring Boot",
+        "es": "Java y Spring Boot"
+      },
+      "cells": {
+        "sentinel-soc": "building"
+      },
+      "next": ""
+    },
+    {
+      "label": {
+        "en": "PHP and Laravel",
+        "es": "PHP y Laravel"
+      },
+      "cells": {
+        "retail-pulse": "building"
+      },
+      "next": ""
+    },
+    {
+      "label": {
+        "en": "Networking and IPv6",
+        "es": "Redes e IPv6"
+      },
+      "cells": {},
+      "next": "ipv6-network-lab"
+    },
+    {
+      "label": {
+        "en": "Linux hardening",
+        "es": "Endurecimiento de Linux"
+      },
+      "cells": {},
+      "next": "linux-hardening-kit"
+    },
+    {
+      "label": {
+        "en": "Smart contracts",
+        "es": "Contratos inteligentes"
+      },
+      "cells": {},
+      "next": "trace-contracts"
+    },
+    {
+      "label": {
+        "en": "Technical documentation",
+        "es": "Documentación técnica"
+      },
+      "cells": {
+        "pqrs-flow": "proven",
+        "wifi-tunja-smart-predictor": "proven"
+      },
+      "next": ""
+    }
+  ],
+  "radar": [
+    {
+      "axis": {
+        "en": "Backend",
+        "es": "Backend"
+      },
+      "items": [
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "Spring Boot",
+        "Laravel",
+        "Java",
+        "PHP"
+      ]
+    },
+    {
+      "axis": {
+        "en": "Frontend",
+        "es": "Frontend"
+      },
+      "items": [
+        "JavaScript",
+        "Streamlit",
+        "Angular",
+        "Figma"
+      ]
+    },
+    {
+      "axis": {
+        "en": "Data and ML",
+        "es": "Datos y ML"
+      },
+      "items": [
+        "Python",
+        "scikit-learn",
+        "Data analytics"
+      ]
+    },
+    {
+      "axis": {
+        "en": "Databases",
+        "es": "Bases de datos"
+      },
+      "items": [
+        "SQL",
+        "SQLite",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "NoSQL"
+      ]
+    },
+    {
+      "axis": {
+        "en": "Security and trust",
+        "es": "Seguridad y confianza"
+      },
+      "items": [
+        "Application security",
+        "Defensive security",
+        "Ethical hacking",
+        "Smart contracts"
+      ]
+    },
+    {
+      "axis": {
+        "en": "DevOps and cloud",
+        "es": "DevOps y nube"
+      },
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "Git",
+        "Linux",
+        "AWS"
+      ]
+    },
+    {
+      "axis": {
+        "en": "Networking",
+        "es": "Redes"
+      },
+      "items": [
+        "Networking",
+        "IPv6"
       ]
     }
   ]

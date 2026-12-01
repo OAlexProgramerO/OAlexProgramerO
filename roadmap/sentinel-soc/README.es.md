@@ -7,10 +7,15 @@
 | | |
 | --- | --- |
 | Estado | En desarrollo |
+| Fase | Ahora |
+| Esfuerzo | L |
 | Stack | Java 21 · Spring Boot |
 | Qué demuestra | Java · Spring Boot · Seguridad defensiva |
+| Depende de | ninguno |
 
 Backend de operaciones de seguridad construido con Java 21 y Spring Boot.
+
+<img src="../../assets/es/arch/sentinel-soc.svg" alt="BOCETO DE ARQUITECTURA PLANEADA" width="100%">
 
 ## Alcance planeado
 
@@ -18,6 +23,24 @@ Backend de operaciones de seguridad construido con Java 21 y Spring Boot.
 - Reglas de detección que generan alertas con severidad
 - Flujo de triaje de alertas con auditoría
 - Arquitectura por capas, pruebas automáticas y CI
+
+## Hitos
+
+- [ ] API de ingesta con validación y pruebas
+- [ ] Motor de reglas que genera alertas con severidad
+- [ ] Flujo de triaje con auditoría
+- [ ] Docker Compose y CI
+- [ ] README bilingüe y caso de estudio
+
+## Riesgos
+
+- Alcance creciente: limitar la primera versión a un tipo de evento
+- Ruido de alertas: ajustar reglas con datos de ejemplo realistas
+
+## Decisiones abiertas
+
+- Persistencia: base relacional y herramienta de migraciones
+- Autenticación: cómo inician sesión los analistas
 
 ## Criterios de terminado
 

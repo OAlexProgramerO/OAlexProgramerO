@@ -70,3 +70,5 @@ Consulta [TOOLS.es.md](TOOLS.es.md) para ver las herramientas que se evaluaron.
 ## Verificaciones
 
 El workflow `assets` ejecuta el build en cada push y falla si los archivos confirmados difieren de los generados. Ejecuta el build en local antes de subir y la verificación pasa.
+
+Consulta [ARCHITECTURE.es.md](ARCHITECTURE.es.md) para ver cómo está organizado el generador y [PUBLISH.es.md](PUBLISH.es.md) para los comandos que lo ponen en línea.

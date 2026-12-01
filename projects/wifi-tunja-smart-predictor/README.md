@@ -27,9 +27,11 @@ How can an hourly WiFi demand classification system be structured as maintainabl
 - Adds descriptive analytics from an official MinTIC fixed-internet dataset, kept strictly separate from the synthetic models.
 - Treats model work as governed experiments: orchestration, pairwise comparison, acceptance gates, reusable policies and an audit trail.
 
-## How it works
-
 <img src="../../assets/en/diagrams/wifi-pipeline.svg" alt="WiFi Tunja Smart Predictor pipeline" width="100%">
+
+## Anatomy
+
+<img src="../../assets/en/anatomy/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor anatomy" width="100%">
 
 ```text
 api/                             FastAPI routes and schemas
@@ -40,25 +42,53 @@ scripts/                         generate, prepare, train, evaluate, verify
 docs/                            architecture, methodology, API guides
 ```
 
-## Engineering highlights
+## Deep dives
 
-**No data leakage.** The row timestamp is the prediction time. Historical features refer to earlier hours, and the targets are never model inputs. Evaluation is chronological, imputers, encoders and scalers learn from the training period only, and test metrics never select a model.
+### Data and leakage prevention
 
-**One codebase, several front doors.** The API and the dashboard call the same inference functions in a reusable package, and scripts only orchestrate.
+The row timestamp is the prediction time. Historical connection features refer to earlier hours and network snapshots summarize the preceding period. `demand_level` and `connections_next_hour` are never model inputs and are not used by inference preprocessing. Evaluation is chronological, imputers, encoders and scalers learn from the training period only, and test metrics never select a model.
 
-**Honest about uncertainty.** Probabilities are model scores, not calibrated confidence. Drift monitoring reports statistical shift without claiming it is model degradation. Missing fields are shown as unavailable instead of being inferred.
+<img src="../../assets/en/diagrams/wifi-leakage.svg" alt="Leakage guard" width="100%">
 
-**Governed experiments.** Completed experiments can be compared when they are compatible, evaluated against named policy versions, and recorded as immutable runs. Each new evaluation writes a privacy-safe audit event with a SHA-256 digest.
+### Model selection
 
-**Offline-verifiable evidence.** Audit exports come with a manifest, and a command-line verifier checks structure, filters, record count and digest without starting the app or touching the network. A valid digest detects accidental changes; it is not proof of authenticity, and the documentation says so.
+Five classification candidates and two regression candidates are compared on the same chronological split. The classifier is selected by validation F1 for the HIGH class and the regressor by validation MAE. The regression interval is calibrated from validation residuals with split conformal prediction. Probabilities are model scores, not calibrated confidence.
 
-**Reproducible deployment.** One `docker compose up` generates the synthetic dataset, trains and evaluates both models in managed volumes, and starts the API, the assistant and the dashboard with health checks.
+<img src="../../assets/en/diagrams/wifi-models.svg" alt="Model selection" width="100%">
 
-**Privacy-safe operations.** Request lifecycle logs correlate through `X-Request-ID` without recording chat messages or request bodies.
+### Scenario prediction
+
+A user picks a synthetic zone and time. The scenario builder resolves synthetic access points, adds historical analog context, builds prediction-time features and returns the class, the score, a connections estimate and an interval. A scenario can be saved as an experiment with provenance and fingerprints.
+
+<img src="../../assets/en/diagrams/wifi-scenario.svg" alt="Scenario prediction" width="100%">
+
+### The assistant
+
+A deterministic assistant answers in English and Spanish, insensitive to case and punctuation. Intent routing sends a question to the scenario service, to historical analysis or to dashboard context, and the reply is built from the tool result, so no language model or credential is involved. Request lifecycle logs correlate through `X-Request-ID` without recording chat messages.
+
+<img src="../../assets/en/diagrams/wifi-assistant.svg" alt="Assistant" width="100%">
+
+### Official connectivity data
+
+An optional MinTIC fixed-internet dataset is refreshed on demand, validated and kept as a local snapshot with provenance in its own volume, so it stays available when the source is down. The Real Connectivity page offers provider shares and HHI, period comparison, data quality and coverage, exports and refresh history. These are descriptive subscription records, not WiFi traffic, congestion or saturation.
+
+<img src="../../assets/en/diagrams/wifi-official.svg" alt="Official data flow" width="100%">
+
+### Experiment governance
+
+Completed experiments can be compared when they are compatible, checked against acceptance gates, evaluated against named policy versions and stored as immutable runs. Each new evaluation writes a privacy-safe audit event with a SHA-256 digest, exports come with a manifest, and an offline command-line verifier checks structure, filters, record count and digest without starting the app or touching the network. A valid digest detects accidental changes; it is not proof of authenticity, and the documentation says so.
+
+<img src="../../assets/en/diagrams/wifi-governance.svg" alt="Governance chain" width="100%">
+
+### Reproducible deployment
+
+One `docker compose up` generates the synthetic dataset, trains and evaluates both models in managed volumes, and starts the API, the assistant and the dashboard with health checks. A smoke test can be run from the dashboard container.
+
+<img src="../../assets/en/diagrams/wifi-compose.svg" alt="Compose services" width="100%">
 
 ## How it grew
 
-<img src="../../assets/en/diagrams/wifi-evolution.svg" alt="WiFi Tunja Smart Predictor evolution" width="100%">
+<img src="../../assets/en/diagrams/wifi-evolution.svg" alt="Evolution" width="100%">
 
 ## Scope
 

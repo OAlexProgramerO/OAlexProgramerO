@@ -34,6 +34,10 @@ PQRS Flow le da a una organización un solo lugar para recibir y resolver esas s
 
 <img src="../../assets/es/diagrams/pqrs-lifecycle.svg" alt="Ciclo de vida de una solicitud en PQRS Flow" width="100%">
 
+## Anatomía
+
+<img src="../../assets/es/anatomy/pqrs-flow.svg" alt="Anatomía de PQRS Flow" width="100%">
+
 ## Arquitectura
 
 El backend está organizado en rutas, controladores, servicios y repositorios. Los servicios contienen las reglas de negocio y los repositorios el SQL. Los repositorios del personal están separados del público, así que una ruta pública nunca puede alcanzar una consulta de auditoría por error.
@@ -48,8 +52,6 @@ shared/          código usado por navegador y servidor
 docs/            requisitos, arquitectura, referencia de API, operación
 ```
 
-### Decisiones que vale la pena conocer
-
 | Decisión | Elección | Razón |
 | --- | --- | --- |
 | Frontend | JavaScript puro con módulos ES, servido como archivos estáticos | Fundamentos sólidos, un comando lo ejecuta todo, sin paso de compilación |
@@ -59,25 +61,53 @@ docs/            requisitos, arquitectura, referencia de API, operación
 | Compresión | Un middleware de menos de 200 líneas | Sin dependencia extra, cubierto con pruebas de HTTP real |
 | Pruebas | Ejecutor de pruebas nativo de Node | Sin dependencias extra |
 
-## Aspectos de ingeniería
+## Análisis a fondo
 
-**Privacidad por diseño.** Una consulta selecciona solo el número de caso, tipo, estado y fechas. Un correo incorrecto y un caso inexistente siguen el mismo camino y devuelven el mismo `404`. El número de caso se quita de la barra de direcciones después de leerlo, el correo nunca va en una URL y `Referrer-Policy: no-referrer` evita que los enlaces lo filtren.
+### Modelo de datos
 
-**Números de caso atómicos.** El contador anual se incrementa en la misma transacción que inserta la solicitud, así que un insert fallido nunca consume un número.
+El modelo es conceptual: las solicitudes al centro, una auditoría de solo escritura a su alrededor y, al otro lado, las cuentas del personal con sesiones, MFA y eventos de seguridad. Las reglas de plazo y los festivos son configuración que se copia a cada solicitud al radicarla, así que cambiar el calendario nunca reescribe la historia. El contador anual de casos se incrementa en la misma transacción que inserta la solicitud, así que un insert fallido nunca consume un número.
 
-**Sesiones que resisten una filtración de la base.** La cookie guarda un token aleatorio de 32 bytes y la base solo guarda su hash SHA-256. Las sesiones tienen un fin absoluto y uno por inactividad, y iniciar sesión rota la sesión en una transacción. El token CSRF es un HMAC del token de sesión, así que no se guarda nada extra.
+<img src="../../assets/es/diagrams/pqrs-data-model.svg" alt="Modelo de datos conceptual de PQRS Flow" width="100%">
 
-**Un cambio de estado nunca queda a medias.** Una transacción `BEGIN IMMEDIATE` lee la solicitud, valida la transición permitida, actualiza la fila y escribe el registro de auditoría. Los triggers rechazan cualquier `UPDATE` o `DELETE` sobre la tabla de auditoría.
+### Qué puede y qué no puede ver el público
 
-**Guardas en orden fijo.** Verificación de mismo origen, inicio y cierre de sesión, y verificación de sesión y CSRF para todo método que cambia datos. Una ruta nueva que modifica datos queda protegida sin que nadie recuerde añadir el control.
+Una consulta selecciona solo el número de caso, tipo, estado y fechas, más la respuesta oficial publicada. Un correo incorrecto y un caso inexistente siguen el mismo camino y devuelven el mismo `404`, y los intentos tienen límite por número de caso. El número de caso se quita de la barra de direcciones después de leerlo, el correo nunca va en una URL y `Referrer-Policy: no-referrer` evita que los enlaces filtren cualquiera de los dos valores.
 
-**Adjuntos seguros.** Las cargas se validan por extensión, tipo MIME y firma de archivo, se guardan con identificadores opacos fuera de la raíz pública y se sirven solo por endpoints ligados a la solicitud.
+<img src="../../assets/es/diagrams/pqrs-privacy.svg" alt="Modelo de privacidad de la consulta pública" width="100%">
 
-**Plazos que no reescriben la historia.** Cada solicitud guarda la versión de la regla, la fecha de vencimiento y los festivos del momento en que se radicó. Cambiar la configuración después afecta solo a las solicitudes nuevas.
+### Autenticación y sesiones
 
-**Correo sin perder solicitudes.** Las notificaciones se encolan de forma transaccional en una bandeja con un worker de sondeo, tokens de reclamo y reintentos con espera exponencial acotada. La entrega es al-menos-una-vez, no exactamente-una-vez, y los problemas de correo nunca deciden si una solicitud se guarda.
+La cookie guarda un token aleatorio y la base solo guarda su hash SHA-256, así que una base filtrada no se puede reutilizar como sesiones. Iniciar sesión rota la sesión en una transacción. El token CSRF es un HMAC del token de sesión, así que no se guarda nada extra. Las guardas corren en orden fijo, verificación de mismo origen, inicio y cierre de sesión, y verificación de sesión y CSRF para todo método que cambia datos, así que una ruta nueva que escribe datos queda protegida sin que nadie recuerde añadir el control.
 
-**Operación.** Copias de seguridad coordinadas de SQLite y adjuntos con validación de checksums, un comando de restauración que verifica la integridad primero y una imagen Docker sin root con volúmenes persistentes.
+<img src="../../assets/es/diagrams/pqrs-auth-flow.svg" alt="Flujo de autenticación y sesión" width="100%">
+
+### Flujo de estados y plazos
+
+Cada cambio de estado es una transacción `BEGIN IMMEDIATE` que lee la solicitud, valida la transición, escribe el nuevo estado y la fila de auditoría, y confirma. Los triggers rechazan cualquier `UPDATE` o `DELETE` sobre la tabla de auditoría. Los plazos se calculan en UTC con la fecha de radicación como día cero, omitiendo fines de semana y festivos configurados; la alerta de cinco días hábiles es un aviso operativo, no una regla legal.
+
+<img src="../../assets/es/diagrams/pqrs-status.svg" alt="Flujo de estados, transacción y plazos" width="100%">
+
+### Correo sin perder solicitudes
+
+Las notificaciones se encolan de forma transaccional y las envía un worker que reclama filas con tokens de cerco y reintenta las fallas transitorias con espera exponencial acotada. La entrega es al-menos-una-vez, no exactamente-una-vez: una caída justo después de que SMTP acepta un mensaje puede reenviarlo. Los problemas de correo nunca deciden si una solicitud o una respuesta se guarda.
+
+<img src="../../assets/es/diagrams/pqrs-outbox.svg" alt="Bandeja de correo transaccional" width="100%">
+
+### Adjuntos seguros
+
+Las cargas se validan por extensión, tipo MIME y firma de archivo, se guardan con identificadores opacos en `data/attachments/` fuera de la raíz pública y se sirven solo por endpoints ligados a la solicitud. Listar, subir y descargar en el lado público exige verificar el correo del solicitante, y la ciudadanía solo alcanza archivos marcados como públicos de su propia solicitud.
+
+### Compuertas de calidad
+
+Un hook de pre-push ejecuta las mismas comprobaciones que CI. Lint, formato, suites unitarias, de integración, API, autenticación y auditoría, un reporte de cobertura, pruebas de humo en un navegador real y revisiones automáticas de accesibilidad corren en CI, que prueba en Node 22 y 24. Las pruebas de señales de cierre corren en Linux en CI y se omiten en Windows.
+
+<img src="../../assets/es/diagrams/pqrs-quality.svg" alt="Compuertas de calidad" width="100%">
+
+### Despliegue, respaldo y restauración
+
+La imagen Docker corre sin root, incluye solo dependencias de producción, escucha en loopback por defecto y guarda la base y los adjuntos en dos volúmenes con nombre. Los respaldos son coordinados: se detiene la aplicación, se copian la base y los adjuntos con un manifiesto SHA-256 y una restauración valida checksums e integridad de SQLite antes de reemplazar nada. Una instancia por volumen SQLite es un límite de diseño, no un descuido.
+
+<img src="../../assets/es/diagrams/pqrs-deployment.svg" alt="Despliegue, respaldo y restauración" width="100%">
 
 ## Cómo creció
 

@@ -8,6 +8,9 @@ import diagrams
 import docs
 import graphics
 import hud
+import overview
+import deep_pqrs
+import deep_wifi
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,6 +40,15 @@ def main():
         for key, lk, color in (("featured", "featured", "teal"), ("playbook", "playbook", "sky"), ("live", "live", "green"), ("dev", "dev", "amber"), ("roadmap", "road", "violet"), ("universe", "universe", "teal"), ("stack", "stack", "sky")):
             write(a + "header-%s.svg" % key, hud.header(L[lk], L[lk + "_sub"], graphics.C[color]))
         write(a + "stack-map.svg", graphics.stack_map(data, lang, L)[0])
+        write(a + "header-evidence.svg", hud.header(L["evidence"], L["evidence_sub"], graphics.C["sky"]))
+        write(a + "evidence.svg", overview.evidence_matrix(data, lang, L))
+        write(a + "coverage.svg", overview.coverage(data, lang, L))
+        write(a + "radar.svg", overview.radar(data, lang, L))
+        write(a + "board.svg", overview.roadmap_board(data, lang, L))
+        write(a + "diagrams/portfolio-system.svg", overview.system_diagram(lang, L))
+        for mod in (deep_pqrs, deep_wifi):
+            for key, fn in mod.ALL.items():
+                write(a + "diagrams/%s.svg" % key, fn(lang))
         for i, topic in enumerate(data["playbook"]):
             write(a + "cards/play-%s.svg" % topic["id"], hud.playbook_card(topic, i, lang))
         for p in data["projects"]:
@@ -44,8 +56,12 @@ def main():
             write(a + "cards/%s.svg" % p["id"], card(p, lang, L))
             if p.get("stats"):
                 write(a + "stats/%s.svg" % p["id"], graphics.stats_strip(p, lang))
+            if p.get("anatomy"):
+                write(a + "anatomy/%s.svg" % p["id"], overview.anatomy(p, lang, L))
+            if p.get("arch"):
+                write(a + "arch/%s.svg" % p["id"], overview.arch_sketch(p, lang, L))
             if p["section"] != "featured":
-                write("roadmap/%s/README%s.md" % (p["id"], docs.sfx(lang)), docs.brief(p, lang))
+                write("roadmap/%s/README%s.md" % (p["id"], docs.sfx(lang)), docs.brief(p, lang, data))
         write("README%s.md" % docs.sfx(lang), docs.readme(data, lang))
         write("roadmap/README%s.md" % docs.sfx(lang), docs.roadmap_index(data, lang))
         write(a + "diagrams/pqrs-architecture.svg", diagrams.pqrs_architecture(lang))
@@ -55,6 +71,7 @@ def main():
         write(a + "diagrams/wifi-evolution.svg", diagrams.wifi_evolution(lang))
         write_once("assets/generated/%s/stats.svg" % lang, hud.stats_svg(lang, None))
     write_once("assets/generated/snake.svg", hud.snake_placeholder())
+    write("assets/ticker.svg", overview.ticker(data))
     print("build complete")
 
 

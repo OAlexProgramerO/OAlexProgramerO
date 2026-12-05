@@ -8,19 +8,46 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-data
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Refresh stats
         run: python tools/github_stats.py "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Generate contribution snake
+      - name: Refresh recent activity
+        run: node tools/activity.mjs "${{ github.repository_owner }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate the 3D contribution calendar
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Keep the 3D calendar
+        run: |
+          f=profile-3d-contrib/profile-night-view.svg
+          [ -f "$f" ] || f=$(ls profile-3d-contrib/*.svg 2>/dev/null | head -n1 || true)
+          if [ -n "${f:-}" ]; then
+            mkdir -p assets/generated
+            cp "$f" assets/generated/contrib-3d.svg
+          fi
+          rm -rf profile-3d-contrib
+      - name: Generate the contribution snake
+        continue-on-error: true
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -28,12 +55,14 @@ jobs:
             assets/generated/snake.svg?color_snake=#22d3ee&color_dots=#2a1357,#4c1d95,#7c3aed,#a855f7,#e879f9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Add dark panel to the snake
+      - name: Add a dark panel to the snake
         run: python tools/finish_snake.py assets/generated/snake.svg
+      - name: Rebuild the README
+        run: python tools/build.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/generated
-          git diff --cached --quiet || git commit -m "chore(profile): refresh generated stats"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore(profile): refresh generated data"
           git push

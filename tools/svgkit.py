@@ -1,5 +1,9 @@
+import re
 import textwrap
 from xml.sax.saxutils import escape
+
+import fontkit
+import iconkit
 
 SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 MONO = "SFMono-Regular,Consolas,'Liberation Mono',monospace"
@@ -75,6 +79,8 @@ def glow(id_, color, opacity=0.35):
 
 def svg(w, h, body, title, defs="", css=""):
     body = '<rect width="%d" height="%d" rx="20" fill="url(#bg)"/>' % (w, h) + body
+    if 'class="disp"' in body:
+        css = fontkit.FACE_CSS + css
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">'
         "<title>%s</title><defs>%s%s<style>%s%s</style></defs>%s</svg>\n"
@@ -82,9 +88,18 @@ def svg(w, h, body, title, defs="", css=""):
     )
 
 
-def t(x, y, s, size=16, fill=None, weight=400, anchor="start", mono=False, extra=""):
+def t(x, y, s, size=16, fill=None, weight=400, anchor="start", mono=False, extra="", disp=False):
     fill = fill or C["text"]
-    cls = ' class="m"' if mono else ""
+    classes = []
+    if mono:
+        classes.append("m")
+    if disp:
+        classes.append("disp")
+    m = re.search(r'class="([^"]*)"', extra)
+    if m:
+        classes.append(m.group(1))
+        extra = extra.replace(m.group(0), "")
+    cls = ' class="%s"' % " ".join(classes) if classes else ""
     return '<text x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s"%s %s>%s</text>' % (
         x, y, size, weight, fill, anchor, cls, extra, escape(s)
     )
@@ -110,13 +125,18 @@ def chips(items, x, y, max_x, size=14, row_h=40, fill=None, stroke=None, color=N
     cy = y
     rows = 1
     for label in items:
-        w = chip_w(label, size)
+        ic = iconkit.has(label)
+        w = chip_w(label, size) + (22 if ic else 0)
         if cx + w > max_x and cx > x:
             cx = x
             cy += row_h
             rows += 1
         out.append('<rect x="%d" y="%d" width="%d" height="32" rx="16" fill="%s" stroke="%s"/>' % (cx, cy, w, fill, stroke))
-        out.append(t(cx + w / 2, cy + 21, label, size, color, anchor="middle", mono=True))
+        if ic:
+            out.append(iconkit.icon(label, cx + 12, cy + 8, 16))
+            out.append(t(cx + 12 + 22 + (w - 34 - 22) / 2.0 - 0, cy + 21, label, size, color, anchor="middle", mono=True))
+        else:
+            out.append(t(cx + w / 2, cy + 21, label, size, color, anchor="middle", mono=True))
         cx += w + 10
     return "".join(out), rows
 

@@ -1,4 +1,5 @@
 import math
+import iconkit
 from svgkit import C, svg, t, chips, chip_w, dot_bg, glow, STATUS_COLOR
 from flowkit import Flow, tr
 
@@ -235,23 +236,52 @@ def ticker(d):
     xs = []
     x = 20
     for name, st in items:
-        w = int(len(name) * 9.6 + 56)
-        xs.append((x, w, name, st))
+        ic = iconkit.has(name)
+        w = int(len(name) * 9.6 + 56) + (4 if ic else 0)
+        xs.append((x, w, name, st, ic))
         x += w + 10
     total = x
     css = "@keyframes tk{to{transform:translateX(-%dpx)}}.tk{animation:tk %ds linear infinite}" % (total, max(30, total // 55))
+
     def run(off):
         out = ""
-        for (x_, w, name, st) in xs:
+        for (x_, w, name, st, ic) in xs:
             col = cols[st]
             fill = "none" if st == "planned" else C["card0"]
             dash = ' stroke-dasharray="4 4"' if st == "planned" else ""
-            out += '<g transform="translate(%d,0)"><rect x="0" y="16" width="%d" height="34" rx="17" fill="%s" stroke="%s" stroke-width="1.8"%s/><circle cx="20" cy="33" r="5" fill="%s"/>%s</g>' % (x_ + off, w, fill, col, dash, col, t(34, 39, name, 16, C["text"] if st != "planned" else C["muted"], 600))
+            mark = iconkit.icon(name, 12, 24, 18) if ic else '<circle cx="20" cy="33" r="5" fill="%s"/>' % col
+            out += '<g transform="translate(%d,0)"><rect x="0" y="16" width="%d" height="34" rx="17" fill="%s" stroke="%s" stroke-width="1.8"%s/>%s%s</g>' % (x_ + off, w, fill, col, dash, mark, t(38 if ic else 34, 39, name, 16, C["text"] if st != "planned" else C["muted"], 600))
         return out
+
     b = '<g class="tk">%s%s</g>' % (run(0), run(total))
     b += '<rect x="0" y="0" width="90" height="66" fill="url(#fadel)"/><rect x="1110" y="0" width="90" height="66" fill="url(#fader)"/>'
     defs = '<linearGradient id="fadel" x1="0" x2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient><linearGradient id="fader" x1="0" x2="1"><stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="1" stop-color="%s"/></linearGradient>' % (C["bg0"], C["bg0"], C["bg0"], C["bg0"])
     return svg(1200, 66, b, "stack ticker", defs=defs, css=css)
+
+
+def tools_wall(d, lang, L):
+    items = d["toolwall"]
+    cols = 6
+    tw, th, gx, gy = 176, 168, 14, 16
+    rows = (len(items) + cols - 1) // cols
+    w = 1200
+    h = 78 + rows * (th + gy) + 14
+    b = t(32, 46, "// " + L["tw_title"], 15, C["teal"], 700, mono=True, extra='letter-spacing="3"')
+    x0 = (w - (cols * tw + (cols - 1) * gx)) / 2.0
+    for i, it in enumerate(items):
+        r, c = divmod(i, cols)
+        x = x0 + c * (tw + gx)
+        y = 70 + r * (th + gy)
+        slug = it["slug"]
+        col = iconkit.color_for(slug) if slug in iconkit.DATA else C["teal"]
+        b += '<g class="tr" style="animation-delay:%.2fs"><rect x="%.1f" y="%d" width="%d" height="%d" rx="16" fill="url(#cg)" stroke="%s" stroke-opacity=".55" stroke-width="1.8"/>' % (i * 0.06, x, y, tw, th, col)
+        b += '<g class="f" style="animation-delay:-%.1fs">%s</g>' % ((i * 0.7) % 5, iconkit.raw(slug, x + tw / 2.0 - 24, y + 22, 48, col))
+        b += t(x + tw / 2.0, y + 98, it["name"], 17, C["text"], 700, "middle")
+        from textwrap import wrap
+        for j, ln in enumerate(wrap(it["role"][lang], 22)[:2]):
+            b += t(x + tw / 2.0, y + 122 + j * 18, ln, 13, C["muted"], 400, "middle")
+        b += "</g>"
+    return svg(w, h, b, L["tw_title"])
 
 
 def arch_sketch(p, lang, L):
@@ -305,9 +335,9 @@ def system_diagram(lang, L):
         f.link(k, "repo", None, C["sky"], sides=("r", "l"))
     f.link("repo", "pf", None, C["green"], sides=("b", "t"))
     f.group(24, 500, 1152, 156, tr(lang, "GITHUB ACTIONS", "GITHUB ACTIONS"), C["amber"])
-    f.node("a1", 50, 540, 330, "assets.yml", tr(lang, "builds again and fails if the committed files differ", "construye de nuevo y falla si los archivos subidos difieren"), color=C["amber"], tsize=17)
-    f.node("a2", 420, 540, 390, "profile-data.yml", tr(lang, "daily: stats generator and contribution snake", "a diario: generador de estadísticas y serpiente de contribuciones"), color=C["amber"], tsize=17)
-    f.node("a3", 850, 540, 300, tr(lang, "assets/generated", "assets/generated"), tr(lang, "stats.svg and snake.svg committed back", "stats.svg y snake.svg se suben de vuelta"), color=C["amber"], tsize=17)
+    f.node("a1", 50, 540, 330, "quality.yml", tr(lang, "rules, rebuild, Markdown lint, Mermaid syntax", "reglas, reconstrucción, lint de Markdown, sintaxis Mermaid"), color=C["amber"], tsize=17)
+    f.node("a2", 420, 540, 390, "profile-data.yml", tr(lang, "daily: stats, activity, 3D calendar, snake", "a diario: estadísticas, actividad, calendario 3D, serpiente"), color=C["amber"], tsize=17)
+    f.node("a3", 850, 540, 300, tr(lang, "assets/generated", "assets/generated"), tr(lang, "stats, activity, 3D calendar and snake committed back", "estadísticas, actividad, calendario 3D y serpiente se suben de vuelta"), color=C["amber"], tsize=17)
     f.link("a2", "a3", None, C["amber"])
     f.link("a3", "repo", None, C["amber"], dashed=True, pts=[(1150, 575), (1184, 575), (1184, 250), (1170, 250)])
     return f.render()

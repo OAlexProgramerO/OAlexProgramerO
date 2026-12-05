@@ -1,28 +1,30 @@
-# sentinel-soc
+# Sentinel SOC
 
 English · [Español](README.es.md)
 
-> This brief describes planned work. Scope can change as the project is built.
+> This is the current active project. V0.0.1 contains the Phase 0 planning and architecture baseline; application implementation has not started.
 
 | | |
 | --- | --- |
-| Status | In development |
+| Status | V0.0.1 - In development - active project |
 | Phase | Now |
 | Effort | L |
 | Stack | Java 21 · Spring Boot |
+| Repository | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) |
 | What it proves | Java · Spring Boot · Defensive security |
 | Depends on | none |
 
-Security operations backend built with Java 21 and Spring Boot.
+CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1 is a defensive Security Operations Center backend currently in Phase 0 planning and architecture. Its objective is to implement authorized event ingestion, normalization, explainable rule-based detection, alert triage, incident investigation and auditable evidence in Java 21 and Spring Boot. No application feature is implemented yet; the repository currently contains the charter, requirements, proposed architecture, ADRs, threat model and verification baseline.
 
 <img src="../../assets/en/arch/sentinel-soc.svg" alt="PLANNED ARCHITECTURE SKETCH" width="100%">
 
 ## Planned scope
 
-- Event ingestion API with validation
-- Detection rules that raise alerts with severity
-- Alert triage workflow with an audit trail
-- Layered architecture, automated tests and CI
+- Authorized event ingestion and validation
+- Normalization for explainable, versioned detection rules
+- Alert severity, triage and optional incident workflows
+- Audit evidence with testable security controls
+- A locally runnable modular monolith; PostgreSQL remains a candidate
 
 ## Milestones
 
@@ -44,8 +46,8 @@ Security operations backend built with Java 21 and Spring Boot.
 
 ## Definition of done
 
-- Public repository with a bilingual README
-- Tests and CI passing on every push
-- Docker Compose to run it in one command
+- V0.0.1 bilingual Phase 0 baseline documented
+- Charter, scope, requirements and verification record published
+- Proposed architecture, threat model and open decisions recorded
 
 [Back to the portfolio](../../README.md)

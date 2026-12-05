@@ -2,26 +2,58 @@
 
 [English](TOOLS.md) · Español
 
-Qué se evaluó para mejorar el diseño del perfil, qué se usa aquí y qué queda como opción. Todo lo que la página necesita para verse está dentro de este repositorio, así que una caída de un tercero no puede romper una imagen.
+Todo lo encontrado para perfiles de GitHub, con la decisión tomada en cada caso. La regla: lo que la página necesita para verse se genera y se guarda en este repositorio, así que la caída de un tercero no puede romperla. Lo único externo y en vivo son las insignias.
 
-| Herramienta | Qué hace | Decisión |
+## Integradas
+
+| Herramienta | Runtime | Qué hace aquí |
 | --- | --- | --- |
-| SVG animado hecho a mano (`tools/`) | Banner, tarjetas, diagramas, terminal, órbita y pie, generados desde `portfolio.json` | Usada. Estática por defecto, animada con CSS, respeta reduced-motion |
-| `tools/github_stats.py` | Cuenta repositorios públicos, estrellas, commits y lenguajes con la API de GitHub y los dibuja con el mismo tema | Usada. Corre a diario en GitHub Actions y guarda el resultado |
-| [Platane/snk](https://github.com/Platane/snk) | Convierte el gráfico de contribuciones en una serpiente animada; `svg-only` es la variante rápida y la paleta es configurable | Usada en el workflow `profile-data` con paleta morada |
-| [lowlighter/metrics](https://github.com/lowlighter/metrics) | Action con más de 30 plugins como calendario isométrico de commits, lenguajes y hábitos, renderizado a SVG | Opción. Requiere un token de acceso personal guardado como secreto |
-| [Commit Invaders](https://github.com/marketplace/actions/commit-invaders) | Animación de Space Invaders dibujada con el gráfico de contribuciones, solo CSS | Opción. Mismo patrón que la serpiente |
-| Instancia pública de github-readme-stats | Tarjetas de estadísticas servidas desde un despliegue compartido en Vercel | No usada. Su propia documentación dice que la instancia pública es de mejor esfuerzo y puede alcanzar límites de uso, y recomienda autoalojar o generar las tarjetas con GitHub Actions |
-| HyperWeave | Generador en Python de insignias, banners y tarjetas SVG | Opción a seguir. Es nuevo, así que conviene revisarlo antes de depender de él |
+| Generador de SVG animado (`tools/*.py`) | Python | banner, tarjetas, diagramas, terminal, órbita, ticker, mapa del stack, vistas sociales |
+| [Simple Icons](https://simpleicons.org) (`tools/icons.mjs`) | Node, npm | iconos reales de marcas dentro de chips, ticker, órbita y muro de herramientas |
+| [Orbitron](https://fontsource.org/fonts/orbitron) (`tools/fonts.mjs`, `tools/measure_font.py`) | Node, Python | fuente de títulos incrustada en cada gráfico como data URI, con anchos medidos para el diseño |
+| [Platane/snk](https://github.com/Platane/snk) | GitHub Action | serpiente de contribuciones con la paleta del tema |
+| [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) | GitHub Action | calendario 3D de contribuciones |
+| `tools/github_stats.py` | Python | repositorios, estrellas, commits y lenguajes desde la API |
+| `tools/activity.mjs` | Node | actividad pública reciente como JSON, dibujada en el README |
+| Mermaid | Markdown de GitHub | bloques de pie, xychart, quadrant, mindmap, timeline, secuencia, estados, ER y flujo |
+| Markdown de GitHub | GitHub | alertas, matemáticas LaTeX, bloques desplegables, anclas, listas de tareas, tablas |
+| [shields.io](https://shields.io) | servicio externo | estado de workflows, último commit, lenguaje principal, tamaño, licencia y estrellas en vivo |
+| `tools/check.mjs` | Node | reglas del repositorio: enlaces relativos, sanidad de SVG, sin comentarios, sin patrones de datos personales, integridad de datos |
+| markdownlint-cli2 | npm | lint de Markdown |
+| `tools/mermaid-check.mjs` | Node | valida cada bloque Mermaid con el parser de Mermaid |
+| lychee | GitHub Action | revisión de enlaces, informativa |
+| CodeQL | GitHub Action | escanea Python, JavaScript y workflows |
+| Dependabot | GitHub | mantiene actions y paquetes actualizados |
+| `.githooks/pre-push` | Bash | reconstruye y revisa antes de cada push |
+| `tools/publish.sh`, `tools/publish.ps1` | Bash, PowerShell | un comando de la carpeta al perfil publicado |
+| `tools/create_roadmap_issues.sh` | Bash, gh CLI | convierte el roadmap en issues de GitHub con etiquetas |
+| Formulario de issue | YAML | propone un nuevo elemento del roadmap |
+
+## Opcionales
+
+| Herramienta | Por qué no está activada |
+| --- | --- |
+| [lowlighter/metrics](https://github.com/lowlighter/metrics) | requiere un token de acceso personal guardado como secreto; más de 30 plugins como el calendario isométrico y lenguajes |
+| [github-profile-summary-cards](https://github.com/vn7n24fzkq/github-profile-summary-cards) | una Action que escribe tarjetas SVG; algunas tarjetas pueden requerir un token de acceso personal |
+| [Commit Invaders](https://github.com/marketplace/actions/commit-invaders) | animación de Space Invaders desde el gráfico de contribuciones, mismo patrón que la serpiente |
+| Tablero de GitHub Projects | un tablero web para los issues del roadmap; los comandos están en [PUBLISH.es.md](PUBLISH.es.md) |
+| HyperWeave | un generador nuevo de insignias y tarjetas SVG; revísalo antes de depender de él |
+| Sitio en GitHub Pages | un sitio en vivo es un proyecto aparte; los datos de `portfolio.json` ya están listos para él |
+
+## No usadas
+
+| Herramienta | Razón |
+| --- | --- |
+| Instancia pública de github-readme-stats | su propia documentación dice que la instancia pública es de mejor esfuerzo y puede alcanzar límites de uso; se reemplazó por `tools/github_stats.py` |
+| Contadores de visitas | un píxel de rastreo de terceros en cada vista |
+| Widgets de Spotify, clima, ubicación y wearables | datos personales |
+| Servicios de imágenes de escritura y banners | dependencias externas; los mismos efectos se dibujan en local |
+| Tarjetas de WakaTime | requieren una cuenta y publican datos de tiempo de programación |
 
 ## Hallazgos que moldearon el diseño
 
-- **Animación en README.** GitHub sirve las imágenes del README mediante un proxy dentro de una etiqueta `<img>`. Varias fuentes indican que la animación CSS y SMIL funcionan ahí y JavaScript no. Una fuente afirma que el CSS dentro del SVG se elimina. Como el generador de la serpiente depende de animación CSS, este repositorio también, y cada gráfico se dibuja completamente visible en su estado estático, así que el peor caso es una imagen quieta. Revisa el perfil real una vez después del primer push.
-- **Modo claro y oscuro.** GitHub no le dice a una imagen qué tema está activo. Cada gráfico aquí lleva su propio panel oscuro, así que se lee igual en ambos temas.
-- **Fiabilidad.** Los archivos generados se guardan en el repositorio y se refrescan con un horario, así que el perfil nunca depende de un servicio externo en vivo.
-
-## Ideas aún sin aplicar
-
-- Capturas de cada proyecto en `assets/screenshots/`, mostradas dentro de los casos de estudio.
-- Una grabación de pantalla corta convertida a GIF o WebM optimizado para un proyecto que se beneficie del movimiento.
-- `lowlighter/metrics` para el calendario isométrico, cuando haya un token disponible.
+- **Animación.** GitHub sirve las imágenes del README mediante un proxy dentro de una etiqueta `<img>`. Varias fuentes indican que la animación CSS y SMIL funcionan ahí y JavaScript no, y una fuente afirma que el CSS dentro del SVG se elimina. Como el generador de la serpiente depende de animación CSS, este repositorio también, y cada gráfico está completo en su estado estático. Revisa el perfil real una vez después del primer push.
+- **Fuentes.** Una fuente cargada desde otro sitio se bloquea dentro de una imagen SVG, pero una fuente incrustada como data URI funciona. Cada gráfico que usa la fuente de títulos lleva su propia copia, y recurre a Segoe UI o Arial si un visor la rechaza.
+- **Modo claro y oscuro.** GitHub no le dice a una imagen qué tema está activo, así que cada gráfico lleva su propio panel oscuro.
+- **Mermaid.** GitHub renderiza bloques Mermaid, GeoJSON, TopoJSON y STL en ASCII, y el diagrama sigue el tema del visor.
+- **Fiabilidad.** Los archivos generados se guardan y se refrescan con un horario, así que el perfil nunca depende de un servicio externo en vivo.

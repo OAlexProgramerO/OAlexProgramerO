@@ -6,12 +6,13 @@ Repository: [OAlexProgramerO/wifi-tunja-smart-predictor](https://github.com/OAle
 
 | | |
 | --- | --- |
-| Status | V8.12.0, in active development |
+| Status | **COMPLETED** - V10.0.0 stable portfolio release |
 | Stack | Python 3.11+ · scikit-learn · FastAPI · Streamlit · SQLite · Docker Compose |
 | Quality | pytest · Ruff · Black · GitHub Actions |
 
 <img src="../../assets/en/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
 
+> [!IMPORTANT]
 > All demand, weather, events, coordinates and network metrics in the models are synthetic. Metrics describe synthetic targets and do not establish predictive performance for real public WiFi demand in Tunja.
 
 ## The problem
@@ -56,11 +57,50 @@ Five classification candidates and two regression candidates are compared on the
 
 <img src="../../assets/en/diagrams/wifi-models.svg" alt="Model selection" width="100%">
 
+The metrics behind those choices are standard:
+
+$$
+F_1 = \frac{2 \cdot \text{precision} \cdot \text{recall}}{\text{precision} + \text{recall}}
+\qquad
+\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} \left| y_i - \hat{y}_i \right|
+$$
+
+And split conformal prediction widens the point estimate by an empirical quantile of the validation residuals:
+
+$$
+\hat{C}(x) = \left[ \hat{y}(x) - q,\; \hat{y}(x) + q \right],
+\qquad
+q = \operatorname{Quantile}_{\lceil (n+1)(1-\alpha) \rceil / n} \left( \left| y_i - \hat{y}_i \right| \right)
+$$
+
 ### Scenario prediction
 
 A user picks a synthetic zone and time. The scenario builder resolves synthetic access points, adds historical analog context, builds prediction-time features and returns the class, the score, a connections estimate and an interval. A scenario can be saved as an experiment with provenance and fingerprints.
 
 <img src="../../assets/en/diagrams/wifi-scenario.svg" alt="Scenario prediction" width="100%">
+
+<details>
+<summary>The same flow as a Mermaid sequence</summary>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as User
+    participant UI as Streamlit
+    participant API as FastAPI
+    participant SC as Scenario builder
+    participant ML as Models
+    User->>UI: zone, date and time, capacity
+    UI->>API: POST /scenario/predict
+    API->>SC: resolve synthetic access points and historical analogs
+    SC-->>API: prediction-time features
+    API->>ML: classifier and regressor
+    ML-->>API: class, score, estimate and interval
+    API-->>UI: response
+    UI-->>User: result and optional saved experiment
+```
+
+</details>
 
 ### The assistant
 
@@ -74,11 +114,37 @@ An optional MinTIC fixed-internet dataset is refreshed on demand, validated and 
 
 <img src="../../assets/en/diagrams/wifi-official.svg" alt="Official data flow" width="100%">
 
+Provider concentration uses the Herfindahl-Hirschman index over the reported shares of the selected period:
+
+$$
+\mathrm{HHI} = \sum_{i=1}^{k} s_i^{2}
+$$
+
+where $s_i$ is the share of provider $i$ among the reported subscriptions.
+
 ### Experiment governance
 
 Completed experiments can be compared when they are compatible, checked against acceptance gates, evaluated against named policy versions and stored as immutable runs. Each new evaluation writes a privacy-safe audit event with a SHA-256 digest, exports come with a manifest, and an offline command-line verifier checks structure, filters, record count and digest without starting the app or touching the network. A valid digest detects accidental changes; it is not proof of authenticity, and the documentation says so.
 
 <img src="../../assets/en/diagrams/wifi-governance.svg" alt="Governance chain" width="100%">
+
+<details>
+<summary>The same chain as a Mermaid flowchart</summary>
+
+```mermaid
+flowchart LR
+    E[Experiment run] --> C[Pairwise comparison]
+    C --> G{Acceptance gates}
+    G --> P[Named policy version]
+    P --> PR[Immutable policy run]
+    PR --> A[Audit event with SHA-256]
+    A --> X[JSON or CSV export and manifest]
+    X --> V[Offline verifier]
+    V --> H[(Verification history)]
+    H --> S[Summary and consistency check]
+```
+
+</details>
 
 ### Reproducible deployment
 

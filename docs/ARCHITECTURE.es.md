@@ -60,5 +60,17 @@ assets/               gráficos generados y tus capturas
 projects/             casos de estudio
 roadmap/              fichas generadas
 docs/                 guías
-.github/workflows/    assets.yml y profile-data.yml
+.github/workflows/    quality.yml, codeql.yml y profile-data.yml
 ```
+
+## Lenguajes y herramientas
+
+| Capa | Lenguaje | Archivos |
+| --- | --- | --- |
+| Generador | Python | `tools/*.py` |
+| Obtención de datos y verificaciones | Node.js | `tools/icons.mjs`, `tools/fonts.mjs`, `tools/activity.mjs`, `tools/check.mjs`, `tools/mermaid-check.mjs` |
+| Automatización | Bash, PowerShell | `.githooks/pre-push`, `tools/publish.sh`, `tools/publish.ps1`, `tools/create_roadmap_issues.sh` |
+| Pipelines | YAML | `.github/workflows/`, `.github/dependabot.yml`, `.github/ISSUE_TEMPLATE/` |
+| Contenido | JSON, Markdown, Mermaid, LaTeX | `portfolio.json`, READMEs, casos de estudio |
+
+Node obtiene los iconos, la fuente y la actividad reciente y escribe JSON que Python lee, así que construir el perfil solo necesita Python.

@@ -53,8 +53,8 @@
         "es": "Radica, rastrea y gestiona solicitudes ciudadanas de punta a punta"
       },
       "summary": {
-        "en": "A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.",
-        "es": "Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un número de caso único y la sigue con su correo. El personal trabaja desde un panel protegido con roles, MFA TOTP, plazos en días hábiles, adjuntos seguros, reportes y auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API Express por capas, SQLite con migraciones versionadas, Docker y CI."
+        "en": "COMPLETED - PQRS Flow v1.0.0 is a stable local implementation of a complete public request-management platform. Citizens submit and track requests, receive unique case numbers and view published official responses. Authorized staff manage statuses, replies, assignments, business-day deadlines, secure attachments, reports and CSV exports from a protected role-based panel. TOTP MFA, hashed recovery codes, opaque sessions, CSRF protection, transactional email, append-only audit records and Docker-backed SQLite operations support the end-to-end workflow.",
+        "es": "COMPLETADO - PQRS Flow v1.0.0 es una implementación local estable de una plataforma completa de gestión pública de solicitudes. La ciudadanía radica y consulta solicitudes, recibe números de caso únicos y visualiza respuestas oficiales publicadas. El personal autorizado gestiona estados, respuestas, asignaciones, plazos en días hábiles, adjuntos seguros, reportes y exportaciones CSV desde un panel protegido basado en roles. MFA TOTP, códigos de recuperación cifrados por hash, sesiones opacas, protección CSRF, correo transaccional, registros de auditoría de solo escritura y operaciones SQLite respaldadas por Docker sostienen el flujo completo."
       },
       "stats": [
         {
@@ -178,8 +178,8 @@
       "id": "wifi-tunja-smart-predictor",
       "name": "WiFi Tunja Smart Predictor",
       "section": "featured",
-      "status": "building",
-      "version": "V8.12.0",
+      "status": "complete",
+      "version": "V10.0.0",
       "scene": "wifi",
       "chips": [
         "Python",
@@ -196,36 +196,36 @@
         "es": "Machine learning de extremo a extremo sobre demanda simulada de WiFi público"
       },
       "summary": {
-        "en": "An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.",
-        "es": "Un sistema de machine learning de extremo a extremo para la demanda horaria de WiFi público. Genera y valida datos sintéticos, entrena y compara modelos candidatos con una partición cronológica y sirve el pipeline seleccionado con FastAPI y un dashboard en Streamlit, con un asistente determinista en español e inglés. Hoy incluye orquestación de experimentos, compuertas de evaluación, políticas reutilizables y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos."
+        "en": "COMPLETED - WiFi Tunja Smart Predictor V10.0.0 is a stable, first-release portfolio implementation for synthetic WiFi-demand modeling. It generates and validates synthetic data, performs chronological model selection for five classifiers and two regressors, serves class and interval predictions through FastAPI and Streamlit, and provides a deterministic bilingual assistant. It includes experiment orchestration, pairwise comparisons, acceptance gates, reusable policies, immutable policy runs, privacy-safe audit evidence, drift diagnostics and offline verification. All modeled demand and network data are synthetic; the stable label describes the documented portfolio scope, not real-world prediction validity or production certification.",
+        "es": "COMPLETADO - WiFi Tunja Smart Predictor V10.0.0 es una implementación estable de primera versión de portafolio para modelar demanda sintética de WiFi. Genera y valida datos sintéticos, realiza selección cronológica de modelos para cinco clasificadores y dos regresores, sirve predicciones de clase e intervalos mediante FastAPI y Streamlit y ofrece un asistente determinista bilingüe. Incluye orquestación de experimentos, comparaciones por pares, compuertas de aceptación, políticas reutilizables, ejecuciones inmutables de políticas, evidencia de auditoría segura para la privacidad, diagnósticos de deriva y verificación sin conexión. Todos los datos modelados de demanda y red son sintéticos; la etiqueta estable describe el alcance documentado del portafolio, no la validez de pronósticos reales ni una certificación de producción."
       },
       "stats": [
         {
-          "value": "~60k",
+          "value": "V10.0.0",
           "label": {
-            "en": "synthetic rows",
-            "es": "filas sintéticas"
-          }
-        },
-        {
-          "value": "30",
-          "label": {
-            "en": "access points",
-            "es": "puntos de acceso"
-          }
-        },
-        {
-          "value": "12",
-          "label": {
-            "en": "zones",
-            "es": "zonas"
+            "en": "stable portfolio release",
+            "es": "versión estable de portafolio"
           }
         },
         {
           "value": "5+2",
           "label": {
-            "en": "classifiers and regressors",
-            "es": "clasificadores y regresores"
+            "en": "candidate models",
+            "es": "modelos candidatos"
+          }
+        },
+        {
+          "value": "Docker",
+          "label": {
+            "en": "Compose reproducibility",
+            "es": "reproducibilidad con Compose"
+          }
+        },
+        {
+          "value": "Offline",
+          "label": {
+            "en": "audit evidence verification",
+            "es": "verificación offline de auditoría"
           }
         }
       ],
@@ -312,24 +312,24 @@
     },
     {
       "id": "sentinel-soc",
-      "name": "sentinel-soc",
+      "name": "Sentinel SOC",
       "section": "development",
       "status": "building",
-      "version": "",
+      "version": "V0.0.1",
       "scene": "radar",
       "chips": [
         "Java 21",
         "Spring Boot"
       ],
-      "repo": null,
+      "repo": "https://github.com/OAlexProgramerO/sentinel-soc",
       "case_study": false,
       "tagline": {
-        "en": "Security operations platform on Java 21 and Spring Boot",
-        "es": "Plataforma de operaciones de seguridad en Java 21 y Spring Boot"
+        "en": "Active development - defensive security operations platform",
+        "es": "En desarrollo activo - plataforma defensiva de operaciones de seguridad"
       },
       "summary": {
-        "en": "Security operations backend built with Java 21 and Spring Boot.",
-        "es": "Backend de operaciones de seguridad construido con Java 21 y Spring Boot."
+        "en": "CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1 is a defensive Security Operations Center backend currently in Phase 0 planning and architecture. Its objective is to implement authorized event ingestion, normalization, explainable rule-based detection, alert triage, incident investigation and auditable evidence in Java 21 and Spring Boot. No application feature is implemented yet; the repository currently contains the charter, requirements, proposed architecture, ADRs, threat model and verification baseline.",
+        "es": "PROYECTO ACTIVO ACTUAL - Sentinel SOC V0.0.1 es un backend defensivo de Centro de Operaciones de Seguridad que actualmente se encuentra en la fase 0 de planificación y arquitectura. Su objetivo es implementar ingesta autorizada de eventos, normalización, detección explicable basada en reglas, clasificación de alertas, investigación de incidentes y evidencia auditable en Java 21 y Spring Boot. Aún no hay funcionalidades de aplicación implementadas; el repositorio contiene el charter, requisitos, arquitectura propuesta, ADR, modelo de amenazas y línea base de verificación."
       },
       "proves": [
         "Java",
@@ -338,28 +338,30 @@
       ],
       "scope": {
         "en": [
-          "Event ingestion API with validation",
-          "Detection rules that raise alerts with severity",
-          "Alert triage workflow with an audit trail",
-          "Layered architecture, automated tests and CI"
+          "Authorized event ingestion and validation",
+          "Normalization for explainable, versioned detection rules",
+          "Alert severity, triage and optional incident workflows",
+          "Audit evidence with testable security controls",
+          "A locally runnable modular monolith; PostgreSQL remains a candidate"
         ],
         "es": [
-          "API de ingesta de eventos con validación",
-          "Reglas de detección que generan alertas con severidad",
-          "Flujo de triaje de alertas con auditoría",
-          "Arquitectura por capas, pruebas automáticas y CI"
+          "Ingesta y validación de eventos autorizados",
+          "Normalización para detección explicable con reglas versionadas",
+          "Severidad de alertas, triaje y flujos opcionales de incidentes",
+          "Evidencia de auditoría con controles de seguridad verificables",
+          "Monolito modular ejecutable localmente; PostgreSQL sigue siendo candidato"
         ]
       },
       "done": {
         "en": [
-          "Public repository with a bilingual README",
-          "Tests and CI passing on every push",
-          "Docker Compose to run it in one command"
+          "V0.0.1 bilingual Phase 0 baseline documented",
+          "Charter, scope, requirements and verification record published",
+          "Proposed architecture, threat model and open decisions recorded"
         ],
         "es": [
-          "Repositorio público con README bilingüe",
-          "Pruebas y CI en verde en cada push",
-          "Docker Compose para ejecutarlo en un comando"
+          "Línea base bilingüe de la fase 0 V0.0.1 documentada",
+          "Charter, alcance, requisitos y registro de verificación publicados",
+          "Arquitectura propuesta, modelo de amenazas y decisiones abiertas registrados"
         ]
       },
       "phase": "now",
@@ -2081,6 +2083,104 @@
         "Networking",
         "IPv6"
       ]
+    }
+  ],
+  "toolwall": [
+    {
+      "slug": "python",
+      "name": "Python",
+      "role": {
+        "en": "generates every graphic and page",
+        "es": "genera cada gráfico y página"
+      }
+    },
+    {
+      "slug": "nodedotjs",
+      "name": "Node.js",
+      "role": {
+        "en": "icons, fonts, checks, activity",
+        "es": "iconos, fuentes, verificaciones, actividad"
+      }
+    },
+    {
+      "slug": "gnubash",
+      "name": "Bash",
+      "role": {
+        "en": "git hooks and publish script",
+        "es": "git hooks y script de publicación"
+      }
+    },
+    {
+      "slug": "githubactions",
+      "name": "GitHub Actions",
+      "role": {
+        "en": "daily data, quality, security",
+        "es": "datos diarios, calidad, seguridad"
+      }
+    },
+    {
+      "slug": "mermaid",
+      "name": "Mermaid",
+      "role": {
+        "en": "native diagrams in Markdown",
+        "es": "diagramas nativos en Markdown"
+      }
+    },
+    {
+      "slug": "markdown",
+      "name": "Markdown",
+      "role": {
+        "en": "alerts, math, details, tables",
+        "es": "alertas, matemáticas, desplegables, tablas"
+      }
+    },
+    {
+      "slug": "json",
+      "name": "JSON",
+      "role": {
+        "en": "single source of truth",
+        "es": "única fuente de verdad"
+      }
+    },
+    {
+      "slug": "yaml",
+      "name": "YAML",
+      "role": {
+        "en": "workflows and issue forms",
+        "es": "workflows y formularios de issues"
+      }
+    },
+    {
+      "slug": "git",
+      "name": "Git",
+      "role": {
+        "en": "history and local hooks",
+        "es": "historial y hooks locales"
+      }
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "role": {
+        "en": "profile, Actions, Issues",
+        "es": "perfil, Actions, Issues"
+      }
+    },
+    {
+      "slug": "dependabot",
+      "name": "Dependabot",
+      "role": {
+        "en": "keeps actions and packages fresh",
+        "es": "mantiene actions y paquetes al día"
+      }
+    },
+    {
+      "slug": "npm",
+      "name": "npm",
+      "role": {
+        "en": "dev tooling and lockfile",
+        "es": "herramientas de desarrollo y lockfile"
+      }
     }
   ]
 }

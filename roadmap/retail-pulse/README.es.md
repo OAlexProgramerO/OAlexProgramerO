@@ -6,7 +6,7 @@
 
 | | |
 | --- | --- |
-| Estado | En desarrollo |
+| Estado | En desarrollo - proyecto activo |
 | Fase | Ahora |
 | Esfuerzo | M |
 | Stack | PHP 8 · Laravel |

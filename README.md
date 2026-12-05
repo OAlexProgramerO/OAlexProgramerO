@@ -7,14 +7,27 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/quality.yml?branch=main&amp;label=quality&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="quality"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/profile-data.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/profile-data.yml?branch=main&amp;label=profile-data&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="profile-data"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/security/code-scanning"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/codeql.yml?branch=main&amp;label=codeql&amp;logo=github&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="codeql"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/commits/main"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/OAlexProgramerO?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="last commit"></a>
+</p>
+
+<p align="center">
+  <a href="#featured"><img src="https://img.shields.io/badge/-Featured-a855f7?labelColor=1c0b3d&amp;style=flat-square" alt="Featured"></a> <a href="#playbook"><img src="https://img.shields.io/badge/-How_I_build-22d3ee?labelColor=1c0b3d&amp;style=flat-square" alt="How I build"></a> <a href="#evidence"><img src="https://img.shields.io/badge/-Evidence_map-e879f9?labelColor=1c0b3d&amp;style=flat-square" alt="Evidence map"></a> <a href="#live"><img src="https://img.shields.io/badge/-Live_stats-34d399?labelColor=1c0b3d&amp;style=flat-square" alt="Live stats"></a> <a href="#roadmap"><img src="https://img.shields.io/badge/-Roadmap-fbbf24?labelColor=1c0b3d&amp;style=flat-square" alt="Roadmap"></a> <a href="#universe"><img src="https://img.shields.io/badge/-Tech_universe-a855f7?labelColor=1c0b3d&amp;style=flat-square" alt="Tech universe"></a> <a href="#tools"><img src="https://img.shields.io/badge/-Under_the_hood-22d3ee?labelColor=1c0b3d&amp;style=flat-square" alt="Under the hood"></a>
+</p>
+
+<p align="center">
   <sub>I build complete systems: database, API, interface, tests and deployment. This portfolio grows one macro project per technology in my stack.</sub>
 </p>
+
+> [!TIP]
+> Every graphic is generated from one JSON file. Open the collapsible blocks to see each system from the inside.
 
 <p align="center"><img src="assets/en/terminal.svg" alt="terminal" width="100%"></p>
 
 <p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
 
-<p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
+<a id="featured"></a>
+
+<p align="center"><img src="assets/en/header-featured.svg" alt="Featured / Completed projects" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
   <img src="assets/en/cards/pqrs-flow.svg" alt="PQRS Flow - Submit, track and manage citizen requests end to end" width="100%">
@@ -22,7 +35,9 @@
 
 <img src="assets/en/stats/pqrs-flow.svg" alt="PQRS Flow key facts" width="100%">
 
-A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.
+<p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/pqrs-flow?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
+
+COMPLETED - PQRS Flow v1.0.0 is a stable local implementation of a complete public request-management platform. Citizens submit and track requests, receive unique case numbers and view published official responses. Authorized staff manage statuses, replies, assignments, business-day deadlines, secure attachments, reports and CSV exports from a protected role-based panel. TOTP MFA, hashed recovery codes, opaque sessions, CSRF protection, transactional email, append-only audit records and Docker-backed SQLite operations support the end-to-end workflow.
 
 <details>
 <summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
@@ -46,7 +61,9 @@ A complete PQRS platform. Citizens file a request, receive a unique case number 
 
 <img src="assets/en/stats/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor key facts" width="100%">
 
-An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.
+<p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/wifi-tunja-smart-predictor?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
+
+COMPLETED - WiFi Tunja Smart Predictor V10.0.0 is a stable, first-release portfolio implementation for synthetic WiFi-demand modeling. It generates and validates synthetic data, performs chronological model selection for five classifiers and two regressors, serves class and interval predictions through FastAPI and Streamlit, and provides a deterministic bilingual assistant. It includes experiment orchestration, pairwise comparisons, acceptance gates, reusable policies, immutable policy runs, privacy-safe audit evidence, drift diagnostics and offline verification. All modeled demand and network data are synthetic; the stable label describes the documented portfolio scope, not real-world prediction validity or production certification.
 
 <details>
 <summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
@@ -66,6 +83,8 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/divider.svg" alt="$ git log --graph --oneline" width="100%"></p>
 
+<a id="playbook"></a>
+
 <p align="center"><img src="assets/en/header-playbook.svg" alt="How I build" width="100%"></p>
 
 <table>
@@ -83,6 +102,8 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
   </tr>
 </table>
 
+<a id="evidence"></a>
+
 <p align="center"><img src="assets/en/header-evidence.svg" alt="Evidence map" width="100%"></p>
 
 <p align="center"><img src="assets/en/evidence.svg" alt="Evidence map" width="100%"></p>
@@ -94,24 +115,34 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
   </tr>
 </table>
 
+<a id="live"></a>
+
 <p align="center"><img src="assets/en/header-live.svg" alt="Live stats" width="100%"></p>
 
 <p align="center"><img src="assets/en/../generated/en/stats.svg" alt="Live stats" width="100%"></p>
 
+<p align="center"><img src="assets/en/../generated/contrib-3d.svg" alt="3D contribution calendar" width="100%"></p>
+
 <p align="center"><img src="assets/en/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
-<p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
+<p align="center"><img src="assets/en/header-dev.svg" alt="Currently developing" width="100%"></p>
+
+<p align="center"><b>CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1</b><br><sub>CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1 is a defensive Security Operations Center backend currently in Phase 0 planning and architecture. Its objective is to implement authorized event ingestion, normalization, explainable rule-based detection, alert triage, incident investigation and auditable evidence in Java 21 and Spring Boot. No application feature is implemented yet; the repository currently contains the charter, requirements, proposed architecture, ADRs, threat model and verification baseline.</sub></p>
+
+<p align="center"><b><a href="https://github.com/OAlexProgramerO/sentinel-soc">Repository</a></b></p>
 
 <table>
   <tr>
     <td width="50%">
-      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Security operations platform on Java 21 and Spring Boot" width="100%"></a>
+      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="Sentinel SOC - Active development - defensive security operations platform" width="100%"></a>
     </td>
     <td width="50%">
       <a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="100%"></a>
     </td>
   </tr>
 </table>
+
+<a id="roadmap"></a>
 
 <p align="center"><img src="assets/en/header-roadmap.svg" alt="Roadmap" width="100%"></p>
 
@@ -152,7 +183,102 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
   </tr>
 </table>
 
+<details>
+<summary><b>Roadmap analytics</b> · native Mermaid charts that follow your GitHub theme</summary>
+<br>
+
+```mermaid
+pie showData title Stack coverage
+    "Proven" : 13
+    "In development" : 6
+    "Planned" : 13
+```
+
+```mermaid
+xychart-beta
+    title "Proven technologies against the category total"
+    x-axis [Languages, Frameworks, Data, Security, Tooling]
+    y-axis "Technologies" 0 --> 8
+    bar [3, 4, 2, 1, 3]
+    line [6, 7, 7, 5, 7]
+```
+
+```mermaid
+quadrantChart
+    title Effort against new stack evidence
+    x-axis Less effort --> More effort
+    y-axis Less new evidence --> More new evidence
+    quadrant-1 Big bets
+    quadrant-2 Quick wins
+    quadrant-3 Nice to have
+    quadrant-4 Heavy lifts
+    sentinel-soc: [0.77, 0.69]
+    retail-pulse: [0.50, 0.69]
+    sentinel-console: [0.55, 0.48]
+    telemetry-vault: [0.46, 0.52]
+    data-warehouse-lab: [0.82, 0.90]
+    offsec-lab: [0.86, 0.52]
+    ipv6-network-lab: [0.46, 0.56]
+    cloud-deploy-kit: [0.82, 0.56]
+    linux-hardening-kit: [0.55, 0.56]
+    trace-contracts: [0.46, 0.29]
+```
+
+```mermaid
+mindmap
+  root((Stack))
+    Languages
+      Python
+      JavaScript
+      SQL
+      Java
+      PHP
+      NoSQL
+    Frameworks
+      Node.js
+      Express
+      FastAPI
+      Streamlit
+      Spring Boot
+      Laravel
+      Angular
+    Data
+      SQLite
+      scikit-learn
+      Data analytics
+      PostgreSQL
+      MySQL
+      SQL Server
+      MongoDB
+    Security and networks
+      Application security
+      Defensive security
+      Ethical hacking
+      IPv6
+      Networking
+    Tooling
+      Git
+      GitHub Actions
+      Docker
+      Linux
+      AWS
+      Figma
+      Smart contracts
+```
+
+```mermaid
+timeline
+    title Roadmap by phase
+    Now : pqrs-flow : wifi-tunja-smart-predictor : sentinel-soc : retail-pulse
+    Next : sentinel-console : data-warehouse-lab : cloud-deploy-kit
+    Later : telemetry-vault : offsec-lab : ipv6-network-lab : linux-hardening-kit : trace-contracts
+```
+
+</details>
+
 [Roadmap](roadmap/README.md)
+
+<a id="universe"></a>
 
 <p align="center"><img src="assets/en/header-universe.svg" alt="Tech universe" width="100%"></p>
 
@@ -162,6 +288,12 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/stack-map.svg" alt="Stack map" width="100%"></p>
 
+<a id="tools"></a>
+
+<p align="center"><img src="assets/en/header-tools.svg" alt="Under the hood" width="100%"></p>
+
+<p align="center"><img src="assets/en/toolwall.svg" alt="BUILT WITH" width="100%"></p>
+
 <p align="center"><img src="assets/en/footer.svg" alt="Built end to end  ·  one macro project per technology" width="100%"></p>
 
-<sub>Under the hood: [ARCHITECTURE](docs/ARCHITECTURE.md) · [WORKFLOW](docs/WORKFLOW.md) · [PUBLISH](docs/PUBLISH.md) · [TOOLS](docs/TOOLS.md)</sub>
+<sub>Under the hood: [ARCHITECTURE](docs/ARCHITECTURE.md) · [WORKFLOW](docs/WORKFLOW.md) · [PUBLISH](docs/PUBLISH.md) · [TOOLS](docs/TOOLS.md) · [CREDITS](docs/CREDITS.md)</sub>

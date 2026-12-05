@@ -1,6 +1,8 @@
 import math
 import random
 from xml.sax.saxutils import escape
+import fontkit
+import iconkit
 from svgkit import C, svg, t, wrap_text, chips, chip_w, pill, dot_bg, corners, glow, seq_keyframes, STATUS_COLOR
 
 TOKENS = ["{", "}", "</>", "01", "10", "=>", ";", "if", "0", "1", "&&", "[]", "fn", "git", "::", "++"]
@@ -102,10 +104,10 @@ def banner(lang, d):
     b += t(64, 92, "~/portfolio $ whoami", 18, C["muted"], mono=True)
     b += '<rect class="bl" x="288" y="77" width="11" height="19" fill="%s"/>' % C["sky"]
     title = d["handle"]
-    b += t(64, 176, title, 68, C["teal"], 800, extra='filter="url(#blur8)" opacity=".8"')
-    b += t(64, 176, title, 68, C["text"], 800)
-    b += t(64, 176, title, 68, C["sky"], 800, extra='class="g1" opacity="0"')
-    b += t(64, 176, title, 68, C["violet"], 800, extra='class="g2" opacity="0"')
+    b += t(64, 176, title, 62, C["teal"], 800, extra='filter="url(#blur8)" opacity=".8"', disp=True)
+    b += t(64, 176, title, 62, C["text"], 800, disp=True)
+    b += t(64, 176, title, 62, C["sky"], 800, extra='class="g1" opacity="0"', disp=True)
+    b += t(64, 176, title, 62, C["violet"], 800, extra='class="g2" opacity="0"', disp=True)
     b += t(64, 226, d["headline"], 30, "url(#ac)", 700)
     b += t(64, 266, d["tagline"], 20, C["muted"])
     lead = d["building"][lang]
@@ -125,12 +127,12 @@ def banner(lang, d):
 
 
 def header(title, sub, color):
-    xe = 100 + int(len(title) * 21)
+    xe = 88 + int(fontkit.width(title, 34)) + 30
     css = "@keyframes chev{0%,100%{opacity:.25}50%{opacity:1}}.cv{animation:chev 1.6s ease-in-out infinite}"
     b = ""
     for i in range(3):
         b += '<path class="cv" d="M%d 30 l9 11 l-9 11" fill="none" stroke="%s" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:%.1fs"/>' % (28 + i * 14, color, i * 0.25)
-    b += t(88, 52, title, 38, C["text"], 800)
+    b += t(88, 52, title, 34, C["text"], 800, disp=True)
     b += t(88, 80, "// " + sub, 17, C["muted"], mono=True)
     b += '<path class="fl" d="M%d 40 H1150" stroke="%s" stroke-width="2.2" stroke-opacity=".7" fill="none"/>' % (xe, color)
     b += '<path d="M%d 40 h-12 l-8 -8 M1150 40 l8 8 h24" stroke="%s" stroke-width="2" fill="none" stroke-opacity=".5"/>' % (xe, color)
@@ -242,7 +244,8 @@ def playbook_card(topic, idx, lang):
     b = dot_bg(w, h, color=color)
     b += '<circle cx="480" cy="120" r="150" fill="url(#cglow)"/>'
     b += t(32, 44, "%02d // %s" % (idx + 1, topic["tag"][lang]), 14, color, 700, mono=True, extra='letter-spacing="2"')
-    b += t(32, 98, topic["title"][lang], 32, C["text"], 800)
+    ts = fontkit.fit(topic["title"][lang], 28, 310)
+    b += t(32, 98, topic["title"][lang], ts, C["text"], 800, disp=True)
     wr, nl = wrap_text(32, 134, topic["text"][lang], 34, 17, C["muted"], line=24)
     b += wr
     cy = max(246, 134 + (nl - 1) * 24 + 30)
@@ -277,12 +280,12 @@ def git_graph(lang, label):
 def orbit(d, lang, L):
     status = {it["name"]: it["status"] for cat in d["stack"] for it in cat["items"]}
     rings = d["orbit"]
-    w, h = 1200, 660
-    cx, cy = 600, 340
-    radii = (128, 208, 288)
+    w, h = 1200, 790
+    cx, cy = 600, 395
+    radii = (150, 245, 340)
     speeds = (70, 95, 120)
     css = "@keyframes spin{to{transform:rotate(360deg)}}"
-    b = '<circle cx="%d" cy="%d" r="300" fill="url(#orbglow)"/>' % (cx, cy)
+    b = '<circle cx="%d" cy="%d" r="360" fill="url(#orbglow)"/>' % (cx, cy)
     for r in radii:
         b += '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="%s" stroke-width="1.4" stroke-dasharray="2 8" stroke-opacity=".8"/>' % (cx, cy, r, C["step"])
     b += '<polygon points="%s" fill="%s" stroke="%s" stroke-width="3" class="p" style="animation-duration:4s"/>' % (hex_pts(cx, cy, 58), C["panel2"], C["teal"])
@@ -291,7 +294,7 @@ def orbit(d, lang, L):
 
     def width_of(name):
         lab = L_term(name, lang, d)
-        return int(len(lab) * 8.8 + 34) + (14 if status.get(name) == "building" else 0)
+        return int(len(lab) * 8.8 + 34) + (14 if status.get(name) == "building" else 0) + (22 if iconkit.has(name) else 0)
 
     def place(offs):
         out = []
@@ -329,9 +332,13 @@ def orbit(d, lang, L):
             fill = C["card0"] if st != "planned" else "none"
             dash = ' stroke-dasharray="5 4"' if st == "planned" else ""
             b += '<g transform="translate(%.1f,%.1f)"><g class="c%d"><rect x="%d" y="-17" width="%d" height="34" rx="17" fill="%s" stroke="%s" stroke-width="2"%s/>' % (x, y, ri, -wd // 2, wd, fill, col, dash)
+            ic = iconkit.has(name)
+            if ic:
+                b += iconkit.icon(name, -wd / 2.0 + 12, -9, 18)
             if st == "building":
-                b += '<circle class="p" cx="%d" cy="0" r="4.5" fill="%s"/>' % (-wd // 2 + 15, col)
-            b += t(8 if st == "building" else 0, 5, label, 15, C["text"] if st != "planned" else C["muted"], 600, "middle") + "</g></g>"
+                b += '<circle class="p" cx="%.1f" cy="-12" r="4.5" fill="%s"/>' % (wd / 2.0 - 8, col)
+            shift = (11 if ic else 0)
+            b += t(shift, 5, label, 15, C["text"] if st != "planned" else C["muted"], 600, "middle") + "</g></g>"
         b += "</g>"
     for i, st_ in enumerate(("proven", "building", "planned")):
         b += '<circle cx="47" cy="%d" r="7" fill="%s"/>' % (36 + i * 30, colmap[st_])
@@ -442,3 +449,66 @@ def footer(d, lang):
     b += t(600, 62, '$ git commit -m "ship it" && git push', 24, C["sky"], 700, "middle", True, extra='style="animation:fc 8s infinite;opacity:1"')
     b += t(600, 100, d["footer"][lang], 18, C["muted"], 600, "middle")
     return svg(w, h, b, d["footer"][lang], defs=glow("sunglow", C["violet"], 0.4) + SUN_DEFS + HORIZON_DEFS, css=css)
+
+
+def contrib3d_placeholder():
+    rng = random.Random(21)
+    b = ""
+    cols, rows = 20, 7
+    shade = ("#4c1d95", "#7c3aed", "#a855f7", "#e879f9")
+    for c in range(cols):
+        for r in range(rows):
+            cx = 600 + (c - r - (cols - rows) / 2.0) * 22
+            cy = 96 + (c + r) * 11
+            hh = rng.choice((4, 6, 10, 16, 24, 34, 44)) if rng.random() < 0.7 else 4
+            col = shade[min(3, hh // 12)]
+            top = "%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" % (cx, cy - hh - 11, cx + 22, cy - hh, cx, cy - hh + 11, cx - 22, cy - hh)
+            left = "%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" % (cx - 22, cy - hh, cx, cy - hh + 11, cx, cy + 11, cx - 22, cy)
+            right = "%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" % (cx + 22, cy - hh, cx, cy - hh + 11, cx, cy + 11, cx + 22, cy)
+            b += '<g class="gr" style="animation-delay:%.2fs;animation-duration:%.1fs"><polygon points="%s" fill="%s"/><polygon points="%s" fill="%s" fill-opacity=".55"/><polygon points="%s" fill="%s" fill-opacity=".8"/></g>' % (
+                (c * 0.05) % 2, 3 + (r % 3), top, col, left, col, right, col
+            )
+    return svg(1200, 420, b, "3D contribution calendar")
+
+
+def social(kind, d):
+    from scenes import SCENES
+    rng = random.Random(5)
+    w, h, hy = 1280, 640, 470
+    proj = {p["id"]: p for p in d["projects"]}
+    if kind == "profile":
+        title, line1, line2 = d["handle"], d["headline"], d["tagline"]
+        tags = ["Python", "JavaScript", "Java", "PHP", "Docker", "GitHub Actions"]
+        scene = None
+    else:
+        p = proj[kind]
+        title, line1, line2 = p["name"], p["tagline"]["en"], (p["version"] + "  ·  " if p.get("version") else "") + {"complete": "Complete", "building": "In development", "planned": "Planned"}[p["status"]]
+        tags = p["chips"]
+        scene = p["scene"]
+    gfl, gcss = grid_floor(w, hy, h, 900, "s", 8, 0.5, 110)
+    b = '<rect width="%d" height="%d" fill="url(#bg)"/>' % (w, h)
+    b += stars(rng, 60, w, hy - 40)
+    b += '<circle cx="900" cy="%d" r="300" fill="url(#sunglow)"/>' % hy
+    b += sun(900, hy, 130) + gfl
+    b += '<rect width="%d" height="%d" fill="url(#scan)"/>' % (w, h)
+    if scene:
+        body, scss, sdefs = SCENES[scene]()
+        b += '<g transform="translate(700,90) scale(1.45)">%s</g>' % body
+        gcss += scss
+    b += '<rect x="70" y="96" width="72" height="7" rx="3.5" fill="url(#ac)"/>'
+    size = fontkit.fit(title, 72, 600, 40)
+    b += '<text x="70" y="200" font-size="%d" font-weight="800" fill="%s" font-family="Orbitron, \'Segoe UI\', Arial, sans-serif">%s</text>' % (size, C["text"], escape(title))
+    ls = fontkit.fit(line1, 30, 600, 18) if False else 30
+    from textwrap import wrap
+    y = 262
+    for ln in wrap(line1, 34):
+        b += t(70, y, ln, ls, "url(#ac)", 700)
+        y += 40
+    b += t(70, y + 6, line2, 22, C["muted"])
+    cx = 70
+    cy = y + 50
+    ch, _ = chips(tags, cx, cy, 640, 16)
+    b += ch
+    b += corners(w, h, C["teal"], 20, 44)
+    defs = glow("sunglow", C["violet"], 0.4) + SUN_DEFS + HORIZON_DEFS
+    return svg(w, h, b, title, defs=defs, css=gcss)

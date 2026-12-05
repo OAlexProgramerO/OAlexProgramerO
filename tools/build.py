@@ -42,6 +42,8 @@ def main():
         write(a + "stack-map.svg", graphics.stack_map(data, lang, L)[0])
         write(a + "header-evidence.svg", hud.header(L["evidence"], L["evidence_sub"], graphics.C["sky"]))
         write(a + "evidence.svg", overview.evidence_matrix(data, lang, L))
+        write(a + "toolwall.svg", overview.tools_wall(data, lang, L))
+        write(a + "header-tools.svg", hud.header(L["tw_header"], L["tw_sub"], graphics.C["teal"]))
         write(a + "coverage.svg", overview.coverage(data, lang, L))
         write(a + "radar.svg", overview.radar(data, lang, L))
         write(a + "board.svg", overview.roadmap_board(data, lang, L))
@@ -71,7 +73,12 @@ def main():
         write(a + "diagrams/wifi-evolution.svg", diagrams.wifi_evolution(lang))
         write_once("assets/generated/%s/stats.svg" % lang, hud.stats_svg(lang, None))
     write_once("assets/generated/snake.svg", hud.snake_placeholder())
+    write_once("assets/generated/contrib-3d.svg", hud.contrib3d_placeholder())
+    write_once("assets/generated/activity.json", '{\n  "updated": "",\n  "items": []\n}\n')
+    write("tools/create_roadmap_issues.sh", docs.issues_script(data))
     write("assets/ticker.svg", overview.ticker(data))
+    for kind in ("profile", "pqrs-flow", "wifi-tunja-smart-predictor"):
+        write("assets/social/%s.svg" % kind, hud.social(kind, data))
     print("build complete")
 
 

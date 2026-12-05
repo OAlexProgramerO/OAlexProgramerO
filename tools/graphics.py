@@ -1,4 +1,6 @@
 from xml.sax.saxutils import escape
+import fontkit
+import iconkit
 from svgkit import C, STATUS_COLOR, svg, t, wrap_text, chips, chip_w, pill, dot_bg, glow
 from scenes import SCENES
 
@@ -82,7 +84,8 @@ def card_big(p, lang, L):
     label = (p["version"] + " · " if p.get("version") else "") + L[p["status"]]
     pl, _ = pill(56, 34, label, color)
     b += pl
-    b += t(56, 124, p["name"], 46, C["text"], 700)
+    ts = fontkit.fit(p["name"], 44, 700)
+    b += t(56, 124, p["name"], ts, C["text"], 800, disp=True)
     wr, nl = wrap_text(56, 164, p["tagline"][lang], 60, 22, C["muted"])
     b += wr
     cy = 164 + (nl - 1) * 31 + 36
@@ -102,7 +105,8 @@ def card_small(p, lang, L):
     label = (p["version"] + " · " if p.get("version") else "") + L[p["status"]]
     pl, _ = pill(32, 28, label, color, 13)
     b += pl
-    b += t(32, 112, p["name"], 31, C["text"], 700)
+    ts = fontkit.fit(p["name"], 28, 316)
+    b += t(32, 112, p["name"], ts, C["text"], 800, disp=True)
     wr, nl = wrap_text(32, 148, p["tagline"][lang], 30, 18, C["muted"], line=25)
     b += wr
     cy = max(226, 148 + (nl - 1) * 25 + 30)
@@ -160,7 +164,8 @@ def stack_map(d, lang, L):
         parts = []
         for it in cat["items"]:
             label = tr(it["name"], lang)
-            w = int(len(label) * 8.9 + 56)
+            ic = iconkit.has(it["name"])
+            w = int(len(label) * 8.9 + 56) + (22 if ic else 0)
             if cx + w > 1164 and cx > 290:
                 cx = 290
                 cy += 48
@@ -174,7 +179,9 @@ def stack_map(d, lang, L):
             else:
                 parts.append('<rect x="%d" y="%d" width="%d" height="38" rx="19" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity=".75"/>' % (cx, cy, w, col))
                 parts.append('<circle cx="%d" cy="%d" r="5" fill="none" stroke="%s" stroke-width="1.6"/>' % (cx + 22, cy + 19, col))
-            parts.append(t(cx + 38, cy + 25, label, 16, C["text"] if it["status"] != "planned" else C["muted"], 600))
+            if ic:
+                parts.append(iconkit.icon(it["name"], cx + 36, cy + 10, 18))
+            parts.append(t(cx + 38 + (22 if ic else 0), cy + 25, label, 16, C["text"] if it["status"] != "planned" else C["muted"], 600))
             cx += w + 12
         block_h = cy - y + 38
         b += '<rect x="26" y="%d" width="6" height="%d" rx="3" fill="%s" fill-opacity=".8"/>' % (y, block_h, C["teal"])

@@ -1,0 +1,45 @@
+name: Roadmap item
+description: Propose a project for the portfolio roadmap
+title: "[roadmap] "
+labels: ["roadmap", "status:planned"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+      placeholder: kebab-case-name
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - Now
+        - Next
+        - Later
+    validations:
+      required: true
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort
+      options:
+        - S
+        - M
+        - L
+    validations:
+      required: true
+  - type: textarea
+    id: stack
+    attributes:
+      label: Stack and skills it proves
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and milestones
+      description: Use a task list for milestones.
+    validations:
+      required: true

@@ -6,7 +6,7 @@ Repository: [OAlexProgramerO/pqrs-flow](https://github.com/OAlexProgramerO/pqrs-
 
 | | |
 | --- | --- |
-| Status | **COMPLETED** - v1.0.0, final stable local implementation |
+| Status | v1.0.0, final local implementation |
 | Stack | JavaScript · Node.js 22 · Express · SQLite (better-sqlite3) · Docker |
 | Quality | node:test · ESLint · Prettier · Playwright · axe-core · GitHub Actions on Node 22 and 24 |
 

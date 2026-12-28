@@ -9,10 +9,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 LBL = {
     "en": {
-        "complete": "Completed", "building": "In development - active project", "planned": "Planned",
+        "complete": "Complete", "building": "In development", "planned": "Planned",
         "legend_proven": "Proven in a public repository", "legend_building": "In development", "legend_planned": "Planned",
-        "featured": "Featured / Completed projects", "featured_sub": "Completed systems, documented end to end",
-        "dev": "Currently developing", "dev_sub": "Sentinel SOC is the current active project",
+        "featured": "Featured projects", "featured_sub": "Complete systems, documented end to end",
+        "dev": "In development", "dev_sub": "Projects being built right now",
         "road": "Roadmap", "road_sub": "One macro project per technology in the stack",
         "stack": "Stack map", "stack_sub": "What is proven, in progress and planned",
         "case": "Case study", "repo": "Repository", "brief": "Project brief",
@@ -29,10 +29,10 @@ LBL = {
         "t_motion": "projects in motion", "t_planned": "planned", "divider": "$ git log --graph --oneline",
     },
     "es": {
-        "complete": "Completado", "building": "En desarrollo - proyecto activo", "planned": "Planeado",
+        "complete": "Completo", "building": "En desarrollo", "planned": "Planeado",
         "legend_proven": "Demostrado en un repositorio público", "legend_building": "En desarrollo", "legend_planned": "Planeado",
-        "featured": "Proyectos destacados / completados", "featured_sub": "Sistemas completados y documentados de punta a punta",
-        "dev": "En desarrollo actual", "dev_sub": "Sentinel SOC es el proyecto activo actual",
+        "featured": "Proyectos destacados", "featured_sub": "Sistemas completos, documentados de punta a punta",
+        "dev": "En desarrollo", "dev_sub": "Proyectos que se están construyendo ahora",
         "road": "Hoja de ruta", "road_sub": "Un macroproyecto por cada tecnología del stack",
         "stack": "Mapa del stack", "stack_sub": "Qué está demostrado, en curso y planeado",
         "case": "Caso de estudio", "repo": "Repositorio", "brief": "Ficha del proyecto",
@@ -174,15 +174,6 @@ def readme(d, lang):
         out.append("<details>\n<summary><b>%s</b></summary>\n<br>\n\n%s\n</details>\n" % (L["activity"], act))
     out.append(center("header-dev.svg", L["dev"]))
     dev = [p for p in d["projects"] if p["section"] == "development"]
-    sentinel = next((p for p in dev if p["id"] == "sentinel-soc"), None)
-    if sentinel:
-        if lang == "en":
-            active_title = "CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1"
-        else:
-            active_title = "PROYECTO ACTIVO ACTUAL - Sentinel SOC V0.0.1"
-        out.append('<p align="center"><b>%s</b><br><sub>%s</sub></p>\n' % (active_title, sentinel["summary"][lang]))
-        if sentinel.get("repo"):
-            out.append('<p align="center"><b><a href="%s">%s</a></b></p>\n' % (sentinel["repo"], L["repo"]))
     out.append(grid(dev, lang, a))
     out.append(anchor("roadmap") + "\n")
     out.append(center("header-roadmap.svg", L["road"]))
@@ -235,16 +226,13 @@ def brief(p, lang, d):
     first = "[English](README.md) · Español" if lang == "es" else "English · [Español](README.es.md)"
     deps = [a for a, b in d["dependencies"] if b == p["id"]]
     deps += [b for a, b in d["dependencies"] if a == p["id"] and False]
-    note = L["active_note"] if p["id"] == "sentinel-soc" and p["status"] == "building" else L["note"]
-    lines = ["# %s" % p["name"], "", first, "", "> %s" % note, "", "| | |", "| --- | --- |",
-             "| %s | %s |" % (L["status"], ("%s - " % p["version"] if p.get("version") else "") + L[p["status"]]),
+    lines = ["# %s" % p["name"], "", first, "", "> %s" % L["note"], "", "| | |", "| --- | --- |",
+             "| %s | %s |" % (L["status"], L[p["status"]]),
              "| %s | %s |" % (L["phase"], L["ph_names"][p.get("phase", "later")]),
              "| %s | %s |" % (L["effort"], p.get("effort", "")),
-             "| %s | %s |" % (L["stack_l"], " · ".join(tr(c, lang) for c in p["chips"]))]
-    if p.get("repo"):
-        lines.append("| %s | [%s](%s) |" % (L["repo"], p["repo"].rstrip("/").split("/")[-1], p["repo"]))
-    lines += ["| %s | %s |" % (L["proves"], " · ".join(tr(c, lang) for c in p["proves"])),
-              "| %s | %s |" % (L["depends"], ", ".join(deps) if deps else L["none"]), "", p["summary"][lang], ""]
+             "| %s | %s |" % (L["stack_l"], " · ".join(tr(c, lang) for c in p["chips"])),
+             "| %s | %s |" % (L["proves"], " · ".join(tr(c, lang) for c in p["proves"])),
+             "| %s | %s |" % (L["depends"], ", ".join(deps) if deps else L["none"]), "", p["summary"][lang], ""]
     if p.get("arch"):
         lines += ['<img src="../../assets/%s/arch/%s.svg" alt="%s" width="100%%">' % (lang, p["id"], L["sketch"]), ""]
     lines += ["## %s" % L["scope"], ""] + ["- %s" % x for x in p["scope"][lang]]
@@ -290,7 +278,6 @@ LBL["en"].update({
     "tw_title": "BUILT WITH", "tw_header": "Under the hood", "tw_sub": "the tools that generate, check and ship this profile",
     "nav_featured": "Featured", "activity": "Recent public activity", "analytics": "Roadmap analytics", "analytics_hint": "native Mermaid charts that follow your GitHub theme",
     "tip": "Every graphic is generated from one JSON file. Open the collapsible blocks to see each system from the inside.",
-    "active_note": "This is the current active project. V0.0.1 contains the Phase 0 planning and architecture baseline; application implementation has not started.",
 })
 LBL["es"].update({
     "evidence": "Mapa de evidencia", "evidence_sub": "qué habilidad está demostrada, dónde y qué sigue",
@@ -308,7 +295,6 @@ LBL["es"].update({
     "tw_title": "CONSTRUIDO CON", "tw_header": "Bajo el capó", "tw_sub": "las herramientas que generan, verifican y publican este perfil",
     "nav_featured": "Destacados", "activity": "Actividad pública reciente", "analytics": "Analítica del roadmap", "analytics_hint": "gráficos nativos de Mermaid que siguen tu tema de GitHub",
     "tip": "Cada gráfico se genera desde un único archivo JSON. Abre los bloques desplegables para ver cada sistema por dentro.",
-    "active_note": "Este es el proyecto activo actual. V0.0.1 contiene la línea base de planificación y arquitectura de la fase 0; la implementación de la aplicación aún no ha comenzado.",
 })
 
 

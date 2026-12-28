@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PY=python3
+command -v python3 >/dev/null 2>&1 || PY=python
+"$PY" tools/build.py >/dev/null
+node tools/check.mjs
+if [ -n "$(git status --porcelain)" ]; then
+  echo "The build changed tracked files. Commit them before pushing."
+  git status --short
+  exit 1
+fi

@@ -1,0 +1,22 @@
+{
+  "name": "oalexprogramero-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio hub: data, generators and checks",
+  "scripts": {
+    "icons": "node tools/icons.mjs",
+    "fonts": "node tools/fonts.mjs",
+    "build": "python tools/build.py",
+    "check": "node tools/check.mjs",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "activity": "node tools/activity.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource/orbitron": "^5.2.0",
+    "markdownlint-cli2": "^0.18.0",
+    "simple-icons": "^16.0.0"
+  }
+}

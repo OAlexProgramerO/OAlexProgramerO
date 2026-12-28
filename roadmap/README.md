@@ -8,7 +8,7 @@ Every project here exists to turn one more technology of the stack into somethin
 
 | Project | Phase | Stack | Proves | Effort |
 | --- | --- | --- | --- | --- |
-| [Sentinel SOC](sentinel-soc/README.md) | Now | Java 21 · Spring Boot | Java · Spring Boot · Defensive security | L |
+| [sentinel-soc](sentinel-soc/README.md) | Now | Java 21 · Spring Boot | Java · Spring Boot · Defensive security | L |
 | [retail-pulse](retail-pulse/README.md) | Now | PHP 8 · Laravel | PHP · Laravel · MySQL | M |
 | [sentinel-console](sentinel-console/README.md) | Next | Angular · TypeScript · Figma | Angular · Figma | M |
 | [telemetry-vault](telemetry-vault/README.md) | Later | MongoDB · Python · Docker | NoSQL · MongoDB | M |

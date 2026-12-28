@@ -27,7 +27,7 @@
 
 <a id="featured"></a>
 
-<p align="center"><img src="assets/en/header-featured.svg" alt="Featured / Completed projects" width="100%"></p>
+<p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
   <img src="assets/en/cards/pqrs-flow.svg" alt="PQRS Flow - Submit, track and manage citizen requests end to end" width="100%">
@@ -37,7 +37,7 @@
 
 <p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/pqrs-flow?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
 
-COMPLETED - PQRS Flow v1.0.0 is a stable local implementation of a complete public request-management platform. Citizens submit and track requests, receive unique case numbers and view published official responses. Authorized staff manage statuses, replies, assignments, business-day deadlines, secure attachments, reports and CSV exports from a protected role-based panel. TOTP MFA, hashed recovery codes, opaque sessions, CSRF protection, transactional email, append-only audit records and Docker-backed SQLite operations support the end-to-end workflow.
+A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.
 
 <details>
 <summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
@@ -63,7 +63,7 @@ COMPLETED - PQRS Flow v1.0.0 is a stable local implementation of a complete publ
 
 <p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/wifi-tunja-smart-predictor?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
 
-COMPLETED - WiFi Tunja Smart Predictor V10.0.0 is a stable, first-release portfolio implementation for synthetic WiFi-demand modeling. It generates and validates synthetic data, performs chronological model selection for five classifiers and two regressors, serves class and interval predictions through FastAPI and Streamlit, and provides a deterministic bilingual assistant. It includes experiment orchestration, pairwise comparisons, acceptance gates, reusable policies, immutable policy runs, privacy-safe audit evidence, drift diagnostics and offline verification. All modeled demand and network data are synthetic; the stable label describes the documented portfolio scope, not real-world prediction validity or production certification.
+An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.
 
 <details>
 <summary><b>Inside the system</b> · anatomy, architecture and flows</summary>
@@ -125,16 +125,12 @@ COMPLETED - WiFi Tunja Smart Predictor V10.0.0 is a stable, first-release portfo
 
 <p align="center"><img src="assets/en/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
-<p align="center"><img src="assets/en/header-dev.svg" alt="Currently developing" width="100%"></p>
-
-<p align="center"><b>CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1</b><br><sub>CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1 is a defensive Security Operations Center backend currently in Phase 0 planning and architecture. Its objective is to implement authorized event ingestion, normalization, explainable rule-based detection, alert triage, incident investigation and auditable evidence in Java 21 and Spring Boot. No application feature is implemented yet; the repository currently contains the charter, requirements, proposed architecture, ADRs, threat model and verification baseline.</sub></p>
-
-<p align="center"><b><a href="https://github.com/OAlexProgramerO/sentinel-soc">Repository</a></b></p>
+<p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
 
 <table>
   <tr>
     <td width="50%">
-      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="Sentinel SOC - Active development - defensive security operations platform" width="100%"></a>
+      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Security operations platform on Java 21 and Spring Boot" width="100%"></a>
     </td>
     <td width="50%">
       <a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="100%"></a>

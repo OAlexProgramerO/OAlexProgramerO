@@ -6,7 +6,7 @@ English · [Español](README.es.md)
 
 | | |
 | --- | --- |
-| Status | In development - active project |
+| Status | In development |
 | Phase | Now |
 | Effort | M |
 | Stack | PHP 8 · Laravel |

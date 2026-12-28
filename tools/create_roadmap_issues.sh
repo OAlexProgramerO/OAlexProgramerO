@@ -23,7 +23,7 @@ create_issue() {
 }
 
 BODY=$(cat <<'BODY_EOF'
-CURRENT ACTIVE PROJECT - Sentinel SOC V0.0.1 is a defensive Security Operations Center backend currently in Phase 0 planning and architecture. Its objective is to implement authorized event ingestion, normalization, explainable rule-based detection, alert triage, incident investigation and auditable evidence in Java 21 and Spring Boot. No application feature is implemented yet; the repository currently contains the charter, requirements, proposed architecture, ADRs, threat model and verification baseline.
+Security operations backend built with Java 21 and Spring Boot.
 
 Stack: Java 21, Spring Boot
 Depends on: none

@@ -6,7 +6,7 @@ Repositorio: [OAlexProgramerO/wifi-tunja-smart-predictor](https://github.com/OAl
 
 | | |
 | --- | --- |
-| Estado | **COMPLETADO** - V10.0.0, versión estable de portafolio |
+| Estado | V8.12.0, en desarrollo activo |
 | Stack | Python 3.11+ · scikit-learn · FastAPI · Streamlit · SQLite · Docker Compose |
 | Calidad | pytest · Ruff · Black · GitHub Actions |
 

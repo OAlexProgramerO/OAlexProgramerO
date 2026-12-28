@@ -27,7 +27,7 @@
 
 <a id="featured"></a>
 
-<p align="center"><img src="assets/es/header-featured.svg" alt="Proyectos destacados / completados" width="100%"></p>
+<p align="center"><img src="assets/es/header-featured.svg" alt="Proyectos destacados" width="100%"></p>
 
 <a href="https://github.com/OAlexProgramerO/pqrs-flow">
   <img src="assets/es/cards/pqrs-flow.svg" alt="PQRS Flow - Radica, rastrea y gestiona solicitudes ciudadanas de punta a punta" width="100%">
@@ -37,7 +37,7 @@
 
 <p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/pqrs-flow?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/pqrs-flow?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
 
-COMPLETADO - PQRS Flow v1.0.0 es una implementación local estable de una plataforma completa de gestión pública de solicitudes. La ciudadanía radica y consulta solicitudes, recibe números de caso únicos y visualiza respuestas oficiales publicadas. El personal autorizado gestiona estados, respuestas, asignaciones, plazos en días hábiles, adjuntos seguros, reportes y exportaciones CSV desde un panel protegido basado en roles. MFA TOTP, códigos de recuperación cifrados por hash, sesiones opacas, protección CSRF, correo transaccional, registros de auditoría de solo escritura y operaciones SQLite respaldadas por Docker sostienen el flujo completo.
+Una plataforma PQRS completa. La ciudadanía radica una solicitud, recibe un número de caso único y la sigue con su correo. El personal trabaja desde un panel protegido con roles, MFA TOTP, plazos en días hábiles, adjuntos seguros, reportes y auditoría de solo escritura. Frontend en JavaScript puro sin paso de compilación, API Express por capas, SQLite con migraciones versionadas, Docker y CI.
 
 <details>
 <summary><b>Por dentro del sistema</b> · anatomía, arquitectura y flujos</summary>
@@ -63,7 +63,7 @@ COMPLETADO - PQRS Flow v1.0.0 es una implementación local estable de una plataf
 
 <p align="center"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/wifi-tunja-smart-predictor?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="last commit"> <img src="https://img.shields.io/github/languages/top/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="top language"> <img src="https://img.shields.io/github/repo-size/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="repo size"> <img src="https://img.shields.io/github/license/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=fbbf24" alt="license"> <img src="https://img.shields.io/github/stars/OAlexProgramerO/wifi-tunja-smart-predictor?labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="stars"></p>
 
-COMPLETADO - WiFi Tunja Smart Predictor V10.0.0 es una implementación estable de primera versión de portafolio para modelar demanda sintética de WiFi. Genera y valida datos sintéticos, realiza selección cronológica de modelos para cinco clasificadores y dos regresores, sirve predicciones de clase e intervalos mediante FastAPI y Streamlit y ofrece un asistente determinista bilingüe. Incluye orquestación de experimentos, comparaciones por pares, compuertas de aceptación, políticas reutilizables, ejecuciones inmutables de políticas, evidencia de auditoría segura para la privacidad, diagnósticos de deriva y verificación sin conexión. Todos los datos modelados de demanda y red son sintéticos; la etiqueta estable describe el alcance documentado del portafolio, no la validez de pronósticos reales ni una certificación de producción.
+Un sistema de machine learning de extremo a extremo para la demanda horaria de WiFi público. Genera y valida datos sintéticos, entrena y compara modelos candidatos con una partición cronológica y sirve el pipeline seleccionado con FastAPI y un dashboard en Streamlit, con un asistente determinista en español e inglés. Hoy incluye orquestación de experimentos, compuertas de evaluación, políticas reutilizables y una auditoría verificable sin conexión. Todos los datos de demanda son sintéticos.
 
 <details>
 <summary><b>Por dentro del sistema</b> · anatomía, arquitectura y flujos</summary>
@@ -125,16 +125,12 @@ COMPLETADO - WiFi Tunja Smart Predictor V10.0.0 es una implementación estable d
 
 <p align="center"><img src="assets/es/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
-<p align="center"><img src="assets/es/header-dev.svg" alt="En desarrollo actual" width="100%"></p>
-
-<p align="center"><b>PROYECTO ACTIVO ACTUAL - Sentinel SOC V0.0.1</b><br><sub>PROYECTO ACTIVO ACTUAL - Sentinel SOC V0.0.1 es un backend defensivo de Centro de Operaciones de Seguridad que actualmente se encuentra en la fase 0 de planificación y arquitectura. Su objetivo es implementar ingesta autorizada de eventos, normalización, detección explicable basada en reglas, clasificación de alertas, investigación de incidentes y evidencia auditable en Java 21 y Spring Boot. Aún no hay funcionalidades de aplicación implementadas; el repositorio contiene el charter, requisitos, arquitectura propuesta, ADR, modelo de amenazas y línea base de verificación.</sub></p>
-
-<p align="center"><b><a href="https://github.com/OAlexProgramerO/sentinel-soc">Repositorio</a></b></p>
+<p align="center"><img src="assets/es/header-dev.svg" alt="En desarrollo" width="100%"></p>
 
 <table>
   <tr>
     <td width="50%">
-      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="Sentinel SOC - En desarrollo activo - plataforma defensiva de operaciones de seguridad" width="100%"></a>
+      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Plataforma de operaciones de seguridad en Java 21 y Spring Boot" width="100%"></a>
     </td>
     <td width="50%">
       <a href="roadmap/retail-pulse/README.es.md"><img src="assets/es/cards/retail-pulse.svg" alt="retail-pulse - Operación de retail e indicadores de ventas en PHP 8 y Laravel" width="100%"></a>

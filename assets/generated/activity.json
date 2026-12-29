@@ -1,4 +1,53 @@
 {
-  "updated": "",
-  "items": []
+  "updated": "2026-12-29",
+  "items": [
+    {
+      "kind": "push",
+      "repo": "sentinel-soc",
+      "date": "2026-12-28",
+      "count": 2
+    },
+    {
+      "kind": "push",
+      "repo": "sentinel-soc",
+      "date": "2026-12-25",
+      "count": 1
+    },
+    {
+      "kind": "push",
+      "repo": "sentinel-soc",
+      "date": "2026-12-24",
+      "count": 1
+    },
+    {
+      "kind": "release",
+      "repo": "sentinel-soc",
+      "date": "2026-12-24",
+      "title": "V0.5.6 - Audit Database Permission Verification"
+    },
+    {
+      "kind": "push",
+      "repo": "sentinel-soc",
+      "date": "2026-12-22",
+      "count": 2
+    },
+    {
+      "kind": "release",
+      "repo": "sentinel-soc",
+      "date": "2026-12-23",
+      "title": "V0.5.5 - Runtime OpenAPI Consistency"
+    },
+    {
+      "kind": "release",
+      "repo": "sentinel-soc",
+      "date": "2026-12-22",
+      "title": "V0.5.4 - Documentation Consistency"
+    },
+    {
+      "kind": "release",
+      "repo": "sentinel-soc",
+      "date": "2026-12-22",
+      "title": "V0.5.3 - OpenAPI Contract Verification"
+    }
+  ]
 }

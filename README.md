@@ -125,6 +125,23 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/../generated/snake.svg" alt="contribution snake" width="100%"></p>
 
+<details>
+<summary><b>Recent public activity</b></summary>
+<br>
+
+| Date | Repository | Activity |
+| --- | --- | --- |
+| 2026-12-28 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | pushed 2 commit(s) |
+| 2026-12-25 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | pushed 1 commit(s) |
+| 2026-12-24 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | pushed 1 commit(s) |
+| 2026-12-24 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | published release V0.5.6 - Audit Database Permission Verification |
+| 2026-12-22 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | pushed 2 commit(s) |
+| 2026-12-23 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | published release V0.5.5 - Runtime OpenAPI Consistency |
+| 2026-12-22 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | published release V0.5.4 - Documentation Consistency |
+| 2026-12-22 | [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | published release V0.5.3 - OpenAPI Contract Verification |
+
+</details>
+
 <p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
 
 <table>

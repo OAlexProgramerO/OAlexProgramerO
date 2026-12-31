@@ -99,4 +99,4 @@ def build(write):
 def section():
     cells = "".join('<a href="https://github.com/OAlexProgramerO/%s"><img src="assets/en/epic/%s.svg" alt="%s: %s. %s %s" width="32%%"></a>\n' % (s, s, n, st, l[0], l[1])
                     for s, n, st, _, _, _, l in CARDS)
-    return '<p align="center">\n%s</p>\n\n<p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%%"></p>\n\n' % cells
+    return '<p align="center"><img src="assets/en/epic/system-map.svg" alt="System map: PQRS Flow complete, WiFi Predictor stable, Sentinel SOC in development" width="100%%"></p>\n\n<p align="center">\n%s</p>\n\n<p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%%"></p>\n\n' % cells

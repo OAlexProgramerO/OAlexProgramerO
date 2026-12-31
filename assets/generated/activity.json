@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
+    {
+      "kind": "push",
+      "repo": "sentinel-soc",
+      "date": "2026-12-29",
+      "count": 1
+    },
     {
       "kind": "push",
       "repo": "sentinel-soc",
@@ -42,12 +48,6 @@
       "repo": "sentinel-soc",
       "date": "2026-12-22",
       "title": "V0.5.4 - Documentation Consistency"
-    },
-    {
-      "kind": "release",
-      "repo": "sentinel-soc",
-      "date": "2026-12-22",
-      "title": "V0.5.3 - OpenAPI Contract Verification"
     }
   ]
 }

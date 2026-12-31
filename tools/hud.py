@@ -130,14 +130,17 @@ def header(title, sub, color):
     xe = 88 + int(fontkit.width(title, 34)) + 30
     css = "@keyframes chev{0%,100%{opacity:.25}50%{opacity:1}}.cv{animation:chev 1.6s ease-in-out infinite}"
     b = ""
+    defs = ('<linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="0" x2="300" spreadMethod="reflect"><stop offset="0" stop-color="%s"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="%s"/>'
+            '<animate attributeName="x1" values="0;600" dur="5s" repeatCount="indefinite"/><animate attributeName="x2" values="300;900" dur="5s" repeatCount="indefinite"/></linearGradient>') % (color, color)
     for i in range(3):
         b += '<path class="cv" d="M%d 30 l9 11 l-9 11" fill="none" stroke="%s" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:%.1fs"/>' % (28 + i * 14, color, i * 0.25)
-    b += t(88, 52, title, 34, C["text"], 800, disp=True)
+    b += t(88, 52, title, 34, "url(#hg)", 800, disp=True)
     b += t(88, 80, "// " + sub, 17, C["muted"], mono=True)
     b += '<path class="fl" d="M%d 40 H1150" stroke="%s" stroke-width="2.2" stroke-opacity=".7" fill="none"/>' % (xe, color)
     b += '<path d="M%d 40 h-12 l-8 -8 M1150 40 l8 8 h24" stroke="%s" stroke-width="2" fill="none" stroke-opacity=".5"/>' % (xe, color)
     b += '<rect class="p" x="1170" y="35" width="10" height="10" fill="%s"/>' % color
-    return svg(1200, 96, b, title, css=css)
+    b += '<circle r="5" fill="#fff"><animateMotion dur="3.5s" repeatCount="indefinite" path="M%d 40 H1150"/></circle>' % xe
+    return svg(1200, 96, b, title, defs=defs, css=css)
 
 
 def hex_pts(cx, cy, r):

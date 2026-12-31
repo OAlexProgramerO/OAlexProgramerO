@@ -138,6 +138,8 @@ def readme(d, lang):
     out.append(center("terminal.svg", "terminal"))
     out.append('<p align="center">%s</p>\n' % img("assets/ticker.svg", "stack ticker"))
     if lang == "en":
+        import epic
+        out.append(epic.section())
         out.append(tracker.section())
     out.append(anchor("featured") + "\n")
     out.append(center("header-featured.svg", L["featured"]))

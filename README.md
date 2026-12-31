@@ -21,6 +21,15 @@
 
 <p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
 
+<p align="center">
+<a href="https://github.com/OAlexProgramerO/pqrs-flow"><img src="assets/en/epic/pqrs-flow.svg" alt="PQRS Flow: v1.0.0 · Complete. Citizen requests, tracking, roles, MFA and audit trail" width="32%"></a>
+<a href="https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor"><img src="assets/en/epic/wifi-tunja-smart-predictor.svg" alt="WiFi Predictor: V10.0.0 · Stable. Demand forecasting with FastAPI and a dashboard" width="32%"></a>
+<a href="https://github.com/OAlexProgramerO/sentinel-soc"><img src="assets/en/epic/sentinel-soc.svg" alt="Sentinel SOC: v0.5.10 · Building. Asset registry and audit trail for a defensive SOC" width="32%"></a>
+</p>
+
+<p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%"></p>
+
+
 <p align="center"><img src="assets/en/repo-tracker.svg" alt="Repository progress" width="100%">
 </p>
 

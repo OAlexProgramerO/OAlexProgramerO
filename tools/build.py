@@ -10,6 +10,7 @@ import graphics
 import hud
 import overview
 import tracker
+import epic
 import deep_pqrs
 import deep_wifi
 
@@ -30,6 +31,7 @@ def write_once(path, content):
 def main():
     data = json.loads((ROOT / "portfolio.json").read_text(encoding="utf-8"))
     graphics.TERMS.update(data.get("terms", {}))
+    epic.build(write)
     write("assets/en/repo-tracker.svg", tracker.repo_tracker())
     for lang in ("en", "es"):
         L = docs.LBL[lang]

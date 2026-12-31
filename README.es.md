@@ -147,7 +147,7 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 <table>
   <tr>
     <td width="50%">
-      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Plataforma de operaciones de seguridad en Java 21 y Spring Boot" width="100%"></a>
+      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Backend SOC defensivo en Java 25 y Spring Boot" width="100%"></a>
     </td>
     <td width="50%">
       <a href="roadmap/retail-pulse/README.es.md"><img src="assets/es/cards/retail-pulse.svg" alt="retail-pulse - Operación de retail e indicadores de ventas en PHP 8 y Laravel" width="100%"></a>

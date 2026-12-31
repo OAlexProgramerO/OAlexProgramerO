@@ -9,11 +9,11 @@
 | Estado | En desarrollo |
 | Fase | Ahora |
 | Esfuerzo | L |
-| Stack | Java 21 · Spring Boot |
+| Stack | Java 25 · Spring Boot · PostgreSQL · Docker |
 | Qué demuestra | Java · Spring Boot · Seguridad defensiva |
 | Depende de | ninguno |
 
-Backend de operaciones de seguridad construido con Java 21 y Spring Boot.
+Base inicial de un backend de operaciones de seguridad: API REST versionada con registro de activos y auditoría. La ingesta de eventos, las reglas, las alertas y los incidentes aún no están implementados.
 
 <img src="../../assets/es/arch/sentinel-soc.svg" alt="BOCETO DE ARQUITECTURA PLANEADA" width="100%">
 

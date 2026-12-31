@@ -9,11 +9,11 @@ English · [Español](README.es.md)
 | Status | In development |
 | Phase | Now |
 | Effort | L |
-| Stack | Java 21 · Spring Boot |
+| Stack | Java 25 · Spring Boot · PostgreSQL · Docker |
 | What it proves | Java · Spring Boot · Defensive security |
 | Depends on | none |
 
-Security operations backend built with Java 21 and Spring Boot.
+An early foundation of a security operations backend: a versioned REST API with an asset registry and its audit trail. Event ingestion, detection rules, alerts and incidents are not implemented yet.
 
 <img src="../../assets/en/arch/sentinel-soc.svg" alt="PLANNED ARCHITECTURE SKETCH" width="100%">
 

@@ -8,7 +8,7 @@ Cada proyecto de esta carpeta existe para convertir una tecnología más del sta
 
 | Proyecto | Fase | Stack | Demuestra | Esfuerzo |
 | --- | --- | --- | --- | --- |
-| [sentinel-soc](sentinel-soc/README.es.md) | Ahora | Java 21 · Spring Boot | Java · Spring Boot · Seguridad defensiva | L |
+| [sentinel-soc](sentinel-soc/README.es.md) | Ahora | Java 25 · Spring Boot · PostgreSQL · Docker | Java · Spring Boot · Seguridad defensiva | L |
 | [retail-pulse](retail-pulse/README.es.md) | Ahora | PHP 8 · Laravel | PHP · Laravel · MySQL | M |
 | [sentinel-console](sentinel-console/README.es.md) | Siguiente | Angular · TypeScript · Figma | Angular · Figma | M |
 | [telemetry-vault](telemetry-vault/README.es.md) | Después | MongoDB · Python · Docker | NoSQL · MongoDB | M |

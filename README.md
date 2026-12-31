@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  English · <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
   <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/quality.yml?branch=main&amp;label=quality&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="quality"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/profile-data.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/profile-data.yml?branch=main&amp;label=profile-data&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="profile-data"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/security/code-scanning"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/codeql.yml?branch=main&amp;label=codeql&amp;logo=github&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="codeql"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/commits/main"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/OAlexProgramerO?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="last commit"></a>
 </p>
 
@@ -24,6 +20,16 @@
 <p align="center"><img src="assets/en/terminal.svg" alt="terminal" width="100%"></p>
 
 <p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
+
+<p align="center"><img src="assets/en/repo-tracker.svg" alt="Repository progress" width="100%">
+</p>
+
+| Repository | What it offers | Status |
+| --- | --- | --- |
+| [PQRS Flow](https://github.com/OAlexProgramerO/pqrs-flow) | Submit, track and manage citizen requests; roles, MFA, audit trail | Complete, v1.0.0 |
+| [WiFi Tunja Smart Predictor](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor) | ML pipeline, FastAPI service, Streamlit dashboard, bilingual assistant | Stable, V10.0.0 |
+| [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | Versioned REST API, asset registry and audit trail on PostgreSQL | In development, v0.5.10 |
+| retail-pulse | Planned retail operations app (PHP 8, Laravel) | No public repository yet |
 
 <a id="featured"></a>
 
@@ -147,7 +153,7 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 <table>
   <tr>
     <td width="50%">
-      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Security operations platform on Java 21 and Spring Boot" width="100%"></a>
+      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Defensive SOC backend on Java 25 and Spring Boot" width="100%"></a>
     </td>
     <td width="50%">
       <a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="100%"></a>

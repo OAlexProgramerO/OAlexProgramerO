@@ -7,7 +7,7 @@ DATA = json.loads(_path.read_text(encoding="utf-8"))["icons"] if _path.exists() 
 
 ALIASES = {
     "Python": "python", "JavaScript": "javascript", "Vanilla JavaScript": "javascript", "JS": "javascript",
-    "Java": "openjdk", "Java 21": "openjdk", "PHP": "php", "PHP 8": "php",
+    "Java": "openjdk", "Java 21": "openjdk", "Java 25": "openjdk", "PHP": "php", "PHP 8": "php",
     "Node.js": "nodedotjs", "Node.js 22": "nodedotjs", "Express": "express", "FastAPI": "fastapi",
     "Streamlit": "streamlit", "Spring Boot": "springboot", "Laravel": "laravel", "Angular": "angular",
     "TypeScript": "typescript", "SQLite": "sqlite", "better-sqlite3": "sqlite", "scikit-learn": "scikitlearn",

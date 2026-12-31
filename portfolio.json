@@ -178,8 +178,8 @@
       "id": "wifi-tunja-smart-predictor",
       "name": "WiFi Tunja Smart Predictor",
       "section": "featured",
-      "status": "building",
-      "version": "V8.12.0",
+      "status": "complete",
+      "version": "V10.0.0",
       "scene": "wifi",
       "chips": [
         "Python",
@@ -315,21 +315,23 @@
       "name": "sentinel-soc",
       "section": "development",
       "status": "building",
-      "version": "",
+      "version": "v0.5.10",
       "scene": "radar",
       "chips": [
-        "Java 21",
-        "Spring Boot"
+        "Java 25",
+        "Spring Boot",
+        "PostgreSQL",
+        "Docker"
       ],
-      "repo": null,
+      "repo": "https://github.com/OAlexProgramerO/sentinel-soc",
       "case_study": false,
       "tagline": {
-        "en": "Security operations platform on Java 21 and Spring Boot",
-        "es": "Plataforma de operaciones de seguridad en Java 21 y Spring Boot"
+        "en": "Defensive SOC backend on Java 25 and Spring Boot",
+        "es": "Backend SOC defensivo en Java 25 y Spring Boot"
       },
       "summary": {
-        "en": "Security operations backend built with Java 21 and Spring Boot.",
-        "es": "Backend de operaciones de seguridad construido con Java 21 y Spring Boot."
+        "en": "An early foundation of a security operations backend: a versioned REST API with an asset registry and its audit trail. Event ingestion, detection rules, alerts and incidents are not implemented yet.",
+        "es": "Base inicial de un backend de operaciones de seguridad: API REST versionada con registro de activos y auditoría. La ingesta de eventos, las reglas, las alertas y los incidentes aún no están implementados."
       },
       "proves": [
         "Java",
@@ -1779,7 +1781,8 @@
       },
       "cells": {
         "pqrs-flow": "proven",
-        "wifi-tunja-smart-predictor": "proven"
+        "wifi-tunja-smart-predictor": "proven",
+        "sentinel-soc": "building"
       },
       "next": ""
     },
@@ -1904,7 +1907,8 @@
       },
       "cells": {
         "pqrs-flow": "proven",
-        "wifi-tunja-smart-predictor": "proven"
+        "wifi-tunja-smart-predictor": "proven",
+        "sentinel-soc": "building"
       },
       "next": "cloud-deploy-kit"
     },
@@ -1923,7 +1927,8 @@
       },
       "cells": {
         "pqrs-flow": "proven",
-        "wifi-tunja-smart-predictor": "proven"
+        "wifi-tunja-smart-predictor": "proven",
+        "sentinel-soc": "building"
       },
       "next": "sentinel-soc"
     },

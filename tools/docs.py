@@ -16,7 +16,7 @@ LBL = {
         "road": "Roadmap", "road_sub": "One macro project per technology in the stack",
         "stack": "Stack map", "stack_sub": "What is proven, in progress and planned",
         "case": "Case study", "repo": "Repository", "brief": "Project brief",
-        "other": "Español", "other_file": "README.es.md", "lang_line": "English · <a href=\"README.es.md\">Español</a>",
+        "other": "Español", "other_file": "README.es.md", "lang_line": "",
         "alt_banner": "Banner", "scope": "Planned scope", "proves": "What it proves", "done": "Definition of done",
         "status": "Status", "stack_l": "Stack", "back": "Back to the portfolio", "index": "Roadmap",
         "idx_intro": "Every project here exists to turn one more technology of the stack into something demonstrable. A project moves from this folder to projects/ when its repository is public and its case study is written.",
@@ -121,13 +121,15 @@ def activity_table(lang, owner):
 
 
 def readme(d, lang):
+    import tracker
     L = LBL[lang]
     a = "assets/%s/" % lang
     out = []
     center = lambda name, alt: '<p align="center">%s</p>\n' % img(a + name, alt)
     anchor = lambda name: '<a id="%s"></a>' % name
     out.append('<p align="center">\n  %s\n</p>\n' % img(a + "banner.svg", "%s - %s" % (d["handle"], d["headline"])))
-    out.append('<p align="center">\n  %s\n</p>\n' % L["lang_line"])
+    if L["lang_line"]:
+        out.append('<p align="center">\n  %s\n</p>\n' % L["lang_line"])
     out.append('<p align="center">\n  %s\n</p>\n' % top_badges(d))
     navs = [(L["nav_featured"], "featured", "a855f7"), (L["playbook"], "playbook", "22d3ee"), (L["evidence"], "evidence", "e879f9"), (L["live"], "live", "34d399"), (L["road"], "roadmap", "fbbf24"), (L["universe"], "universe", "a855f7"), (L["tw_header"], "tools", "22d3ee")]
     out.append('<p align="center">\n  %s\n</p>\n' % " ".join(nav_badge(*n) for n in navs))
@@ -135,6 +137,8 @@ def readme(d, lang):
     out.append("> [!TIP]\n> %s\n" % L["tip"])
     out.append(center("terminal.svg", "terminal"))
     out.append('<p align="center">%s</p>\n' % img("assets/ticker.svg", "stack ticker"))
+    if lang == "en":
+        out.append(tracker.section())
     out.append(anchor("featured") + "\n")
     out.append(center("header-featured.svg", L["featured"]))
     for p in [p for p in d["projects"] if p["section"] == "featured"]:

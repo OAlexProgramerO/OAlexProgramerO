@@ -23,9 +23,9 @@ create_issue() {
 }
 
 BODY=$(cat <<'BODY_EOF'
-Security operations backend built with Java 21 and Spring Boot.
+An early foundation of a security operations backend: a versioned REST API with an asset registry and its audit trail. Event ingestion, detection rules, alerts and incidents are not implemented yet.
 
-Stack: Java 21, Spring Boot
+Stack: Java 25, Spring Boot, PostgreSQL, Docker
 Depends on: none
 
 **Milestones**

@@ -21,12 +21,12 @@
 
 <p align="center"><img src="assets/ticker.svg" alt="stack ticker" width="100%"></p>
 
-<p align="center"><img src="assets/en/epic/system-map.svg" alt="System map: PQRS Flow complete, WiFi Predictor stable, Sentinel SOC in development" width="100%"></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/en/epic/system-map-mobile.svg"><img src="assets/en/epic/system-map.svg" alt="System map: PQRS Flow complete, WiFi Predictor stable, Sentinel SOC in development" width="100%"></picture></p>
 
 <p align="center">
 <a href="https://github.com/OAlexProgramerO/pqrs-flow"><img src="assets/en/epic/pqrs-flow.svg" alt="PQRS Flow: v1.0.0 · Complete. Citizen requests, tracking, roles, MFA and audit trail" width="32%"></a>
 <a href="https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor"><img src="assets/en/epic/wifi-tunja-smart-predictor.svg" alt="WiFi Predictor: V10.0.0 · Stable. Demand forecasting with FastAPI and a dashboard" width="32%"></a>
-<a href="https://github.com/OAlexProgramerO/sentinel-soc"><img src="assets/en/epic/sentinel-soc.svg" alt="Sentinel SOC: v0.5.10 · Building. Asset registry and audit trail for a defensive SOC" width="32%"></a>
+<a href="https://github.com/OAlexProgramerO/sentinel-soc"><img src="assets/en/epic/sentinel-soc.svg" alt="Sentinel SOC: v0.5.13 · Building. Asset registry and audit trail for a defensive SOC" width="32%"></a>
 </p>
 
 <p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%"></p>
@@ -39,8 +39,13 @@
 | --- | --- | --- |
 | [PQRS Flow](https://github.com/OAlexProgramerO/pqrs-flow) | Submit, track and manage citizen requests; roles, MFA, audit trail | Complete, v1.0.0 |
 | [WiFi Tunja Smart Predictor](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor) | ML pipeline, FastAPI service, Streamlit dashboard, bilingual assistant | Stable, V10.0.0 |
-| [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | Versioned REST API, asset registry and audit trail on PostgreSQL | In development, v0.5.10 |
+| [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | Versioned REST API, asset registry and audit trail on PostgreSQL | In development, v0.5.13 |
 | retail-pulse | Planned retail operations app (PHP 8, Laravel) | No public repository yet |
+
+
+<h3 align="center">Read the case studies</h3>
+<p align="center"><a href="cases/pqrs-flow.md"><b>PQRS Flow</b></a> &nbsp;·&nbsp; <a href="cases/wifi-tunja-smart-predictor.md"><b>WiFi Tunja Smart Predictor</b></a> &nbsp;·&nbsp; <a href="cases/sentinel-soc.md"><b>Sentinel SOC</b></a></p>
+
 
 <a id="featured"></a>
 

@@ -141,6 +141,8 @@ def readme(d, lang):
         import epic
         out.append(epic.section())
         out.append(tracker.section())
+        import cases
+        out.append("\n" + cases.section())
     out.append(anchor("featured") + "\n")
     out.append(center("header-featured.svg", L["featured"]))
     for p in [p for p in d["projects"] if p["section"] == "featured"]:

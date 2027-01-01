@@ -56,7 +56,7 @@ def art_radar(c):
 CARDS = [
     ("pqrs-flow", "PQRS Flow", "v1.0.0 · Complete", C["sky"], C["violet"], art_tickets, ("Citizen requests, tracking,", "roles, MFA and audit trail")),
     ("wifi-tunja-smart-predictor", "WiFi Predictor", "V10.0.0 · Stable", C["violet"], C["sky"], art_bars, ("Demand forecasting with", "FastAPI and a dashboard")),
-    ("sentinel-soc", "Sentinel SOC", "v0.5.10 · Building", C["amber"], C["rose"], art_radar, ("Asset registry and audit", "trail for a defensive SOC")),
+    ("sentinel-soc", "Sentinel SOC", "v0.5.13 · Building", C["amber"], C["rose"], art_radar, ("Asset registry and audit", "trail for a defensive SOC")),
 ]
 
 
@@ -99,4 +99,4 @@ def build(write):
 def section():
     cells = "".join('<a href="https://github.com/OAlexProgramerO/%s"><img src="assets/en/epic/%s.svg" alt="%s: %s. %s %s" width="32%%"></a>\n' % (s, s, n, st, l[0], l[1])
                     for s, n, st, _, _, _, l in CARDS)
-    return '<p align="center"><img src="assets/en/epic/system-map.svg" alt="System map: PQRS Flow complete, WiFi Predictor stable, Sentinel SOC in development" width="100%%"></p>\n\n<p align="center">\n%s</p>\n\n<p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%%"></p>\n\n' % cells
+    return '<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/en/epic/system-map-mobile.svg"><img src="assets/en/epic/system-map.svg" alt="System map: PQRS Flow complete, WiFi Predictor stable, Sentinel SOC in development" width="100%%"></picture></p>\n\n<p align="center">\n%s</p>\n\n<p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%%"></p>\n\n' % cells

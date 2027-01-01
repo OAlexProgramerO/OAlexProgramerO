@@ -6,7 +6,7 @@ ROWS = [
      [("Public portal", 1), ("Case tracking", 1), ("Admin panel", 1), ("Email delivery", 1), ("Backups", 1)]),
     ("WiFi Tunja Smart Predictor", "V10.0.0", "Stable release", "sky", "WiFi demand forecasting on synthetic data, API and dashboard",
      [("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
-    ("sentinel-soc", "v0.5.10", "In development", "amber", "Defensive SOC backend: asset registry with an audit trail",
+    ("sentinel-soc", "v0.5.13", "In development", "amber", "Defensive SOC backend: asset registry with an audit trail",
      [("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
     ("retail-pulse", "", "No public repo yet", "violet", "Retail operations and sales insights on PHP 8 and Laravel",
      [("Products", 0), ("Inventory", 0), ("Sales", 0), ("Dashboard", 0), ("Roles", 0)]),
@@ -53,7 +53,7 @@ def section():
     rows = [
         (link % ("PQRS Flow", "pqrs-flow"), "Submit, track and manage citizen requests; roles, MFA, audit trail", "Complete, v1.0.0"),
         (link % ("WiFi Tunja Smart Predictor", "wifi-tunja-smart-predictor"), "ML pipeline, FastAPI service, Streamlit dashboard, bilingual assistant", "Stable, V10.0.0"),
-        (link % ("sentinel-soc", "sentinel-soc"), "Versioned REST API, asset registry and audit trail on PostgreSQL", "In development, v0.5.10"),
+        (link % ("sentinel-soc", "sentinel-soc"), "Versioned REST API, asset registry and audit trail on PostgreSQL", "In development, v0.5.13"),
         ("retail-pulse", "Planned retail operations app (PHP 8, Laravel)", "No public repository yet"),
     ]
     table = "| Repository | What it offers | Status |\n| --- | --- | --- |\n" + "".join("| %s | %s | %s |\n" % r for r in rows)

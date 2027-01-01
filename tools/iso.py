@@ -9,7 +9,7 @@ BW, BD, BH, GAP = 130, 65, 34, 12
 TOWERS = [
     (210, "PQRS Flow", "v1.0.0 · complete", C["sky"], [("Database", 1), ("Business rules", 1), ("Web portal", 1), ("Admin panel", 1), ("Email and backups", 1)]),
     (565, "WiFi Predictor", "V10.0.0 · stable", C["violet"], [("Synthetic data", 1), ("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
-    (990, "Sentinel SOC", "v0.5.10 · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
+    (990, "Sentinel SOC", "v0.5.13 · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
 ]
 
 CSS = """
@@ -69,3 +69,20 @@ def system_map():
         b += t(x, 612, name, 24, C["text"], 800, "middle", disp=True)
         b += t(x, 638, status, 15, color, 700, "middle", mono=True)
     return svg(W, H, b, "Isometric map of three systems and their built and planned layers", css=CSS)
+
+
+def system_map_mobile():
+    """Same towers stacked vertically so labels stay readable on phones."""
+    b = t(260, 40, "Layer by layer", 30, C["text"], 800, "middle", disp=True)
+    b += t(260, 68, "solid = built · wireframe = planned", 15, C["muted"], 400, "middle", mono=True)
+    for i, (_, name, status, color, layers) in enumerate(TOWERS):
+        base = 410 + i * 420
+        b += t(260, base - 292, name, 26, C["text"], 800, "middle", disp=True)
+        b += t(260, base - 266, status, 16, color, 700, "middle", mono=True)
+        g = ""
+        for j, (label, solid) in enumerate(layers):
+            y = base - j * (BH + GAP)
+            lab = slab(160, y, color, solid) + t(245, y + 23, label, 22, C["text"] if solid else C["muted"], 600)
+            g += '<g class="drop" style="animation-delay:%.2fs">%s</g>' % (j * .18, lab)
+        b += '<g class="hover" style="animation-delay:-%.1fs">%s</g>' % (i * 1.7, g)
+    return svg(520, 1320, b, "Layers of three systems, built and planned", css=CSS)

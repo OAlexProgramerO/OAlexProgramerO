@@ -12,6 +12,7 @@ import overview
 import tracker
 import epic
 import iso
+import cases
 import deep_pqrs
 import deep_wifi
 
@@ -33,6 +34,8 @@ def main():
     data = json.loads((ROOT / "portfolio.json").read_text(encoding="utf-8"))
     graphics.TERMS.update(data.get("terms", {}))
     epic.build(write)
+    cases.build(write)
+    write("assets/en/epic/system-map-mobile.svg", iso.system_map_mobile())
     write("assets/en/epic/system-map.svg", iso.system_map())
     write("assets/en/repo-tracker.svg", tracker.repo_tracker())
     for lang in ("en", "es"):

@@ -47,6 +47,280 @@
 <p align="center"><a href="cases/pqrs-flow.md"><b>PQRS Flow</b></a> &nbsp;·&nbsp; <a href="cases/wifi-tunja-smart-predictor.md"><b>WiFi Tunja Smart Predictor</b></a> &nbsp;·&nbsp; <a href="cases/sentinel-soc.md"><b>Sentinel SOC</b></a></p>
 
 
+## Every project, in detail
+
+<img src="assets/en/detail/pqrs-flow.svg" alt="PQRS Flow, complete" width="100%">
+
+<details>
+<summary><b>Read about PQRS Flow</b></summary>
+
+A complete PQRS platform. Citizens file a request, receive a unique case number and follow it with their email. Staff work from a protected panel with roles, TOTP MFA, business-day deadlines, secure attachments, reports and an append-only audit trail. Vanilla JavaScript frontend with no build step, a layered Express API, SQLite with versioned migrations, Docker and CI.
+
+**Problem.** Requests scattered across email, paper forms and social media get lost, answered late or never answered.
+
+**How it works.** Browser (HTML, CSS, vanilla JS) → Express API (routes and middleware) → Controllers (HTTP and validation) → Services (business rules) → Repositories (SQL) → SQLite (WAL, migrations).
+
+**Technical decisions**
+
+- No frontend framework or ORM: Shows DOM, SQL and REST fundamentals directly.
+- SQLite with versioned migrations: Zero configuration and a single portable file.
+- One validation module: Browser and server apply the same rules.
+- Controller, Service, Repository: Each layer can be tested on its own.
+
+**Security**
+
+- `scrypt` password hashes and server-side sessions that store only the token hash
+- `HttpOnly`, `SameSite=Strict` cookie, CSRF protection and rate limits
+- TOTP multi-factor authentication with recovery codes
+- A wrong email and an unknown case number look the same on lookup
+
+**Quality.** Node test runner, Playwright browser smoke tests, axe accessibility checks, CI on Node 22 and 24.
+
+**Current limits**
+
+- Both staff roles can see and change every request
+- Password recovery needs an administrator with server terminal access
+
+[Full case study](cases/pqrs-flow.md) · [Repository](https://github.com/OAlexProgramerO/pqrs-flow)
+
+</details>
+
+<img src="assets/en/detail/wifi-tunja-smart-predictor.svg" alt="WiFi Tunja Smart Predictor, complete" width="100%">
+
+<details>
+<summary><b>Read about WiFi Tunja Smart Predictor</b></summary>
+
+An end-to-end machine learning system for hourly public WiFi demand. It generates and validates synthetic data, trains and compares candidate models on a chronological split, and serves the selected pipeline through FastAPI and a Streamlit dashboard, with a deterministic assistant in English and Spanish. It has grown into experiment orchestration, evaluation gates, reusable policies and an offline-verifiable audit trail. All demand data is synthetic.
+
+**Problem.** Estimate whether demand will be high in the next hour, and how many connections to expect, without using information from the future.
+
+**How it works.** Synthetic data (generator) → Preparation (past-only features) → Training (chronological split) → Selection (validation F1 and MAE) → FastAPI (strict schemas) → Dashboard (Streamlit).
+
+**Technical decisions**
+
+- Chronological split: A random split would leak future behaviour into training.
+- Targets never used as inputs: Prevents data leakage.
+- Five classifiers and two regressors: The model is chosen by evidence, not by preference.
+- Request schemas reject extra fields: Keeps the prediction contract strict.
+
+**Security**
+
+- No personal identifiers or precise user location are requested
+- Assistant queries use fixed allowlists and never run arbitrary code or SQL
+
+**Quality.** Automated tests, CI, dependency auditing, diagnostics report and structured logs.
+
+**Current limits**
+
+- Every observation and outcome is synthetic, so metrics say nothing about real networks
+- No durable audit retention or centralized log aggregation
+
+[Full case study](cases/wifi-tunja-smart-predictor.md) · [Repository](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor)
+
+</details>
+
+<img src="assets/en/detail/sentinel-soc.svg" alt="sentinel-soc, in development" width="100%">
+
+<details>
+<summary><b>Read about sentinel-soc</b></summary>
+
+An early foundation of a security operations backend: a versioned REST API with an asset registry and its audit trail. Event ingestion, detection rules, alerts and incidents are not implemented yet.
+
+**Problem.** Before a SOC can detect anything, it needs to know which assets exist and who changed them.
+
+**How it works.** API client (HTTP) → Spring Security (deny by default) → Controllers (DTO validation) → Services (one transaction) → Repositories (JDBC) → PostgreSQL (Flyway schema).
+
+**Technical decisions**
+
+- Modular monolith: One process and one database while the domain is small.
+- Change and audit row in one transaction: A change cannot be saved without its record.
+- Identity provided by an upstream adapter: The core stays independent of any provider.
+- RFC 9457 Problem Details: Predictable errors that do not leak internals.
+
+**Security**
+
+- Deny by default, with admin, analyst and auditor roles
+- The runtime database role cannot update, delete or truncate audit rows, verified by integration tests
+
+**Quality.** Integration tests against PostgreSQL, request correlation tests and CI workflows.
+
+**Current limits**
+
+- No identity provider or sign-in flow is configured
+- Event ingestion, detection rules, alerts and incidents are not implemented
+
+[Full case study](cases/sentinel-soc.md) · [Repository](https://github.com/OAlexProgramerO/sentinel-soc)
+
+</details>
+
+<img src="assets/en/detail/retail-pulse.svg" alt="retail-pulse, in development" width="100%">
+
+<details>
+<summary><b>Read about retail-pulse</b></summary>
+
+Retail operations application built with PHP 8 and Laravel.
+
+**Target scope (not all of it is built)**
+
+- Products, inventory and sales modules
+- Dashboard with daily and weekly trends
+- Roles and permissions
+- Relational schema with migrations and seeders
+- Automated tests and CI
+
+**Skills it is meant to show:** PHP, Laravel, MySQL.
+
+</details>
+
+<img src="assets/en/detail/sentinel-console.svg" alt="sentinel-console, planned" width="100%">
+
+<details>
+<summary><b>Read about sentinel-console</b></summary>
+
+The frontend counterpart of sentinel-soc: designed first in Figma, then built as an Angular application.
+
+**Planned scope (not built yet)**
+
+- Figma design system and screen flows
+- Angular application with authenticated routes
+- Alert views consuming the sentinel-soc API
+- Component tests and accessibility checks
+
+**Skills it is meant to show:** Angular, Figma.
+
+</details>
+
+<img src="assets/en/detail/telemetry-vault.svg" alt="telemetry-vault, planned" width="100%">
+
+<details>
+<summary><b>Read about telemetry-vault</b></summary>
+
+A NoSQL project that models event telemetry as documents and answers analytical questions with aggregation pipelines.
+
+**Planned scope (not built yet)**
+
+- Document schema design and validation rules
+- Time-series collections and index strategy
+- Aggregation pipelines for metrics and rankings
+- Python analysis with reproducible notebooks
+
+**Skills it is meant to show:** NoSQL, MongoDB.
+
+</details>
+
+<img src="assets/en/detail/data-warehouse-lab.svg" alt="data-warehouse-lab, planned" width="100%">
+
+<details>
+<summary><b>Read about data-warehouse-lab</b></summary>
+
+A data analytics project: a dimensional model, a Python ETL and SQL analytics, ported across three relational engines.
+
+**Planned scope (not built yet)**
+
+- Dimensional model with fact and dimension tables
+- Python ETL with data quality checks
+- SQL views, window functions and rankings
+- The same model ported to SQL Server and MySQL
+- Dashboards over the warehouse
+
+**Skills it is meant to show:** PostgreSQL, SQL Server, MySQL, Data analytics.
+
+</details>
+
+<img src="assets/en/detail/offsec-lab.svg" alt="offsec-lab, planned" width="100%">
+
+<details>
+<summary><b>Read about offsec-lab</b></summary>
+
+An offensive-security portfolio piece: a private lab and written methodology. Everything runs only on systems that belong to the lab.
+
+**Planned scope (not built yet)**
+
+- Isolated lab network on virtual machines
+- Deliberately vulnerable applications hosted in the lab
+- Repeatable method: reconnaissance, enumeration, exploitation, reporting
+- Remediation guidance for every finding
+- Small Python helpers for the lab
+
+**Skills it is meant to show:** Ethical hacking, Linux.
+
+</details>
+
+<img src="assets/en/detail/ipv6-network-lab.svg" alt="ipv6-network-lab, planned" width="100%">
+
+<details>
+<summary><b>Read about ipv6-network-lab</b></summary>
+
+A networking project built on IPv6: simulated topologies, an addressing plan and a Python tool that validates subnetting.
+
+**Planned scope (not built yet)**
+
+- Simulated topologies with documented configurations
+- Hierarchical addressing plan
+- SLAAC, DHCPv6 and access control lists
+- Python planner that validates and exports subnets
+
+**Skills it is meant to show:** IPv6, Networking.
+
+</details>
+
+<img src="assets/en/detail/cloud-deploy-kit.svg" alt="cloud-deploy-kit, planned" width="100%">
+
+<details>
+<summary><b>Read about cloud-deploy-kit</b></summary>
+
+A cloud project that takes a finished application to AWS with automated pipelines, keeping the single-instance SQLite design in mind.
+
+**Planned scope (not built yet)**
+
+- Container deployment of PQRS Flow on AWS
+- Infrastructure described as code
+- CI/CD pipeline with build, test and deploy gates
+- Backups copied to object storage
+- Health checks and basic monitoring
+
+**Skills it is meant to show:** AWS, Linux, Docker, GitHub Actions.
+
+</details>
+
+<img src="assets/en/detail/linux-hardening-kit.svg" alt="linux-hardening-kit, planned" width="100%">
+
+<details>
+<summary><b>Read about linux-hardening-kit</b></summary>
+
+A defensive-security tool that audits a Linux host and produces a readable report with remediation steps.
+
+**Planned scope (not built yet)**
+
+- Checks for SSH, users, permissions, services and firewall
+- Report generation in Markdown and JSON
+- Remediation suggestions for each failed check
+- Tests that run inside containers
+
+**Skills it is meant to show:** Linux, Defensive security.
+
+</details>
+
+<img src="assets/en/detail/trace-contracts.svg" alt="trace-contracts, planned" width="100%">
+
+<details>
+<summary><b>Read about trace-contracts</b></summary>
+
+A blockchain project: smart contracts that anchor record hashes so changes become detectable.
+
+**Planned scope (not built yet)**
+
+- Solidity contracts that anchor and verify hashes
+- Unit tests for the contract behaviour
+- Local chain deployment scripts
+- Gas and security review notes
+- Minimal interface to read anchored records
+
+**Skills it is meant to show:** Smart contracts.
+
+</details>
+
+
 <a id="featured"></a>
 
 <p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>

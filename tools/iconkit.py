@@ -39,7 +39,7 @@ def has(name):
     return bool(s and s in DATA)
 
 
-def icon(name, x, y, size=16):
+def _icon(name, x, y, size=16):
     s = slug_for(name)
     if not s or s not in DATA:
         return ""
@@ -47,8 +47,20 @@ def icon(name, x, y, size=16):
     return '<path transform="translate(%.1f,%.1f) scale(%.4f)" d="%s" fill="%s"/>' % (x, y, k, DATA[s]["path"], color_for(s))
 
 
-def raw(slug, x, y, size=16, color=None):
+def _raw(slug, x, y, size=16, color=None):
     if slug not in DATA:
         return ""
     k = size / 24.0
     return '<path transform="translate(%.1f,%.1f) scale(%.4f)" d="%s" fill="%s"/>' % (x, y, k, DATA[slug]["path"], color or color_for(slug))
+
+
+def _wrap(s):
+    return '<g class="lg">%s</g>' % s if s else s
+
+
+def icon(*args, **kwargs):
+    return _wrap(_icon(*args, **kwargs))
+
+
+def raw(*args, **kwargs):
+    return _wrap(_raw(*args, **kwargs))

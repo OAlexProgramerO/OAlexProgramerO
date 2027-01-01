@@ -79,6 +79,15 @@ def glow(id_, color, opacity=0.35):
 
 def svg(w, h, body, title, defs="", css=""):
     body = '<rect width="%d" height="%d" rx="20" fill="url(#bg)"/>' % (w, h) + body
+    body += ('<rect class="beam" x="2" y="2" width="%d" height="%d" rx="18" fill="none" stroke="#a78bfa" stroke-width="2.5" '
+             'stroke-linecap="round" pathLength="100"/>') % (w - 4, h - 4)
+    css = ("text{animation:tx 1.1s ease both}text:nth-of-type(3n+2){animation-delay:.25s}text:nth-of-type(3n){animation-delay:.5s}"
+           ".beam{stroke-dasharray:9 91;animation:beam 7s linear infinite}.disp{animation:gl 3.6s ease-in-out infinite}"
+           ".lg{transform-box:fill-box;transform-origin:center;animation:lg 3s ease-in-out infinite}"
+           "@keyframes tx{from{opacity:0}}@keyframes beam{to{stroke-dashoffset:-100}}"
+           "@keyframes gl{50%{filter:drop-shadow(0 0 7px #a78bfa)}}"
+           "@keyframes lg{50%{transform:scale(1.18);filter:drop-shadow(0 0 5px #fff)}}"
+           "@media (prefers-reduced-motion:reduce){*{animation:none!important}.beam{display:none}}") + css
     if 'class="disp"' in body:
         css = fontkit.FACE_CSS + css
     return (

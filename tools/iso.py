@@ -4,12 +4,12 @@ import random
 from svgkit import C, svg, t
 
 W, H = 1200, 660
-BW, BD, BH, GAP = 130, 65, 34, 12
+BW, BD, BH, GAP = 156, 78, 40, 12
 
 TOWERS = [
-    (210, "PQRS Flow", "v1.0.0 · complete", C["sky"], [("Database", 1), ("Business rules", 1), ("Web portal", 1), ("Admin panel", 1), ("Email and backups", 1)]),
-    (565, "WiFi Predictor", "V10.0.0 · stable", C["violet"], [("Synthetic data", 1), ("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
-    (990, "Sentinel SOC", "v0.5.13 · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
+    (160, "PQRS Flow", "v1.0.0 · complete", C["sky"], [("Database", 1), ("Business rules", 1), ("Web portal", 1), ("Admin panel", 1), ("Email and backups", 1)]),
+    (525, "WiFi Predictor", "V10.0.0 · stable", C["violet"], [("Synthetic data", 1), ("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
+    (890, "Sentinel SOC", "v0.5.13 · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
 ]
 
 CSS = """
@@ -52,22 +52,22 @@ def system_map():
         b += '<path d="M%d 400 l520 260 M%d 400 l-520 260" stroke="%s" stroke-opacity=".22" fill="none"/>' % (k * 120, k * 120, C["violet"])
     b += t(600, 52, "Three systems, layer by layer", 34, C["text"], 800, "middle", disp=True)
     b += t(600, 84, "solid = built   ·   wireframe = planned", 17, C["muted"], 400, "middle", mono=True)
-    base = 450
+    base = 462
     for i, (x, name, status, color, layers) in enumerate(TOWERS):
         b += '<ellipse cx="%d" cy="%d" rx="120" ry="44" fill="%s" fill-opacity=".14"/>' % (x, base + 62, color)
         g = ""
         for j, (label, solid) in enumerate(layers):
             y = base - j * (BH + GAP)
-            side = 1 if i < 2 else -1
+            side = 1
             edge = x + side * BW / 2
             lab = slab(x, y, color, solid)
             lab += '<path d="M%d %d h%d" stroke="%s" stroke-opacity=".6"/>' % (edge, y + 18, side * 20, color)
-            lab += t(edge + side * 26, y + 23, label, 15, C["text"] if solid else C["muted"], 600, "start" if side == 1 else "end")
+            lab += t(edge + side * 26, y + 23, label, 18, C["text"] if solid else C["muted"], 600, "start" if side == 1 else "end")
             g += '<g class="drop" style="animation-delay:%.2fs">%s</g>' % (i * .35 + j * .18, lab)
         b += '<g class="hover" style="animation-delay:-%.1fs">%s</g>' % (i * 1.7, g)
         b += '<g class="scan" style="animation-delay:-%.1fs"><path d="M%d %d l65 32 l65 -32" fill="none" stroke="#fff" stroke-width="2"/></g>' % (i * 2.3, x - 65, base + 30)
-        b += t(x, 612, name, 24, C["text"], 800, "middle", disp=True)
-        b += t(x, 638, status, 15, color, 700, "middle", mono=True)
+        b += t(x, 618, name, 24, C["text"], 800, "middle", disp=True)
+        b += t(x, 644, status, 15, color, 700, "middle", mono=True)
     return svg(W, H, b, "Isometric map of three systems and their built and planned layers", css=CSS)
 
 

@@ -35,3 +35,26 @@ button:hover,a.btn:hover,button:focus-visible,a.btn:focus-visible,button[aria-pr
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (max-width:700px){#panel{top:auto;height:56%;bottom:134px}header p{max-width:70vw}#dock{width:96vw;justify-content:center;flex-wrap:wrap}#dock button{padding:8px 10px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.chart path{stroke-dashoffset:0}}
+.demo{display:grid;gap:12px;border:1px solid var(--c);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.demo label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.demo select{font:inherit;color:var(--text);background:#0c0722;border:1px solid var(--line);border-radius:10px;padding:8px}
+.demo input{width:100%;accent-color:var(--c)}
+.demo output{font:700 22px ui-monospace,monospace;color:var(--text)}
+.toggle{display:flex;gap:8px}
+.toggle button{flex:1}
+.toggle button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 35%,transparent)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.readout strong{display:block;font-size:28px;color:var(--c)}
+.readout span{font-size:11px;color:var(--muted)}
+.meter{height:8px;border-radius:9px;background:#0c0722;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,var(--c));transition:width .35s}
+.plot svg{width:100%}
+.plot path{fill:none;stroke-width:2.5}
+.plot .predicted{stroke:var(--c);stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s forwards}
+.plot .actual{stroke:#fff;stroke-dasharray:4 5;stroke-width:1.5}
+.plot .cursor{stroke:#22d3ee;transition:all .3s}
+.legend{font-size:12px}
+.legend b{color:var(--c)}
+.legend em{font-style:normal;margin-left:12px}
+.note{font-size:12px}
+@media (prefers-reduced-motion:reduce){.plot .predicted{stroke-dashoffset:0}}

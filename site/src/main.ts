@@ -2,6 +2,7 @@ import data from "./data.json";
 import "./style.css";
 import { createGalaxy } from "./galaxy";
 import { loadLive } from "./live";
+import { wifiDemo } from "./demo";
 
 type Project = (typeof data.projects)[number];
 
@@ -80,6 +81,7 @@ function open(p: Project) {
   link.rel = "noopener";
   panel.append(
     close, el("h2", p.name), version, el("p", p.pitch, "muted"), chips,
+    ...(p.id === "wifi-tunja-smart-predictor" ? [section("TRY THE MODEL", wifiDemo())] : []),
     section("THE PROBLEM", el("p", p.problem)),
     section("HOW IT WORKS", layers(p)),
     section("LIVE FROM GITHUB", live),

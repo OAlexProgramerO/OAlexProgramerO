@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission Control · OAlexProgramerO</title>
+<meta name="description" content="Interactive map of the systems built by OAlexProgramerO, with versions, architecture and limits.">
+</head>
+<body>
+<div id="boot" role="status"><pre id="log"></pre><button id="skip">Skip intro</button></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><h1>Mission Control</h1><p>Software developer and data analyst · three systems in orbit</p></header>
+<div id="labels"></div>
+<nav id="dock" aria-label="Systems"></nav>
+<aside id="panel" aria-live="polite" hidden></aside>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

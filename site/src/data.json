@@ -1,0 +1,704 @@
+{
+ "projects": [
+  {
+   "id": "pqrs-flow",
+   "name": "PQRS Flow",
+   "version": "v1.0.0",
+   "status": "Complete",
+   "color": "#22d3ee",
+   "pitch": "A portal where people file requests and track them, with a protected panel for staff.",
+   "problem": "Requests scattered across email, paper forms and social media get lost, answered late or never answered.",
+   "chips": [
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "SQLite",
+    "Docker",
+    "Playwright"
+   ],
+   "flow": [
+    [
+     "Browser",
+     "HTML, CSS, vanilla JS"
+    ],
+    [
+     "Express API",
+     "routes and middleware"
+    ],
+    [
+     "Controllers",
+     "HTTP and validation"
+    ],
+    [
+     "Services",
+     "business rules"
+    ],
+    [
+     "Repositories",
+     "SQL"
+    ],
+    [
+     "SQLite",
+     "WAL, migrations"
+    ]
+   ],
+   "planned": [],
+   "decisions": [
+    [
+     "No frontend framework or ORM",
+     "Shows DOM, SQL and REST fundamentals directly"
+    ],
+    [
+     "SQLite with versioned migrations",
+     "Zero configuration and a single portable file"
+    ],
+    [
+     "One validation module",
+     "Browser and server apply the same rules"
+    ],
+    [
+     "Controller, Service, Repository",
+     "Each layer can be tested on its own"
+    ]
+   ],
+   "security": [
+    "scrypt password hashes and server-side sessions that store only the token hash",
+    "HttpOnly, SameSite=Strict cookie, CSRF protection and rate limits",
+    "TOTP multi-factor authentication with recovery codes",
+    "A wrong email and an unknown case number look the same on lookup"
+   ],
+   "quality": "Node test runner, Playwright browser smoke tests, axe accessibility checks, CI on Node 22 and 24.",
+   "limits": [
+    "Both staff roles can see and change every request",
+    "Password recovery needs an administrator with server terminal access"
+   ],
+   "commits": 120,
+   "tags": [
+    [
+     "v0.0.1",
+     "2026-10-02"
+    ],
+    [
+     "v0.1.0",
+     "2026-10-04"
+    ],
+    [
+     "v0.1.1",
+     "2026-10-05"
+    ],
+    [
+     "v0.1.3",
+     "2026-10-09"
+    ],
+    [
+     "v0.3.0",
+     "2026-10-14"
+    ],
+    [
+     "v0.0.2",
+     "2026-10-14"
+    ],
+    [
+     "v0.1.2",
+     "2026-10-14"
+    ],
+    [
+     "v0.2.0",
+     "2026-10-14"
+    ],
+    [
+     "v0.3.1",
+     "2026-10-16"
+    ],
+    [
+     "v0.3.4",
+     "2026-10-19"
+    ],
+    [
+     "v0.3.2",
+     "2026-10-21"
+    ],
+    [
+     "v0.3.3",
+     "2026-10-21"
+    ],
+    [
+     "v0.3.5",
+     "2026-10-21"
+    ],
+    [
+     "v0.4.0",
+     "2026-10-21"
+    ],
+    [
+     "v0.4.1",
+     "2026-10-22"
+    ],
+    [
+     "v0.5.0",
+     "2026-10-23"
+    ],
+    [
+     "v0.6.0",
+     "2026-10-26"
+    ],
+    [
+     "v0.7.0",
+     "2026-10-28"
+    ],
+    [
+     "v0.7.1",
+     "2026-10-29"
+    ],
+    [
+     "v0.7.2",
+     "2026-10-30"
+    ],
+    [
+     "v0.8.0",
+     "2026-10-31"
+    ],
+    [
+     "v0.9.0",
+     "2026-11-01"
+    ],
+    [
+     "v0.10.0",
+     "2026-11-03"
+    ],
+    [
+     "v1.0.0",
+     "2026-11-04"
+    ]
+   ]
+  },
+  {
+   "id": "wifi-tunja-smart-predictor",
+   "name": "WiFi Predictor",
+   "version": "V10.0.0",
+   "status": "Stable",
+   "color": "#e879f9",
+   "pitch": "Machine learning that estimates WiFi demand by place and hour, served through an API and a dashboard. All data is synthetic.",
+   "problem": "Estimate whether demand will be high in the next hour, and how many connections to expect, without using information from the future.",
+   "chips": [
+    "Python",
+    "scikit-learn",
+    "FastAPI",
+    "Streamlit",
+    "Docker",
+    "pytest"
+   ],
+   "flow": [
+    [
+     "Synthetic data",
+     "generator"
+    ],
+    [
+     "Preparation",
+     "past-only features"
+    ],
+    [
+     "Training",
+     "chronological split"
+    ],
+    [
+     "Selection",
+     "validation F1 and MAE"
+    ],
+    [
+     "FastAPI",
+     "strict schemas"
+    ],
+    [
+     "Dashboard",
+     "Streamlit"
+    ]
+   ],
+   "planned": [],
+   "decisions": [
+    [
+     "Chronological split",
+     "A random split would leak future behaviour into training"
+    ],
+    [
+     "Targets never used as inputs",
+     "Prevents data leakage"
+    ],
+    [
+     "Five classifiers and two regressors",
+     "The model is chosen by evidence, not by preference"
+    ],
+    [
+     "Request schemas reject extra fields",
+     "Keeps the prediction contract strict"
+    ]
+   ],
+   "security": [
+    "No personal identifiers or precise user location are requested",
+    "Assistant queries use fixed allowlists and never run arbitrary code or SQL"
+   ],
+   "quality": "Automated tests, CI, dependency auditing, diagnostics report and structured logs.",
+   "limits": [
+    "Every observation and outcome is synthetic, so metrics say nothing about real networks",
+    "No durable audit retention or centralized log aggregation"
+   ],
+   "commits": 285,
+   "tags": [
+    [
+     "v3.0.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.2.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.3.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.4.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.5.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.7.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.8.0",
+     "2026-10-09"
+    ],
+    [
+     "v3.9.0",
+     "2026-10-12"
+    ],
+    [
+     "v4.1.0",
+     "2026-10-17"
+    ],
+    [
+     "v3.1.0",
+     "2026-10-19"
+    ],
+    [
+     "v3.6.0",
+     "2026-10-19"
+    ],
+    [
+     "v5.1.0",
+     "2026-10-22"
+    ],
+    [
+     "v5.2.0",
+     "2026-10-23"
+    ],
+    [
+     "v5.3.0",
+     "2026-10-24"
+    ],
+    [
+     "v6.0.0",
+     "2026-10-25"
+    ],
+    [
+     "v6.1.0",
+     "2026-10-26"
+    ],
+    [
+     "v6.2.0",
+     "2026-10-27"
+    ],
+    [
+     "v6.3.0",
+     "2026-10-28"
+    ],
+    [
+     "v6.4.0",
+     "2026-10-29"
+    ],
+    [
+     "v6.5.0",
+     "2026-10-30"
+    ],
+    [
+     "v6.6.0",
+     "2026-10-31"
+    ],
+    [
+     "v6.7.0",
+     "2026-11-01"
+    ],
+    [
+     "v6.8.0",
+     "2026-11-02"
+    ],
+    [
+     "v6.9.0",
+     "2026-11-03"
+    ],
+    [
+     "v6.10.0",
+     "2026-11-04"
+    ],
+    [
+     "v7.0.0",
+     "2026-11-05"
+    ],
+    [
+     "v7.1.0",
+     "2026-11-06"
+    ],
+    [
+     "v7.2.0",
+     "2026-11-07"
+    ],
+    [
+     "v7.3.0",
+     "2026-11-08"
+    ],
+    [
+     "v7.4.0",
+     "2026-11-09"
+    ],
+    [
+     "v7.5.0",
+     "2026-11-10"
+    ],
+    [
+     "v7.6.0",
+     "2026-11-11"
+    ],
+    [
+     "v7.7.0",
+     "2026-11-12"
+    ],
+    [
+     "v7.8.0",
+     "2026-11-13"
+    ],
+    [
+     "v7.9.0",
+     "2026-11-14"
+    ],
+    [
+     "v8.0.0",
+     "2026-11-15"
+    ],
+    [
+     "v8.1.0",
+     "2026-11-16"
+    ],
+    [
+     "v8.2.0",
+     "2026-11-17"
+    ],
+    [
+     "v8.3.0",
+     "2026-11-18"
+    ],
+    [
+     "v8.4.0",
+     "2026-11-19"
+    ],
+    [
+     "v8.5.0",
+     "2026-11-20"
+    ],
+    [
+     "v8.6.0",
+     "2026-11-21"
+    ],
+    [
+     "v8.7.0",
+     "2026-11-22"
+    ],
+    [
+     "v8.8.0",
+     "2026-11-23"
+    ],
+    [
+     "v8.9.0",
+     "2026-11-24"
+    ],
+    [
+     "v8.10.0",
+     "2026-11-25"
+    ],
+    [
+     "v8.11.0",
+     "2026-11-26"
+    ],
+    [
+     "v8.12.0",
+     "2026-11-27"
+    ],
+    [
+     "v8.13.0",
+     "2026-11-28"
+    ],
+    [
+     "v8.14.0",
+     "2026-11-29"
+    ],
+    [
+     "v8.15.0",
+     "2026-11-30"
+    ],
+    [
+     "v8.16.0",
+     "2026-12-01"
+    ],
+    [
+     "v8.17.0",
+     "2026-12-02"
+    ],
+    [
+     "v8.18.0",
+     "2026-12-02"
+    ],
+    [
+     "v8.19.0",
+     "2026-12-02"
+    ],
+    [
+     "v9.0.0",
+     "2026-12-02"
+    ],
+    [
+     "v0.9.1",
+     "2026-12-03"
+    ],
+    [
+     "v0.9.2",
+     "2026-12-03"
+    ],
+    [
+     "v0.9.3",
+     "2026-12-03"
+    ],
+    [
+     "v0.9.4",
+     "2026-12-03"
+    ],
+    [
+     "v0.9.5",
+     "2026-12-03"
+    ],
+    [
+     "v1.0.0",
+     "2026-12-03"
+    ]
+   ]
+  },
+  {
+   "id": "sentinel-soc",
+   "name": "Sentinel SOC",
+   "version": "v0.6.0",
+   "status": "In development",
+   "color": "#fbbf24",
+   "pitch": "The foundation of a defensive security operations backend: an asset registry with a tamper-resistant audit trail.",
+   "problem": "Before a SOC can detect anything, it needs to know which assets exist and who changed them.",
+   "chips": [
+    "Java 25",
+    "Spring Boot",
+    "PostgreSQL",
+    "Docker"
+   ],
+   "flow": [
+    [
+     "API client",
+     "HTTP"
+    ],
+    [
+     "Spring Security",
+     "deny by default"
+    ],
+    [
+     "Controllers",
+     "DTO validation"
+    ],
+    [
+     "Services",
+     "one transaction"
+    ],
+    [
+     "Repositories",
+     "JDBC"
+    ],
+    [
+     "PostgreSQL",
+     "Flyway schema"
+    ]
+   ],
+   "planned": [
+    "Event ingestion",
+    "Detection rules",
+    "Alerts and cases"
+   ],
+   "decisions": [
+    [
+     "Modular monolith",
+     "One process and one database while the domain is small"
+    ],
+    [
+     "Change and audit row in one transaction",
+     "A change cannot be saved without its record"
+    ],
+    [
+     "Identity provided by an upstream adapter",
+     "The core stays independent of any provider"
+    ],
+    [
+     "RFC 9457 Problem Details",
+     "Predictable errors that do not leak internals"
+    ]
+   ],
+   "security": [
+    "Deny by default, with admin, analyst and auditor roles",
+    "The runtime database role cannot update, delete or truncate audit rows, verified by integration tests"
+   ],
+   "quality": "Integration tests against PostgreSQL, request correlation tests and CI workflows.",
+   "limits": [
+    "No identity provider or sign-in flow is configured",
+    "Event ingestion, detection rules, alerts and incidents are not implemented"
+   ],
+   "commits": 176,
+   "tags": [
+    [
+     "v0.0.1",
+     "2026-12-05"
+    ],
+    [
+     "v0.2.1",
+     "2026-12-09"
+    ],
+    [
+     "v0.2.2",
+     "2026-12-10"
+    ],
+    [
+     "v0.2.4",
+     "2026-12-12"
+    ],
+    [
+     "v0.2.5",
+     "2026-12-13"
+    ],
+    [
+     "v0.3.0",
+     "2026-12-15"
+    ],
+    [
+     "v0.3.1",
+     "2026-12-16"
+    ],
+    [
+     "v0.4.0",
+     "2026-12-17"
+    ],
+    [
+     "v0.4.1",
+     "2026-12-18"
+    ],
+    [
+     "v0.5.1",
+     "2026-12-19"
+    ],
+    [
+     "v0.5.2",
+     "2026-12-20"
+    ],
+    [
+     "v0.5.3",
+     "2026-12-21"
+    ],
+    [
+     "v0.5.4",
+     "2026-12-22"
+    ],
+    [
+     "v0.5.5",
+     "2026-12-23"
+    ],
+    [
+     "v0.5.6",
+     "2026-12-24"
+    ],
+    [
+     "v0.5.7",
+     "2026-12-25"
+    ],
+    [
+     "v0.5.8",
+     "2026-12-26"
+    ],
+    [
+     "v0.5.9",
+     "2026-12-27"
+    ],
+    [
+     "v0.5.10",
+     "2026-12-28"
+    ],
+    [
+     "v0.5.11",
+     "2026-12-29"
+    ],
+    [
+     "v0.5.12",
+     "2026-12-30"
+    ],
+    [
+     "v0.5.13",
+     "2026-12-31"
+    ],
+    [
+     "v0.6.0",
+     "2027-01-01"
+    ]
+   ]
+  }
+ ],
+ "upcoming": [
+  {
+   "name": "retail-pulse",
+   "tagline": "Retail operations and sales insights on PHP 8 and Laravel"
+  },
+  {
+   "name": "sentinel-console",
+   "tagline": "Angular operations console for sentinel-soc, designed in Figma"
+  },
+  {
+   "name": "telemetry-vault",
+   "tagline": "Document store for event telemetry with aggregation pipelines"
+  },
+  {
+   "name": "data-warehouse-lab",
+   "tagline": "Star-schema warehouse with ETL and SQL analytics"
+  },
+  {
+   "name": "offsec-lab",
+   "tagline": "Isolated ethical-hacking lab with methodical write-ups"
+  },
+  {
+   "name": "ipv6-network-lab",
+   "tagline": "IPv6 addressing and routing lab with an address planner"
+  },
+  {
+   "name": "cloud-deploy-kit",
+   "tagline": "Repeatable AWS deployment pipelines for PQRS Flow"
+  },
+  {
+   "name": "linux-hardening-kit",
+   "tagline": "Hardening checks and reports for Linux servers"
+  },
+  {
+   "name": "trace-contracts",
+   "tagline": "Smart contracts for tamper-evident record traceability"
+  }
+ ]
+}

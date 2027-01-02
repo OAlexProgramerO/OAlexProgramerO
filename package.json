@@ -9,14 +9,21 @@
     "build": "python tools/build.py",
     "check": "node tools/check.mjs",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
-    "activity": "node tools/activity.mjs"
+    "activity": "node tools/activity.mjs",
+    "site:dev": "vite site",
+    "site:build": "tsc -p site && vite build site",
+    "site:preview": "vite preview site"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
     "@fontsource/orbitron": "^5.2.0",
+    "@types/three": "0.187.0",
     "markdownlint-cli2": "^0.18.0",
-    "simple-icons": "^16.0.0"
+    "simple-icons": "^16.0.0",
+    "three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
   }
 }

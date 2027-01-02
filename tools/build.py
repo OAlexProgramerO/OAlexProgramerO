@@ -14,6 +14,7 @@ import tracker
 import epic
 import iso
 import cases
+import site_data
 import detail
 import deep_pqrs
 import deep_wifi
@@ -39,6 +40,7 @@ def main():
     graphics.TERMS.update(data.get("terms", {}))
     epic.build(write)
     cases.build(write)
+    site_data.build(write)
     detail.build(write, json.loads((Path(__file__).resolve().parent.parent / "portfolio.json").read_text())["projects"])
     write("assets/en/epic/system-map-mobile.svg", iso.system_map_mobile())
     write("assets/en/epic/system-map.svg", iso.system_map())

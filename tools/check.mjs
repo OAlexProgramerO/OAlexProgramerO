@@ -3,7 +3,7 @@ import { dirname, join, relative, extname, basename, normalize } from "node:path
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SKIP_DIRS = new Set(["node_modules", ".git", "__pycache__"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", ".git", "__pycache__"]);
 const SKIP_BIG = new Set(["icon_data.json", "font_data.json", "font_metrics.json", "package-lock.json"]);
 const errors = [];
 const notes = [];

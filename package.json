@@ -18,7 +18,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@fontsource/orbitron": "^5.2.0",
+    "@fontsource/orbitron": "^6.0.0",
     "@types/three": "0.187.0",
     "markdownlint-cli2": "^0.18.0",
     "simple-icons": "^16.0.0",

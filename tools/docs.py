@@ -128,6 +128,9 @@ def readme(d, lang):
     center = lambda name, alt: '<p align="center">%s</p>\n' % img(a + name, alt)
     anchor = lambda name: '<a id="%s"></a>' % name
     out.append('<p align="center">\n  %s\n</p>\n' % img(a + "banner.svg", "%s - %s" % (d["handle"], d["headline"])))
+    if lang == "en":
+        import portal
+        out.append(portal.section())
     if L["lang_line"]:
         out.append('<p align="center">\n  %s\n</p>\n' % L["lang_line"])
     out.append('<p align="center">\n  %s\n</p>\n' % top_badges(d))

@@ -2,6 +2,8 @@
   <img src="assets/en/banner.svg" alt="OAlexProgramerO - Data Analyst &amp; Software Developer" width="100%">
 </p>
 
+<p align="center"><a href="https://oalexprogramero.github.io/OAlexProgramerO/"><img src="assets/en/epic/portal.svg" alt="Enter Mission Control, the interactive 3D portfolio" width="100%"></a></p>
+
 <p align="center">
   <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/quality.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/quality.yml?branch=main&amp;label=quality&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="quality"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/actions/workflows/profile-data.yml"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/profile-data.yml?branch=main&amp;label=profile-data&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=22d3ee" alt="profile-data"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/security/code-scanning"><img src="https://img.shields.io/github/actions/workflow/status/OAlexProgramerO/OAlexProgramerO/codeql.yml?branch=main&amp;label=codeql&amp;logo=github&amp;logoColor=white&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=e879f9" alt="codeql"></a> <a href="https://github.com/OAlexProgramerO/OAlexProgramerO/commits/main"><img src="https://img.shields.io/github/last-commit/OAlexProgramerO/OAlexProgramerO?label=last%20commit&amp;labelColor=1c0b3d&amp;style=flat-square&amp;color=a855f7" alt="last commit"></a>
 </p>

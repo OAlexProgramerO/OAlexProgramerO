@@ -1,3 +1,4 @@
+from versions import version
 from svgkit import C, svg, t
 
 CSS = """
@@ -54,9 +55,9 @@ def art_radar(c):
 
 
 CARDS = [
-    ("pqrs-flow", "PQRS Flow", "v1.0.0 · Complete", C["sky"], C["violet"], art_tickets, ("Citizen requests, tracking,", "roles, MFA and audit trail")),
-    ("wifi-tunja-smart-predictor", "WiFi Predictor", "V10.0.0 · Stable", C["violet"], C["sky"], art_bars, ("Demand forecasting with", "FastAPI and a dashboard")),
-    ("sentinel-soc", "Sentinel SOC", "v0.5.13 · Building", C["amber"], C["rose"], art_radar, ("Asset registry and audit", "trail for a defensive SOC")),
+    ("pqrs-flow", "PQRS Flow", version("pqrs-flow") + " · Complete", C["sky"], C["violet"], art_tickets, ("Citizen requests, tracking,", "roles, MFA and audit trail")),
+    ("wifi-tunja-smart-predictor", "WiFi Predictor", version("wifi-tunja-smart-predictor") + " · Stable", C["violet"], C["sky"], art_bars, ("Demand forecasting with", "FastAPI and a dashboard")),
+    ("sentinel-soc", "Sentinel SOC", version("sentinel-soc") + " · Building", C["amber"], C["rose"], art_radar, ("Asset registry and audit", "trail for a defensive SOC")),
 ]
 
 

@@ -3,6 +3,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from versions import version
 from svgkit import C, svg, t
 
 CSS = """
@@ -18,7 +19,7 @@ RELEASES = json.loads((Path(__file__).parent / "releases.json").read_text())
 
 CASES = {
     "pqrs-flow": {
-        "name": "PQRS Flow", "color": C["sky"], "status": "Complete · v1.0.0",
+        "name": "PQRS Flow", "color": C["sky"], "status": "Complete · " + version("pqrs-flow"),
         "pitch": "A portal where people file requests and track them, with a protected panel for staff.",
         "problem": "Requests scattered across email, paper forms and social media get lost, answered late or never answered.",
         "flow": [["Browser", "HTML, CSS, vanilla JS"], ["Express API", "routes and middleware"], ["Controllers", "HTTP and validation"], ["Services", "business rules"], ["Repositories", "SQL"], ["SQLite", "WAL, migrations"]],
@@ -28,7 +29,7 @@ CASES = {
         "limits": ["Both staff roles can see and change every request", "Password recovery needs an administrator with server terminal access"],
     },
     "wifi-tunja-smart-predictor": {
-        "name": "WiFi Tunja Smart Predictor", "color": C["violet"], "status": "Stable · V10.0.0",
+        "name": "WiFi Tunja Smart Predictor", "color": C["violet"], "status": "Stable · " + version("wifi-tunja-smart-predictor"),
         "pitch": "Machine learning that estimates WiFi demand by place and hour, served through an API and a dashboard. All data is synthetic.",
         "problem": "Estimate whether demand will be high in the next hour, and how many connections to expect, without using information from the future.",
         "flow": [["Synthetic data", "generator"], ["Preparation", "past-only features"], ["Training", "chronological split"], ["Selection", "validation F1 and MAE"], ["FastAPI", "strict schemas"], ["Dashboard", "Streamlit"]],
@@ -38,7 +39,7 @@ CASES = {
         "limits": ["Every observation and outcome is synthetic, so metrics say nothing about real networks", "No durable audit retention or centralized log aggregation"],
     },
     "sentinel-soc": {
-        "name": "Sentinel SOC", "color": C["amber"], "status": "In development · v0.5.13",
+        "name": "Sentinel SOC", "color": C["amber"], "status": "In development · " + version("sentinel-soc"),
         "pitch": "The foundation of a defensive security operations backend: an asset registry with a tamper-resistant audit trail.",
         "problem": "Before a SOC can detect anything, it needs to know which assets exist and who changed them.",
         "flow": [["API client", "HTTP"], ["Spring Security", "deny by default"], ["Controllers", "DTO validation"], ["Services", "one transaction"], ["Repositories", "JDBC"], ["PostgreSQL", "Flyway schema"]],

@@ -315,7 +315,7 @@
       "name": "sentinel-soc",
       "section": "development",
       "status": "building",
-      "version": "v0.5.13",
+      "version": "v0.6.0",
       "scene": "radar",
       "chips": [
         "Java 25",

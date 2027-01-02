@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def write(path, content):
+    if str(path).endswith(".md"):
+        content = re.sub(r"\n{3,}", "\n\n", content).rstrip() + "\n"
     path = ROOT / path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8", newline="\n")

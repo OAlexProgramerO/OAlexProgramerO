@@ -205,29 +205,20 @@ def readme(d, lang):
     return "\n".join(out)
 
 
+def rows_of(cells):
+    return "".join('<p align="center">\n%s\n</p>\n\n' % "\n".join(cells[i:i + 2]) for i in range(0, len(cells), 2))
+
+
+def half(path, alt):
+    return img(path, alt, "49%")
+
+
 def grid_files(files, alts, a):
-    rows = ["<table>"]
-    for i in range(0, len(files), 2):
-        rows.append("  <tr>")
-        for f, alt in zip(files[i:i + 2], alts[i:i + 2]):
-            rows.append('    <td width="50%%">%s</td>' % img(a + f, alt))
-        rows.append("  </tr>")
-    rows.append("</table>\n")
-    return "\n".join(rows)
+    return rows_of([half(a + f, alt) for f, alt in zip(files, alts)])
 
 
 def grid(projects, lang, a):
-    rows = ['<table>']
-    for i in range(0, len(projects), 2):
-        rows.append("  <tr>")
-        for p in projects[i:i + 2]:
-            href = "roadmap/%s/README%s.md" % (p["id"], sfx(lang))
-            rows.append('    <td width="50%%">\n      <a href="%s">%s</a>\n    </td>' % (href, img(a + "cards/%s.svg" % p["id"], "%s - %s" % (p["name"], p["tagline"][lang]))))
-        if len(projects[i:i + 2]) == 1:
-            rows.append('    <td width="50%"></td>')
-        rows.append("  </tr>")
-    rows.append("</table>\n")
-    return "\n".join(rows)
+    return rows_of(['<a href="roadmap/%s/README%s.md">%s</a>' % (p["id"], sfx(lang), half(a + "cards/%s.svg" % p["id"], "%s - %s" % (p["name"], p["tagline"][lang]))) for p in projects])
 
 
 def brief(p, lang, d):

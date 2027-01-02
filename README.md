@@ -26,11 +26,10 @@
 <p align="center">
 <a href="https://github.com/OAlexProgramerO/pqrs-flow"><img src="assets/en/epic/pqrs-flow.svg" alt="PQRS Flow: v1.0.0 · Complete. Citizen requests, tracking, roles, MFA and audit trail" width="32%"></a>
 <a href="https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor"><img src="assets/en/epic/wifi-tunja-smart-predictor.svg" alt="WiFi Predictor: V10.0.0 · Stable. Demand forecasting with FastAPI and a dashboard" width="32%"></a>
-<a href="https://github.com/OAlexProgramerO/sentinel-soc"><img src="assets/en/epic/sentinel-soc.svg" alt="Sentinel SOC: v0.5.13 · Building. Asset registry and audit trail for a defensive SOC" width="32%"></a>
+<a href="https://github.com/OAlexProgramerO/sentinel-soc"><img src="assets/en/epic/sentinel-soc.svg" alt="Sentinel SOC: v0.6.0 · Building. Asset registry and audit trail for a defensive SOC" width="32%"></a>
 </p>
 
 <p align="center"><img src="assets/en/epic/pipeline.svg" alt="Build pipeline: problem, data model, API, interface, tests, deploy" width="100%"></p>
-
 
 <p align="center"><img src="assets/en/repo-tracker.svg" alt="Repository progress" width="100%">
 </p>
@@ -39,13 +38,13 @@
 | --- | --- | --- |
 | [PQRS Flow](https://github.com/OAlexProgramerO/pqrs-flow) | Submit, track and manage citizen requests; roles, MFA, audit trail | Complete, v1.0.0 |
 | [WiFi Tunja Smart Predictor](https://github.com/OAlexProgramerO/wifi-tunja-smart-predictor) | ML pipeline, FastAPI service, Streamlit dashboard, bilingual assistant | Stable, V10.0.0 |
-| [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | Versioned REST API, asset registry and audit trail on PostgreSQL | In development, v0.5.13 |
+| [sentinel-soc](https://github.com/OAlexProgramerO/sentinel-soc) | Versioned REST API, asset registry and audit trail on PostgreSQL | In development, v0.6.0 |
 | retail-pulse | Planned retail operations app (PHP 8, Laravel) | No public repository yet |
 
+<sub>Versions sync automatically from Git tags every 3 hours.</sub>
 
 <h3 align="center">Read the case studies</h3>
 <p align="center"><a href="cases/pqrs-flow.md"><b>PQRS Flow</b></a> &nbsp;·&nbsp; <a href="cases/wifi-tunja-smart-predictor.md"><b>WiFi Tunja Smart Predictor</b></a> &nbsp;·&nbsp; <a href="cases/sentinel-soc.md"><b>Sentinel SOC</b></a></p>
-
 
 ## Every project, in detail
 
@@ -320,7 +319,6 @@ A blockchain project: smart contracts that anchor record hashes so changes becom
 
 </details>
 
-
 <a id="featured"></a>
 
 <p align="center"><img src="assets/en/header-featured.svg" alt="Featured projects" width="100%"></p>
@@ -383,20 +381,20 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/header-playbook.svg" alt="How I build" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/en/cards/play-plan.svg" alt="Plan and design" width="100%"></td>
-    <td width="50%"><img src="assets/en/cards/play-architecture.svg" alt="Architecture" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/en/cards/play-security.svg" alt="Security by design" width="100%"></td>
-    <td width="50%"><img src="assets/en/cards/play-testing.svg" alt="Testing" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/en/cards/play-delivery.svg" alt="Delivery" width="100%"></td>
-    <td width="50%"><img src="assets/en/cards/play-data.svg" alt="Data and ML" width="100%"></td>
-  </tr>
-</table>
+<p align="center">
+<img src="assets/en/cards/play-plan.svg" alt="Plan and design" width="49%">
+<img src="assets/en/cards/play-architecture.svg" alt="Architecture" width="49%">
+</p>
+
+<p align="center">
+<img src="assets/en/cards/play-security.svg" alt="Security by design" width="49%">
+<img src="assets/en/cards/play-testing.svg" alt="Testing" width="49%">
+</p>
+
+<p align="center">
+<img src="assets/en/cards/play-delivery.svg" alt="Delivery" width="49%">
+<img src="assets/en/cards/play-data.svg" alt="Data and ML" width="49%">
+</p>
 
 <a id="evidence"></a>
 
@@ -404,12 +402,10 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/evidence.svg" alt="Evidence map" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/en/radar.svg" alt="COVERAGE RADAR" width="100%"></td>
-    <td width="50%"><img src="assets/en/coverage.svg" alt="COVERAGE" width="100%"></td>
-  </tr>
-</table>
+<p align="center">
+<img src="assets/en/radar.svg" alt="COVERAGE RADAR" width="49%">
+<img src="assets/en/coverage.svg" alt="COVERAGE" width="49%">
+</p>
 
 <a id="live"></a>
 
@@ -440,16 +436,10 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/header-dev.svg" alt="In development" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Defensive SOC backend on Java 25 and Spring Boot" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="100%"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="roadmap/sentinel-soc/README.md"><img src="assets/en/cards/sentinel-soc.svg" alt="sentinel-soc - Defensive SOC backend on Java 25 and Spring Boot" width="49%"></a>
+<a href="roadmap/retail-pulse/README.md"><img src="assets/en/cards/retail-pulse.svg" alt="retail-pulse - Retail operations and sales insights on PHP 8 and Laravel" width="49%"></a>
+</p>
 
 <a id="roadmap"></a>
 
@@ -457,40 +447,25 @@ An end-to-end machine learning system for hourly public WiFi demand. It generate
 
 <p align="center"><img src="assets/en/board.svg" alt="Roadmap" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/sentinel-console/README.md"><img src="assets/en/cards/sentinel-console.svg" alt="sentinel-console - Angular operations console for sentinel-soc, designed in Figma" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/telemetry-vault/README.md"><img src="assets/en/cards/telemetry-vault.svg" alt="telemetry-vault - Document store for event telemetry with aggregation pipelines" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/data-warehouse-lab/README.md"><img src="assets/en/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Star-schema warehouse with ETL and SQL analytics" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/offsec-lab/README.md"><img src="assets/en/cards/offsec-lab.svg" alt="offsec-lab - Isolated ethical-hacking lab with methodical write-ups" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/ipv6-network-lab/README.md"><img src="assets/en/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - IPv6 addressing and routing lab with an address planner" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/cloud-deploy-kit/README.md"><img src="assets/en/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Repeatable AWS deployment pipelines for PQRS Flow" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/linux-hardening-kit/README.md"><img src="assets/en/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Hardening checks and reports for Linux servers" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/trace-contracts/README.md"><img src="assets/en/cards/trace-contracts.svg" alt="trace-contracts - Smart contracts for tamper-evident record traceability" width="100%"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="roadmap/sentinel-console/README.md"><img src="assets/en/cards/sentinel-console.svg" alt="sentinel-console - Angular operations console for sentinel-soc, designed in Figma" width="49%"></a>
+<a href="roadmap/telemetry-vault/README.md"><img src="assets/en/cards/telemetry-vault.svg" alt="telemetry-vault - Document store for event telemetry with aggregation pipelines" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/data-warehouse-lab/README.md"><img src="assets/en/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Star-schema warehouse with ETL and SQL analytics" width="49%"></a>
+<a href="roadmap/offsec-lab/README.md"><img src="assets/en/cards/offsec-lab.svg" alt="offsec-lab - Isolated ethical-hacking lab with methodical write-ups" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/ipv6-network-lab/README.md"><img src="assets/en/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - IPv6 addressing and routing lab with an address planner" width="49%"></a>
+<a href="roadmap/cloud-deploy-kit/README.md"><img src="assets/en/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Repeatable AWS deployment pipelines for PQRS Flow" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/linux-hardening-kit/README.md"><img src="assets/en/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Hardening checks and reports for Linux servers" width="49%"></a>
+<a href="roadmap/trace-contracts/README.md"><img src="assets/en/cards/trace-contracts.svg" alt="trace-contracts - Smart contracts for tamper-evident record traceability" width="49%"></a>
+</p>
 
 <details>
 <summary><b>Roadmap analytics</b> · native Mermaid charts that follow your GitHub theme</summary>

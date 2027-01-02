@@ -87,20 +87,20 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 
 <p align="center"><img src="assets/es/header-playbook.svg" alt="Cómo construyo" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/es/cards/play-plan.svg" alt="Planear y diseñar" width="100%"></td>
-    <td width="50%"><img src="assets/es/cards/play-architecture.svg" alt="Arquitectura" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/es/cards/play-security.svg" alt="Seguridad por diseño" width="100%"></td>
-    <td width="50%"><img src="assets/es/cards/play-testing.svg" alt="Pruebas" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/es/cards/play-delivery.svg" alt="Entrega" width="100%"></td>
-    <td width="50%"><img src="assets/es/cards/play-data.svg" alt="Datos y ML" width="100%"></td>
-  </tr>
-</table>
+<p align="center">
+<img src="assets/es/cards/play-plan.svg" alt="Planear y diseñar" width="49%">
+<img src="assets/es/cards/play-architecture.svg" alt="Arquitectura" width="49%">
+</p>
+
+<p align="center">
+<img src="assets/es/cards/play-security.svg" alt="Seguridad por diseño" width="49%">
+<img src="assets/es/cards/play-testing.svg" alt="Pruebas" width="49%">
+</p>
+
+<p align="center">
+<img src="assets/es/cards/play-delivery.svg" alt="Entrega" width="49%">
+<img src="assets/es/cards/play-data.svg" alt="Datos y ML" width="49%">
+</p>
 
 <a id="evidence"></a>
 
@@ -108,12 +108,10 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 
 <p align="center"><img src="assets/es/evidence.svg" alt="Mapa de evidencia" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/es/radar.svg" alt="RADAR DE COBERTURA" width="100%"></td>
-    <td width="50%"><img src="assets/es/coverage.svg" alt="COBERTURA" width="100%"></td>
-  </tr>
-</table>
+<p align="center">
+<img src="assets/es/radar.svg" alt="RADAR DE COBERTURA" width="49%">
+<img src="assets/es/coverage.svg" alt="COBERTURA" width="49%">
+</p>
 
 <a id="live"></a>
 
@@ -144,16 +142,10 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 
 <p align="center"><img src="assets/es/header-dev.svg" alt="En desarrollo" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Backend SOC defensivo en Java 25 y Spring Boot" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/retail-pulse/README.es.md"><img src="assets/es/cards/retail-pulse.svg" alt="retail-pulse - Operación de retail e indicadores de ventas en PHP 8 y Laravel" width="100%"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="roadmap/sentinel-soc/README.es.md"><img src="assets/es/cards/sentinel-soc.svg" alt="sentinel-soc - Backend SOC defensivo en Java 25 y Spring Boot" width="49%"></a>
+<a href="roadmap/retail-pulse/README.es.md"><img src="assets/es/cards/retail-pulse.svg" alt="retail-pulse - Operación de retail e indicadores de ventas en PHP 8 y Laravel" width="49%"></a>
+</p>
 
 <a id="roadmap"></a>
 
@@ -161,40 +153,25 @@ Un sistema de machine learning de extremo a extremo para la demanda horaria de W
 
 <p align="center"><img src="assets/es/board.svg" alt="Hoja de ruta" width="100%"></p>
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/sentinel-console/README.es.md"><img src="assets/es/cards/sentinel-console.svg" alt="sentinel-console - Consola de operaciones en Angular para sentinel-soc, diseñada en Figma" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/telemetry-vault/README.es.md"><img src="assets/es/cards/telemetry-vault.svg" alt="telemetry-vault - Almacén documental para telemetría de eventos con pipelines de agregación" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/data-warehouse-lab/README.es.md"><img src="assets/es/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Bodega de datos en estrella con ETL y analítica SQL" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/offsec-lab/README.es.md"><img src="assets/es/cards/offsec-lab.svg" alt="offsec-lab - Laboratorio aislado de ethical hacking con informes metódicos" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/ipv6-network-lab/README.es.md"><img src="assets/es/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - Laboratorio de direccionamiento y enrutamiento IPv6 con planificador" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/cloud-deploy-kit/README.es.md"><img src="assets/es/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Pipelines de despliegue repetibles en AWS para PQRS Flow" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="roadmap/linux-hardening-kit/README.es.md"><img src="assets/es/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Chequeos de endurecimiento e informes para servidores Linux" width="100%"></a>
-    </td>
-    <td width="50%">
-      <a href="roadmap/trace-contracts/README.es.md"><img src="assets/es/cards/trace-contracts.svg" alt="trace-contracts - Contratos inteligentes para trazabilidad de registros a prueba de alteraciones" width="100%"></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+<a href="roadmap/sentinel-console/README.es.md"><img src="assets/es/cards/sentinel-console.svg" alt="sentinel-console - Consola de operaciones en Angular para sentinel-soc, diseñada en Figma" width="49%"></a>
+<a href="roadmap/telemetry-vault/README.es.md"><img src="assets/es/cards/telemetry-vault.svg" alt="telemetry-vault - Almacén documental para telemetría de eventos con pipelines de agregación" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/data-warehouse-lab/README.es.md"><img src="assets/es/cards/data-warehouse-lab.svg" alt="data-warehouse-lab - Bodega de datos en estrella con ETL y analítica SQL" width="49%"></a>
+<a href="roadmap/offsec-lab/README.es.md"><img src="assets/es/cards/offsec-lab.svg" alt="offsec-lab - Laboratorio aislado de ethical hacking con informes metódicos" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/ipv6-network-lab/README.es.md"><img src="assets/es/cards/ipv6-network-lab.svg" alt="ipv6-network-lab - Laboratorio de direccionamiento y enrutamiento IPv6 con planificador" width="49%"></a>
+<a href="roadmap/cloud-deploy-kit/README.es.md"><img src="assets/es/cards/cloud-deploy-kit.svg" alt="cloud-deploy-kit - Pipelines de despliegue repetibles en AWS para PQRS Flow" width="49%"></a>
+</p>
+
+<p align="center">
+<a href="roadmap/linux-hardening-kit/README.es.md"><img src="assets/es/cards/linux-hardening-kit.svg" alt="linux-hardening-kit - Chequeos de endurecimiento e informes para servidores Linux" width="49%"></a>
+<a href="roadmap/trace-contracts/README.es.md"><img src="assets/es/cards/trace-contracts.svg" alt="trace-contracts - Contratos inteligentes para trazabilidad de registros a prueba de alteraciones" width="49%"></a>
+</p>
 
 <details>
 <summary><b>Analítica del roadmap</b> · gráficos nativos de Mermaid que siguen tu tema de GitHub</summary>

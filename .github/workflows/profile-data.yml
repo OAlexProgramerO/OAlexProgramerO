@@ -2,7 +2,7 @@ name: profile-data
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Sync repository versions
+        run: python tools/sync_repos.py
       - name: Refresh stats
         run: python tools/github_stats.py "${{ github.repository_owner }}"
         env:

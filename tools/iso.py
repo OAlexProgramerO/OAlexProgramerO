@@ -1,15 +1,16 @@
 """Isometric system map: each tower is a repository, each slab a real layer."""
 import random
 
+from versions import version
 from svgkit import C, svg, t
 
 W, H = 1200, 660
 BW, BD, BH, GAP = 156, 78, 40, 12
 
 TOWERS = [
-    (160, "PQRS Flow", "v1.0.0 · complete", C["sky"], [("Database", 1), ("Business rules", 1), ("Web portal", 1), ("Admin panel", 1), ("Email and backups", 1)]),
-    (525, "WiFi Predictor", "V10.0.0 · stable", C["violet"], [("Synthetic data", 1), ("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
-    (890, "Sentinel SOC", "v0.5.13 · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
+    (160, "PQRS Flow", version("pqrs-flow") + " · complete", C["sky"], [("Database", 1), ("Business rules", 1), ("Web portal", 1), ("Admin panel", 1), ("Email and backups", 1)]),
+    (525, "WiFi Predictor", version("wifi-tunja-smart-predictor") + " · stable", C["violet"], [("Synthetic data", 1), ("Data pipeline", 1), ("ML models", 1), ("FastAPI", 1), ("Dashboard", 1), ("Governance", 1)]),
+    (890, "Sentinel SOC", version("sentinel-soc") + " · building", C["amber"], [("PostgreSQL", 1), ("Asset registry", 1), ("Audit trail", 1), ("Event ingestion", 0), ("Detection rules", 0), ("Alerts and cases", 0)]),
 ]
 
 CSS = """

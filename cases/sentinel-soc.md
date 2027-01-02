@@ -2,7 +2,7 @@
 
 # Sentinel SOC
 
-**In development · v0.5.13**
+**In development · v0.6.0**
 
 The foundation of a defensive security operations backend: an asset registry with a tamper-resistant audit trail.
 
